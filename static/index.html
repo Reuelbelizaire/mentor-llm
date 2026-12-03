@@ -5,300 +5,634 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Sanctuary | Senior DS Mentor</title>
   <style>
+    /* =====================================================================
+       THE SANCTUARY — COZY PIXEL DIORAMA SHELL
+       ===================================================================== */
     :root {
-      --bg-top: #152b22;
-      --bg-dark: #0b1511;
-      --panel-bg: rgba(16, 30, 24, 0.92);
-      --panel-border: rgba(134, 239, 172, 0.25);
-      --text-main: #f1f8f4;
-      --text-muted: #9ec2ae;
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.16);
+      --bg-top: #16352a;
+      --bg-dark: #070f0c;
+      --panel-bg: rgba(14, 29, 23, 0.92);
+      --panel-border: rgba(134, 239, 172, 0.18);
+      --panel-strong: rgba(134, 239, 172, 0.34);
+      --text-main: #eef8f1;
+      --text-muted: #9bc0aa;
+      --accent: #4ade80;
+      --accent-2: #22c55e;
+      --accent-soft: rgba(74, 222, 128, 0.12);
+      --accent-ink: #052014;
+      --stage-glow: rgba(74, 222, 128, 0.10);
+      --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
 
     body {
-      background: radial-gradient(circle at top, var(--bg-top), var(--bg-dark));
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      height: 100vh;
-      overflow: hidden;
+      margin: 0;
+      padding: 13px clamp(12px, 2vw, 24px);
       display: flex;
       flex-direction: column;
+      gap: 11px;
       align-items: center;
-      padding: 12px 16px;
-      gap: 10px;
-      transition: background 0.25s ease, color 0.25s ease;
+      overflow: hidden;
+      color: var(--text-main);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1100px 620px at 12% -12%, var(--stage-glow), transparent 62%),
+        radial-gradient(900px 520px at 96% 0%, rgba(255, 255, 255, 0.035), transparent 58%),
+        linear-gradient(160deg, var(--bg-top), var(--bg-dark) 72%);
+      transition: background 0.35s ease, color 0.25s ease;
     }
 
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ------------------------------- HUD -------------------------------- */
     .hud-bar {
       width: 100%;
       max-width: 1480px;
-      flex-shrink: 0;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      padding: 10px 16px;
+      flex: 0 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(10px);
-    }
-
-    .hud-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--accent);
-    }
-
-    .controls {
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    button {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
+      gap: 14px;
+      padding: 9px 13px;
       border: 1px solid var(--panel-border);
-      border-radius: 9px;
-      padding: 7px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent), var(--panel-bg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--panel-border);
+      background:
+        radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.17), transparent 55%),
+        linear-gradient(145deg, var(--accent-soft), rgba(0, 0, 0, 0.24));
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+      font-size: 1.1rem;
+    }
+
+    .brand-title { font-size: 0.98rem; font-weight: 750; letter-spacing: 0.01em; line-height: 1.15; }
+    .brand-sub {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .hud-controls { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+    .seg {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    .seg button {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 11px;
+      color: var(--text-muted);
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 650;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: box-shadow 0.16s ease;
     }
 
-    button:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
+    .seg button:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.055); }
 
-    button.active {
+    .seg button.active {
+      color: var(--accent-ink);
       background: var(--accent);
-      color: #062116;
-      border-color: var(--accent);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
+    .btn {
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.74rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--panel-strong);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* ----------------------------- WORKSPACE ---------------------------- */
     .workspace {
       width: 100%;
       max-width: 1480px;
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
+      grid-template-columns: minmax(0, 1fr) 400px;
       grid-template-rows: minmax(0, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 1080px) {
-      body {
-        height: auto;
-        overflow-y: auto;
-      }
-      .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 460px;
-      }
+      gap: 13px;
     }
 
     .stage-wrap {
-      background: #0d1a15;
-      border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      height: 100%;
+      position: relative;
+      min-width: 0;
       min-height: 0;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      background: #13261e;
-      cursor: pointer;
-    }
-
-    .chat-panel {
-      background: var(--panel-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(120% 85% at 50% 25%, rgba(255, 255, 255, 0.035), transparent 55%),
+        radial-gradient(120% 100% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 75%),
+        linear-gradient(170deg, var(--bg-top), var(--bg-dark) 75%);
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+    }
+
+    .stage-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0 70px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    #sanctuary-canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      flex: 0 0 auto;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 10;
+      background: transparent;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: default;
+      touch-action: manipulation;
+    }
+
+    /* ---------------------------- MENTOR PANEL -------------------------- */
+    .chat-panel {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      height: 100%;
-      min-height: 0;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--panel-bg);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
     }
 
     .chat-header {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      padding: 12px 13px;
       border-bottom: 1px solid var(--panel-border);
-      padding-bottom: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .mentor-avatar {
+      width: 35px;
+      height: 35px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--panel-border);
+      background:
+        radial-gradient(circle at 35% 22%, rgba(255, 255, 255, 0.2), transparent 55%),
+        linear-gradient(145deg, var(--accent-soft), rgba(0, 0, 0, 0.25));
+      font-size: 1rem;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-heading { min-width: 0; }
+    .chat-title { font-size: 0.88rem; font-weight: 750; letter-spacing: 0.01em; }
+    .chat-sub {
+      margin-top: 2px;
+      font-size: 0.55rem;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .zone-pill {
-      font-size: 0.76rem;
+      margin-left: auto;
+      max-width: 50%;
+      padding: 4px 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid var(--panel-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      pointer-events: none;
-      white-space: nowrap;
+      font-size: 0.63rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
     }
 
     .zone-desc {
-      font-size: 0.8rem;
+      flex: 0 0 auto;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--panel-border);
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--panel-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      line-height: 1.38;
-      flex-shrink: 0;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.018);
     }
 
+    .zone-desc strong { color: var(--text-main); font-weight: 700; }
+
     .quick-actions {
+      flex: 0 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 5px;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--panel-border);
     }
 
     .quick-actions button {
-      font-size: 0.76rem;
-      padding: 5px 9px;
+      padding: 5px 8px;
+      border: 1px solid var(--panel-border);
       border-radius: 7px;
       background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
+    .quick-actions button:hover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    /* ------------------------------ CHAT -------------------------------- */
     .chat-log {
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
+      gap: 9px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--panel-strong) transparent;
     }
 
-    .msg {
-      padding: 9px 11px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
+    .chat-log::-webkit-scrollbar { width: 8px; }
+    .chat-log::-webkit-scrollbar-thumb {
+      background: var(--panel-strong);
+      border-radius: 99px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .chat-log::-webkit-scrollbar-track { background: transparent; }
+
+    .msg { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+    .msg.user { justify-content: flex-start; flex-direction: row-reverse; }
+
+    .msg-avatar {
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      margin-top: 15px;
+      border: 1px solid var(--panel-border);
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.26);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
-    .msg.system {
-      background: rgba(255, 255, 255, 0.05);
+    .msg-stack { display: flex; flex-direction: column; max-width: 86%; min-width: 0; }
+    .msg.user .msg-stack { align-items: flex-end; }
+
+    .msg-role {
+      margin: 0 2px 3px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      border: 1px solid var(--panel-border);
     }
 
-    .msg.assistant {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--panel-border);
-      align-self: flex-start;
-      max-width: 95%;
-    }
-
-    .msg.user {
-      background: var(--accent-soft);
-      color: var(--text-main);
-      border: 1px solid var(--accent);
-      align-self: flex-end;
-      max-width: 90%;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .chat-form input {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--panel-border);
-      border-radius: 9px;
+    .bubble {
       padding: 9px 11px;
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      border-top-left-radius: 4px;
+      background: rgba(255, 255, 255, 0.045);
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-size: 0.81rem;
+      line-height: 1.52;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .msg.user .bubble {
+      border-radius: 11px;
+      border-top-right-radius: 4px;
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
+      color: #f4fff8;
+    }
+
+    .msg.system { justify-content: center; }
+    .msg.system .bubble {
+      max-width: 100%;
+      padding: 3px 6px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .bubble p { margin: 0; }
+    .bubble p + p { margin-top: 0.55em; }
+    .bubble ul { margin: 0.45em 0 0.2em; padding-left: 1.15em; }
+    .bubble li { margin: 0.16em 0; }
+    .bubble strong { color: #ffffff; font-weight: 700; }
+    .bubble em { color: var(--text-main); }
+    .bubble a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .bubble .md-h { margin: 0.6em 0 0.2em; color: #ffffff; }
+    .bubble .md-h:first-child { margin-top: 0; }
+
+    .bubble :not(pre) > code {
+      padding: 1px 5px;
+      border: 1px solid var(--panel-border);
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.32);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86em;
+    }
+
+    .bubble pre {
+      max-height: 300px;
+      margin: 0.55em 0;
+      padding: 10px;
+      overflow: auto;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: #07110c;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+      scrollbar-width: thin;
+    }
+
+    .bubble pre code {
+      display: block;
+      color: #c9f7dc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.74rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    /* Typing dots */
+    .msg.typing .bubble {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 13px;
+    }
+
+    .typing-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+      animation: typing-bob 1.05s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.14s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.28s; }
+
+    @keyframes typing-bob {
+      0%, 70%, 100% { transform: translateY(0); opacity: 0.35; }
+      35% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* ------------------------------ FORM -------------------------------- */
+    .chat-form {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 11px 12px;
+      border-top: 1px solid var(--panel-border);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .chat-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; }
+
+    #chat-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      max-height: 132px;
+      padding: 10px 11px;
+      resize: none;
+      overflow-y: auto;
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
       outline: none;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      scrollbar-width: thin;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .chat-form input:focus {
+    #chat-input::placeholder { color: color-mix(in srgb, var(--text-muted) 82%, transparent); }
+    #chat-input:focus {
       border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
     }
 
+    .send-btn {
+      flex: 0 0 auto;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      border-radius: 11px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white), var(--accent));
+      color: var(--accent-ink);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 18%, transparent);
+      transition: filter 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .send-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .send-btn:active:not(:disabled) { transform: translateY(0); }
+    .send-btn:disabled { opacity: 0.58; cursor: progress; }
+
+    /* ----------------------------- STATUS ------------------------------- */
     .status-strip {
       width: 100%;
       max-width: 1480px;
-      flex-shrink: 0;
+      flex: 0 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.8rem;
+      padding: 0 3px;
       color: var(--text-muted);
-      padding: 0 4px;
+      font-size: 0.68rem;
+      letter-spacing: 0.01em;
     }
 
     .status-strip code {
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      vertical-align: 1px;
+    }
+
+    /* --------------------------- RESPONSIVE ----------------------------- */
+    @media (max-width: 1120px) {
+      body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 560px;
+      }
+      .stage-wrap { aspect-ratio: 16 / 9; min-height: 0; }
+      .chat-panel { height: 560px; }
+      .zone-pill { max-width: 56%; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 10px; gap: 9px; }
+      .hud-bar { padding: 8px 10px; gap: 9px; }
+      .brand-sub { display: none; }
+      .hud-controls { width: 100%; margin-left: 0; justify-content: space-between; }
+      .workspace { grid-template-rows: auto 600px; }
+      .stage-wrap { aspect-ratio: 4 / 3; }
+      .chat-panel { height: 600px; }
+      .zone-desc { font-size: 0.72rem; }
+      .bubble { font-size: 0.78rem; }
+      .status-strip { font-size: 0.63rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-dot { animation: none; opacity: 0.7; }
+      * { scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-  <div class="hud-bar">
-    <div class="hud-title">🌿 The Sanctuary — Senior DS Mentor</div>
-    <div class="controls" id="season-controls">
-      <button type="button" data-season="Normal" class="active">Normal</button>
-      <button type="button" data-season="Autumn">Autumn</button>
-      <button type="button" data-season="Winter">Winter</button>
-    </div>
-    <div class="controls">
-      <button type="button" id="toggle-anim">Pause Anim</button>
-      <button type="button" id="toggle-zones" class="active">Zone Labels: On</button>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <div class="stage-wrap">
-      <canvas id="sanctuary-canvas" width="1280" height="720"></canvas>
+  <header class="hud-bar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🌿</div>
+      <div>
+        <div class="brand-title">The Sanctuary</div>
+        <div class="brand-sub">Senior DS Mentor</div>
+      </div>
     </div>
 
-    <aside class="chat-panel">
+    <div class="hud-controls">
+      <div class="seg" id="season-controls" role="group" aria-label="Season">
+        <button type="button" data-season="Normal" class="active" aria-pressed="true">Normal</button>
+        <button type="button" data-season="Autumn" aria-pressed="false">Autumn</button>
+        <button type="button" data-season="Winter" aria-pressed="false">Winter</button>
+      </div>
+      <button type="button" class="btn" id="toggle-anim" aria-pressed="false">Pause Ambience</button>
+      <button type="button" class="btn active" id="toggle-zones" aria-pressed="true">Ground Markers: On</button>
+      <button type="button" class="btn active" id="toggle-chatter" aria-pressed="true" title="Cycle mentor chatter frequency">Chatter: Normal</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-wrap" aria-label="The Sanctuary world">
+      <canvas
+        id="sanctuary-canvas"
+        width="1280"
+        height="800"
+        tabindex="0"
+        aria-label="Interactive pixel-art sanctuary. Click a glowing ground marker to switch rooms, or click the ground to walk."
+      ></canvas>
+    </section>
+
+    <aside class="chat-panel" aria-label="Mentor console">
       <div class="chat-header">
-        <span>Mentor Console</span>
+        <div class="mentor-avatar" aria-hidden="true">🌿</div>
+        <div class="chat-heading">
+          <div class="chat-title">Mentor Console</div>
+          <div class="chat-sub">Simplicity · Reliability · Impact</div>
+        </div>
         <span class="zone-pill" id="active-zone-badge">Room: Library &amp; Archive</span>
       </div>
 
@@ -308,101 +642,221 @@
 
       <div class="quick-actions" id="quick-actions"></div>
 
-      <div class="chat-log" id="chat-log">
+      <div class="chat-log" id="chat-log" aria-live="polite" aria-atomic="false">
         <div class="msg system">
-          Click any of the 4 zones on the canvas to switch mentor functions:
-- Zone 1: Command Center (Mentor Chat)
-- Zone 2: Library &amp; Archive (Saved Project Memory)
-- Zone 3: Analytics Studio (SQL, Code &amp; Models)
-- Zone 4: Habitat Lounge (Career &amp; Portfolio Review)
+          <div class="bubble">Click a glowing ground marker to travel.<br>
+01 · Command Center — mentor chat<br>
+02 · Library &amp; Archive — saved memory<br>
+03 · Analytics Studio — SQL &amp; models<br>
+04 · Habitat Lounge — career &amp; portfolio</div>
         </div>
       </div>
 
       <form class="chat-form" id="chat-form">
-        <input
-          id="chat-input"
-          type="text"
-          placeholder="Search or summarize your saved project memory..."
-          autocomplete="off"
-        />
-        <button type="submit" id="send-btn">Ask Mentor</button>
+        <div class="chat-input-wrap">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Search or summarize your saved project memory..."
+            autocomplete="off"
+            spellcheck="true"
+            aria-label="Message the mentor"
+          ></textarea>
+        </div>
+        <button type="submit" class="send-btn" id="send-btn">Ask Mentor</button>
       </form>
     </aside>
-  </div>
+  </main>
 
-  <div class="status-strip">
-    <div>Click any zone on the canvas to walk &amp; switch its function · Torches &amp; pets paused for later</div>
-    <div id="asset-status">Loading sprites from <code>/static/assets/</code>...</div>
-  </div>
+  <footer class="status-strip">
+    <div><span class="status-dot"></span>Click a ground marker to travel · click the grass or path to walk · Enter to send · Shift+Enter for a new line</div>
+    <div id="asset-status">Loading sprites from <code>/static/assets/</code>…</div>
+  </footer>
 
   <script>
+  (() => {
+    "use strict";
+
+    /* =====================================================================
+       0. DOM & WORLD CONSTANTS
+       ===================================================================== */
     const canvas = document.getElementById("sanctuary-canvas");
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const W = canvas.width;
+    const H = canvas.height;
 
-    const W = canvas.width;   // 1280
-    const H = canvas.height;  // 720
+    const HORIZON = 475;
+    const ASSET_BASE = "/static/assets/";
+    const CHAR_SCALE = 2.0;
+    const CHAR_FRAME_W = 80;
+    const CHAR_FRAME_H = 64;
+    const CHAR_COLS = 10;
+    const CHAR_ROWS = 7;
+    const CHAR_RADIUS = 12;
+    const CHAR_LAYERS = [
+      "Character/Male_Skin.png",
+      "Character/Green_Pants.png",
+      "Character/Green_Shirt.png",
+      "Character/Boots.png",
+      "Character/Male_Hair.png"
+    ];
 
-    // =========================================================================
-    // 1. SEASONAL UI THEME SYNC
-    // =========================================================================
+    const WALK_BOUNDS = {
+      minX: 34,
+      maxX: W - 34,
+      minY: HORIZON + 22,
+      maxY: H - 16
+    };
+
+    const COTTAGE = { x: 640, y: HORIZON, scale: 2.6, base: HORIZON + 7 * 2.6 };
+
+    const spritePaths = {
+      Normal: { birch: "Birch_N.png", tree: "Tree_N.png", willow: "Weeping_Willow_N.png" },
+      Autumn: { birch: "Birch_A.png", tree: "Tree_A.png", willow: "Weeping_Willow_A.png" },
+      Winter: { birch: "Birch_W.png", tree: "Tree_W.png", willow: "Weeping_Willow_W.png" }
+    };
+
+    /* =====================================================================
+       1. TINY MATH / COLOR HELPERS
+       ===================================================================== */
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function hexToRgba(hex, alpha) {
+      if (hex.startsWith("rgba") || hex.startsWith("rgb")) return hex;
+      const clean = hex.replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+      const num = parseInt(full, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // Deterministic pseudo-random generator so ground detail never flickers.
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function random() {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function roundRectPath(g, x, y, w, h, r) {
+      const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+      g.beginPath();
+      g.moveTo(x + rr, y);
+      g.arcTo(x + w, y, x + w, y + h, rr);
+      g.arcTo(x + w, y + h, x, y + h, rr);
+      g.arcTo(x, y + h, x, y, rr);
+      g.arcTo(x, y, x + w, y, rr);
+      g.closePath();
+    }
+
+    /* =====================================================================
+       2. SEASONAL THEME DATA
+       ===================================================================== */
     const UI_THEMES = {
       Normal: {
-        "--bg-top": "#152b22",
-        "--bg-dark": "#0b1511",
-        "--panel-bg": "rgba(16, 30, 24, 0.92)",
-        "--panel-border": "rgba(134, 239, 172, 0.25)",
-        "--text-main": "#f1f8f4",
-        "--text-muted": "#9ec2ae",
-        "--accent": "#34d399",
-        "--accent-soft": "rgba(52, 211, 153, 0.16)"
+        "--bg-top": "#16352a",
+        "--bg-dark": "#070f0c",
+        "--panel-bg": "rgba(14, 29, 23, 0.92)",
+        "--panel-border": "rgba(134, 239, 172, 0.18)",
+        "--panel-strong": "rgba(134, 239, 172, 0.34)",
+        "--text-main": "#eef8f1",
+        "--text-muted": "#9bc0aa",
+        "--accent": "#4ade80",
+        "--accent-2": "#22c55e",
+        "--accent-soft": "rgba(74, 222, 128, 0.12)",
+        "--accent-ink": "#052014",
+        "--stage-glow": "rgba(74, 222, 128, 0.10)"
       },
       Autumn: {
-        "--bg-top": "#3b1d12",
-        "--bg-dark": "#1a0c07",
-        "--panel-bg": "rgba(38, 20, 13, 0.92)",
-        "--panel-border": "rgba(251, 191, 36, 0.28)",
-        "--text-main": "#fef3c7",
+        "--bg-top": "#3a2114",
+        "--bg-dark": "#140a06",
+        "--panel-bg": "rgba(40, 23, 15, 0.92)",
+        "--panel-border": "rgba(251, 191, 36, 0.20)",
+        "--panel-strong": "rgba(251, 191, 36, 0.38)",
+        "--text-main": "#fdf1d9",
         "--text-muted": "#d6b48c",
         "--accent": "#f59e0b",
-        "--accent-soft": "rgba(245, 158, 11, 0.18)"
+        "--accent-2": "#fbbf24",
+        "--accent-soft": "rgba(245, 158, 11, 0.13)",
+        "--accent-ink": "#261303",
+        "--stage-glow": "rgba(245, 158, 11, 0.11)"
       },
       Winter: {
         "--bg-top": "#172a3a",
-        "--bg-dark": "#0b1520",
+        "--bg-dark": "#08121c",
         "--panel-bg": "rgba(15, 29, 44, 0.92)",
-        "--panel-border": "rgba(125, 211, 252, 0.28)",
+        "--panel-border": "rgba(125, 211, 252, 0.20)",
+        "--panel-strong": "rgba(125, 211, 252, 0.38)",
         "--text-main": "#f0f9ff",
         "--text-muted": "#93c5fd",
-        "--accent": "#38bdf8",
-        "--accent-soft": "rgba(56, 189, 248, 0.18)"
+        "--accent": "#7dd3fc",
+        "--accent-2": "#38bdf8",
+        "--accent-soft": "rgba(56, 189, 248, 0.13)",
+        "--accent-ink": "#041722",
+        "--stage-glow": "rgba(56, 189, 248, 0.11)"
       }
     };
 
-    function applySeasonTheme(season) {
-      const theme = UI_THEMES[season] || UI_THEMES.Normal;
-      const root = document.documentElement;
-      Object.entries(theme).forEach(([key, val]) => {
-        root.style.setProperty(key, val);
-      });
-    }
+    const PALETTES = {
+      Normal: {
+        skyTop: "#6fb9d8", skyMid: "#a9d8d6", skyBottom: "#dcecd6",
+        sun: "#fff6ce", sunGlow: "#ffe9a8",
+        hillFar: "#a8cdab", hillMid: "#7fb289", hillNear: "#5f946e",
+        treeLine: "#4b7d59",
+        groundTop: "#579d67", groundBottom: "#336b47",
+        path: "#e9e2cf", pathEdge: "#c9bfa8",
+        stoneA: "#d9d1bd", stoneB: "#c6bda7", stoneC: "#eee7d4",
+        flowers: ["#fff7d6", "#f9c6c9", "#d9c7f7", "#ffe08a"],
+        tufts: ["#6cb370", "#4f965f", "#83c67f"],
+        litter: "#c98a3f",
+        snow: false
+      },
+      Autumn: {
+        skyTop: "#7ca6c8", skyMid: "#d6c2a6", skyBottom: "#f7d9ae",
+        sun: "#ffe0b0", sunGlow: "#ffc477",
+        hillFar: "#c7a276", hillMid: "#9b6f47", hillNear: "#795233",
+        treeLine: "#5e3d24",
+        groundTop: "#a1713f", groundBottom: "#6d4827",
+        path: "#e6d6b9", pathEdge: "#c3ad8b",
+        stoneA: "#d8c3a2", stoneB: "#bfa886", stoneC: "#ead7b7",
+        flowers: ["#ffe1ae", "#f2a65a", "#e58a52", "#f7d49a"],
+        tufts: ["#a3893f", "#8a6f33", "#b59b4d"],
+        litter: "#b56a32",
+        snow: false
+      },
+      Winter: {
+        skyTop: "#7e9fc6", skyMid: "#b8cfe3", skyBottom: "#e5eef7",
+        sun: "#eef6ff", sunGlow: "#d7e8ff",
+        hillFar: "#d8e5f0", hillMid: "#bcd0e0", hillNear: "#9db8cc",
+        treeLine: "#7e9ab2",
+        groundTop: "#e9f1f8", groundBottom: "#c4d7e8",
+        path: "#f8fbff", pathEdge: "#b9cee0",
+        stoneA: "#e3ebf3", stoneB: "#cfdbe7", stoneC: "#f7fbff",
+        flowers: [],
+        tufts: [],
+        litter: "#b8cadd",
+        snow: true
+      }
+    };
 
-    // =========================================================================
-    // 2. SPRITE ASSETS IN /static/assets/ & /static/assets/Character/
-    // =========================================================================
+    /* =====================================================================
+       3. ASSETS
+       ===================================================================== */
     const SPRITE_FILES = [
-      // Clouds
-      "cloud1.png", "cloud2.png", "cloud3.png", "cloud4.png", "cloud5.png", "cloud6.png",
-      // Seasonal Trees (N = Normal, A = Autumn, W = Winter)
+      "cloud1.png", "cloud2.png", "cloud3.png", "cloud4.png", "cloud5.png",
       "Birch_N.png", "Birch_A.png", "Birch_W.png",
-      "Tree_N.png", "Tree_N1.png", "Tree_A.png", "Tree_W.png",
+      "Tree_N.png", "Tree_A.png", "Tree_W.png",
       "Weeping_Willow_N.png", "Weeping_Willow_A.png", "Weeping_Willow_W.png",
-      // Ground & Single-Object Props
-      "Tall_Grass.png", "Wisp.png", "Torch.png",
-      "Bonsai.png", "Workbench.png", "Alchemy_Decor.png",
-      // Critters (paused static frame)
+      "Tall_Grass.png", "Wisp.png",
+      "Bonsai.png", "Workbench.png", "Alchemy_Decor.png", "Garden_Decorations.png",
       "fox.png", "doggy.png", "fat_cat.png",
-      // Layered Character Sprites (10 cols x 7 rows)
       "Character/Male_Skin.png",
       "Character/Green_Pants.png",
       "Character/Green_Shirt.png",
@@ -413,191 +867,113 @@
     const sprites = {};
     let loadedCount = 0;
     let failedCount = 0;
+    let settledCount = 0;
+    let bgDirty = true;
     const statusEl = document.getElementById("asset-status");
 
     function updateAssetStatus() {
       if (!statusEl) return;
-      statusEl.innerHTML =
-        `Loaded <code>${loadedCount}/${SPRITE_FILES.length}</code> sprites from <code>/static/assets/</code>` +
-        (failedCount > 0 ? ` (${failedCount} missing)` : "");
+      const total = SPRITE_FILES.length;
+      if (settledCount < total) {
+        statusEl.innerHTML = `Loading sprites <code>${settledCount}/${total}</code> from <code>/static/assets/</code>…`;
+      } else if (failedCount > 0) {
+        statusEl.innerHTML = `Sprites <code>${loadedCount}/${total}</code> · <span style="color:#fbbf24">${failedCount} missing</span>`;
+      } else {
+        statusEl.innerHTML = `Sprites <code>${loadedCount}/${total}</code> ready`;
+      }
     }
 
     SPRITE_FILES.forEach((file) => {
       const img = new Image();
-      img.src = `/static/assets/${file}`;
+      img.decoding = "async";
       img.onload = () => {
         sprites[file] = img;
-        loadedCount++;
+        loadedCount += 1;
+        settledCount += 1;
         updateAssetStatus();
+        if (settledCount === SPRITE_FILES.length) {
+          bgDirty = true;
+        }
       };
       img.onerror = () => {
-        failedCount++;
+        failedCount += 1;
+        settledCount += 1;
         updateAssetStatus();
+        if (settledCount === SPRITE_FILES.length) {
+          bgDirty = true;
+        }
       };
+      img.src = `${ASSET_BASE}${file}`;
     });
+    updateAssetStatus();
 
-    function drawSprite(filename, dx, dy, scale = 2, flipX = false) {
-      const img = sprites[filename];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-      const dw = img.width * scale;
-      const dh = img.height * scale;
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      if (flipX) {
-        ctx.translate(Math.round(dx + dw), Math.round(dy));
-        ctx.scale(-1, 1);
-        ctx.drawImage(img, 0, 0, dw, dh);
-      } else {
-        ctx.drawImage(img, Math.round(dx), Math.round(dy), dw, dh);
-      }
-      ctx.restore();
+    /* =====================================================================
+       4. LOW-LEVEL SPRITE BLITTING
+       ===================================================================== */
+    function blit(g, key, x, baseY, scale, opts = {}) {
+      const img = sprites[key];
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const flip = Boolean(opts.flip);
+      g.save();
+      g.globalAlpha = opts.alpha == null ? 1 : opts.alpha;
+      g.imageSmoothingEnabled = false;
+      g.translate(Math.round(x), Math.round(baseY));
+      if (flip) g.scale(-1, 1);
+      g.drawImage(img, -dw / 2, -dh, dw, dh);
+      g.restore();
     }
 
-    function drawFirstFrame(filename, dx, dy, frameW, frameH, scale = 2) {
-      const img = sprites[filename];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-      const sw = Math.min(frameW, img.width);
-      const sh = Math.min(frameH, img.height);
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, 0, 0, sw, sh, Math.round(dx), Math.round(dy), sw * scale, sh * scale);
-      ctx.restore();
-    }
-
-    function drawCharacterLayer(filename, frameCol, frameRow, dx, dy, scale = 2.2, flipX = false) {
-      const img = sprites[filename];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-
-      const cols = 10;
-      const rows = 7;
-      const frameW = img.naturalWidth / cols;
-      const frameH = img.naturalHeight / rows;
-
-      const sx = (frameCol % cols) * frameW;
-      const sy = (frameRow % rows) * frameH;
+    function blitFrame(g, key, x, baseY, scale, frameW, frameH, col, row, opts = {}) {
+      const img = sprites[key];
+      if (!img || !img.complete || !img.naturalWidth) return;
       const dw = frameW * scale;
       const dh = frameH * scale;
-
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      if (flipX) {
-        ctx.translate(Math.round(dx + dw / 2), Math.round(dy - dh));
-        ctx.scale(-1, 1);
-        ctx.drawImage(img, sx, sy, frameW, frameH, 0, 0, dw, dh);
-      } else {
-        ctx.drawImage(
-          img,
-          sx, sy, frameW, frameH,
-          Math.round(dx - dw / 2),
-          Math.round(dy - dh),
-          dw,
-          dh
-        );
-      }
-      ctx.restore();
+      const flip = Boolean(opts.flip);
+      g.save();
+      g.globalAlpha = opts.alpha == null ? 1 : opts.alpha;
+      g.imageSmoothingEnabled = false;
+      g.translate(Math.round(x), Math.round(baseY));
+      if (flip) g.scale(-1, 1);
+      g.drawImage(
+        img,
+        col * frameW, row * frameH, frameW, frameH,
+        -dw / 2, -dh, dw, dh
+      );
+      g.restore();
     }
 
-    // =========================================================================
-    // 3. COMPLETE PIXEL-ART HOUSE (FLUSH ROOF CONNECTION & SEASONAL ROOF)
-    // =========================================================================
-    function drawCompletePixelHouse(x, y, scale = 2) {
-      const px = (gx, gy, gw, gh, color) => {
-        ctx.fillStyle = color;
-        ctx.fillRect(
-          Math.round(x + gx * scale),
-          Math.round(y + gy * scale),
-          Math.round(gw * scale),
-          Math.round(gh * scale)
-        );
-      };
-
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-
-      // 1. Ground contact shadow
-      px(6, 102, 108, 6, "rgba(0, 0, 0, 0.25)");
-
-      // 2. Stone Chimney (extends down into roof so there is zero seam)
-      px(82, 8, 12, 38, "#64748b");
-      px(80, 6, 16, 4, "#475569");
-      px(84, 14, 4, 4, "#475569");
-      px(88, 22, 4, 4, "#475569");
-
-      // 3. Main Cottage Walls (drawn first so roof eaves overlap cleanly on top)
-      px(14, 48, 92, 48, "#e7d3b0"); // Main plaster wall (starts at y=48 under roof)
-      px(14, 52, 4, 44, "#78350f");  // Left corner timber
-      px(102, 52, 4, 44, "#78350f"); // Right corner timber
-      px(48, 52, 4, 44, "#78350f");  // Center divider beam
-
-      // 4. Pitched Roof (extends to y=54 to overlap the wall top cleanly)
-      const roofDark = currentSeason === "Winter" ? "#cbd5e1" : "#7c2d12";
-      const roofMain = currentSeason === "Winter" ? "#f1f5f9" : "#9a3412";
-      const roofTrim = currentSeason === "Winter" ? "#94a3b8" : "#431407";
-
-      for (let row = 0; row <= 38; row += 2) {
-        const halfSpan = 10 + Math.floor(row * 1.35);
-        const rx = 60 - halfSpan;
-        const rw = halfSpan * 2;
-        px(rx, 14 + row, rw, 2, row % 4 === 0 ? roofDark : roofMain);
-        px(rx - 2, 14 + row, 3, 2, roofTrim);
-        px(rx + rw - 1, 14 + row, 3, 2, roofTrim);
-      }
-
-      // Gable wood siding triangle overlapping smoothly down to the wall header
-      for (let row = 0; row <= 30; row += 2) {
-        const halfSpan = 4 + Math.floor(row * 1.38);
-        px(60 - halfSpan, 22 + row, halfSpan * 2, 2, "#d6b88d");
-      }
-
-      // Solid timber eaves beam sealing the roof-to-wall joint completely
-      px(6, 52, 108, 3, roofTrim);
-      px(14, 54, 92, 3, "#78350f");
-
-      // Gable attic window
-      px(55, 32, 10, 10, "#451a03");
-      px(57, 34, 6, 6, "#fef08a");
-
-      // 5. Stone Foundation Base
-      px(12, 94, 96, 10, "#475569");
-      px(14, 96, 20, 4, "#64748b");
-      px(40, 96, 24, 4, "#64748b");
-      px(72, 96, 28, 4, "#64748b");
-
-      // 6. Front Wooden Door
-      px(24, 66, 18, 28, "#451a03");
-      px(26, 68, 14, 26, "#78350f");
-      px(36, 80, 2, 2, "#fbbf24");
-      px(22, 94, 22, 4, "#94a3b8");
-
-      // 7. Two Warm Paned Windows
-      const drawWindow = (wx, wy) => {
-        px(wx, wy, 18, 16, "#451a03");
-        px(wx + 2, wy + 2, 14, 12, "#fde047");
-        px(wx + 8, wy + 2, 2, 12, "#451a03");
-        px(wx + 2, wy + 7, 14, 2, "#451a03");
-        px(wx - 1, wy + 16, 20, 2, "#78350f");
-      };
-      drawWindow(58, 64);
-      drawWindow(82, 64);
-
-      ctx.restore();
+    function blitCrop(g, key, x, baseY, scale, sx, sy, sw, sh, opts = {}) {
+      const img = sprites[key];
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const dw = sw * scale;
+      const dh = sh * scale;
+      const flip = Boolean(opts.flip);
+      g.save();
+      g.globalAlpha = opts.alpha == null ? 1 : opts.alpha;
+      g.imageSmoothingEnabled = false;
+      g.translate(Math.round(x), Math.round(baseY));
+      if (flip) g.scale(-1, 1);
+      g.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh, dw, dh);
+      g.restore();
     }
 
-    // =========================================================================
-    // 4. ZONES, QUICK PROMPTS & UI SYNC
-    // =========================================================================
+    /* =====================================================================
+       5. ZONES & MENTOR ROOMS
+       ===================================================================== */
     const ZONES = [
       {
         id: "zone1",
         badge: "Room: Command Center",
-        title: "Zone 1: Command Center",
+        title: "Command Center",
         subtitle: "Mentor Chat & Architecture",
-        desc: "<strong>Command Center:</strong> General DS mentor &amp; architecture Q&amp;A (SQL schemas, model metrics, portfolio).",
+        desc: "<strong>Command Center:</strong> General DS mentor &amp; architecture Q&amp;A — SQL schemas, model metrics, and portfolio strategy.",
         placeholder: "Ask about your SQL schema, model metrics, or portfolio...",
-        color: "#34d399",
-        bg: "rgba(16, 185, 129, 0.14)",
-        x: 24, y: 245, w: 390, h: 230,
-        stand: { x: 245, y: 465 },
+        color: "#4ade80",
+        marker: { x: 245, y: 620 },
+        stand: { x: 245, y: 580 },
+        hit: { x: 26, y: 150, w: 410, h: 510 },
         prompts: [
           "Review my 3NF SQL schema",
           "Explain precision vs recall tradeoff",
@@ -607,14 +983,14 @@
       {
         id: "zone2",
         badge: "Room: Library & Archive",
-        title: "Zone 2: Library & Archive",
+        title: "Library & Archive",
         subtitle: "Saved Project Memory",
         desc: "<strong>Library &amp; Archive:</strong> Recall past project notes, saved SQL patterns, and dataset documentation.",
         placeholder: "Search or summarize your saved project memory...",
         color: "#fbbf24",
-        bg: "rgba(245, 158, 11, 0.10)",
-        x: 430, y: 245, w: 420, h: 230,
-        stand: { x: 640, y: 472 },
+        marker: { x: 640, y: 620 },
+        stand: { x: 640, y: 556 },
+        hit: { x: 448, y: 160, w: 384, h: 500 },
         prompts: [
           "Summarize my saved project notes",
           "Recall my ETL cleaning checklist",
@@ -624,14 +1000,14 @@
       {
         id: "zone3",
         badge: "Room: Analytics Studio",
-        title: "Zone 3: Analytics Studio",
+        title: "Analytics Studio",
         subtitle: "SQL, R & Python Modeling",
         desc: "<strong>Analytics Studio:</strong> Debug SQL window functions, pandas pipelines, feature engineering, and model validation.",
         placeholder: "Paste SQL, Python, or R code to optimize or debug...",
         color: "#38bdf8",
-        bg: "rgba(56, 189, 248, 0.10)",
-        x: 866, y: 245, w: 390, h: 230,
-        stand: { x: 1040, y: 465 },
+        marker: { x: 1040, y: 668 },
+        stand: { x: 1030, y: 644 },
+        hit: { x: 872, y: 200, w: 390, h: 477 },
         prompts: [
           "Write a DENSE_RANK SQL query",
           "Check my model for data leakage",
@@ -641,14 +1017,14 @@
       {
         id: "zone4",
         badge: "Room: Habitat Lounge",
-        title: "Zone 4: Habitat Lounge",
+        title: "Habitat Lounge",
         subtitle: "Career & Portfolio Prep",
         desc: "<strong>Habitat Lounge:</strong> Polish resume bullets, README storytelling, and technical interview answers.",
         placeholder: "Ask for resume bullet rewrites, README polish, or mock interview prep...",
-        color: "#818cf8",
-        bg: "rgba(129, 140, 248, 0.14)",
-        x: 24, y: 492, w: 1232, h: 195,
-        stand: { x: 360, y: 645 },
+        color: "#c4b5fd",
+        marker: { x: 640, y: 748 },
+        stand: { x: 640, y: 720 },
+        hit: { x: 330, y: 664, w: 620, h: 136 },
         prompts: [
           "Rewrite my project for a DS resume",
           "Give me a mock SQL interview question",
@@ -657,423 +1033,2533 @@
       }
     ];
 
+    let activeZone = ZONES[1];
+    let hoverZone = null;
+    let hoverPet = null;
+    let hoverCharacter = false;
     let currentSeason = "Normal";
     let isAnimPlaying = true;
-    let showZoneLabels = true;
-    let activeZone = ZONES[1];
+    let showGroundMarkers = true;
+    let ambientTime = 0;
+    let worldTime = 0;
 
+    // ------------------------------------------------------------------
+    // Mentor flavor lines. Original, Shikamaru-inspired one-liners that
+    // occasionally pop above the character, tied to mentoring and DS.
+    // ------------------------------------------------------------------
+    const MENTOR_LINES = {
+      welcome: [
+        "Tch. Welcome to the Sanctuary. Let's make your data boring—in a good way.",
+        "I was going to watch clouds, but your pipeline looked lonely."
+      ],
+      idle: [
+        "What a drag... a clean schema is still worth the effort.",
+        "A good model is like shogi: one move ahead beats ten features.",
+        "Before chasing accuracy, ask what decision this model changes.",
+        "If the baseline wins, let it win. Ego is not a feature.",
+        "Data leakage is the quiet kind of trouble. Check your splits.",
+        "Version your data. Future you is already annoyed.",
+        "Don't ship a dashboard nobody asked for.",
+        "Simplicity is efficient. Complicated is just busy.",
+        "The best metric is the one your stakeholder actually understands.",
+        "A notebook is not a product. Wrap it, test it, document it.",
+        "Lazy is fine—automate the boring parts.",
+        "That cloud looks like a residual plot. Troublesome.",
+        "Write the README like someone else has to run it at 2 a.m.",
+        "No shortcuts. Well... one or two. Document them.",
+        "A mentor plans for the handoff, not the demo.",
+        "Small, boring, repeatable. That's the real flex.",
+        "I'd rather watch clouds. But the deploy is failing.",
+        "Tch. That metric is doing more work than the model.",
+        "Troublesome. But fixable."
+      ],
+      zone1: [
+        "Architecture first. Pretty charts can wait.",
+        "A schema is a promise. Keep it.",
+        "If you can't explain the system on one page, it's too complicated.",
+        "Draw the boxes before you write the SQL.",
+        "Reliability beats cleverness. Every time.",
+        "The best architecture is the one you can still debug next year."
+      ],
+      zone2: [
+        "Old notes are cheap consultants.",
+        "If it worked once, write down why.",
+        "Memory is just a well-indexed archive.",
+        "Future you will thank present you for the README.",
+        "A decision log is a form of self-defense.",
+        "Good documentation is a gift to everyone who inherits the repo."
+      ],
+      zone3: [
+        "Window functions are powerful. Don't show off.",
+        "Check the split before you brag about the score.",
+        "A slow query is usually a missing index and a missing thought.",
+        "Feature engineering is just asking better questions.",
+        "If the model can't be validated, it's a rumor.",
+        "Tune the problem before you tune the hyperparameters."
+      ],
+      zone4: [
+        "A portfolio is a story, not a pile of notebooks.",
+        "Interviewers can smell a metric you don't understand.",
+        "Explain the impact, then the method.",
+        "Career moves are like shogi. Set up the next two.",
+        "Take the break. Burnout is a terrible baseline.",
+        "The best projects are the ones you can explain simply."
+      ],
+      click: [
+        "Tch. I'm right here. Ask the console something.",
+        "What a drag. Fine—what are we fixing?",
+        "You clicked me. I hope this is about a model, not another dashboard.",
+        "I was watching that cloud. This better be good.",
+        "Make it quick. I have a nap scheduled."
+      ],
+      nap: [
+        "Five more minutes... fine. Show me the query.",
+        "I wasn't sleeping. I was reviewing residuals with my eyes closed.",
+        "Zzz... okay, okay. What broke?"
+      ]
+    };
+
+    // Chatter frequency control. One HUD button cycles these.
+    const CHATTER_MODES = [
+      { id: "normal", label: "Normal", cooldown: [15, 24], idle: 11 },
+      { id: "chatty", label: "Chatty", cooldown: [8, 14], idle: 7 },
+      { id: "sparse", label: "Sparse", cooldown: [30, 45], idle: 18 },
+      { id: "off", label: "Off", cooldown: [999, 999], idle: 999 }
+    ];
+    let chatterIndex = 0;
+    const currentChatter = () => CHATTER_MODES[chatterIndex];
+
+
+    const speech = {
+      active: false,
+      text: "",
+      pool: "idle",
+      color: "#4ade80",
+      startTime: 0,
+      duration: 5.6
+    };
+    const speechBags = {};
+    let speechCooldown = 0;
+    let pendingZoneSpeech = null;
+    let welcomeTimer = 2.8;
+
+    function pickSpeechLine(pool) {
+      const source = MENTOR_LINES[pool] || MENTOR_LINES.idle;
+      if (!speechBags[pool] || speechBags[pool].length === 0) {
+        speechBags[pool] = source.slice();
+        for (let i = speechBags[pool].length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [speechBags[pool][i], speechBags[pool][j]] = [speechBags[pool][j], speechBags[pool][i]];
+        }
+      }
+      return speechBags[pool].pop();
+    }
+
+    function showSpeech(pool, duration = 5.6) {
+      const mode = currentChatter();
+      const cooldownMode = mode.id === "off" ? CHATTER_MODES[0] : mode;
+      speech.text = pickSpeechLine(pool);
+      speech.pool = pool;
+      speech.color = activeZone.color;
+      speech.startTime = worldTime;
+      speech.duration = duration;
+      speech.active = true;
+      speechCooldown = worldTime + cooldownMode.cooldown[0] + Math.random() * (cooldownMode.cooldown[1] - cooldownMode.cooldown[0]);
+      character.idleTime = 0;
+    }
+
+    function queueZoneSpeech(zone) {
+      if (currentChatter().id === "off") return;
+      pendingZoneSpeech = {
+        pool: zone.id,
+        x: zone.stand.x,
+        y: zone.stand.y,
+        at: worldTime + 1.0
+      };
+    }
+
+    function updateSpeech(dt) {
+      const mode = currentChatter();
+
+      if (speech.active && worldTime - speech.startTime >= speech.duration) {
+        speech.active = false;
+      }
+
+      if (welcomeTimer > 0) {
+        welcomeTimer -= dt;
+        if (
+          welcomeTimer <= 0 &&
+          mode.id !== "off" &&
+          !speech.active &&
+          !character.moving &&
+          !pendingZoneSpeech &&
+          activeZone === ZONES[1]
+        ) {
+          showSpeech("welcome", 6.2);
+        }
+      }
+
+      if (pendingZoneSpeech && worldTime >= pendingZoneSpeech.at) {
+        const dx = character.x - pendingZoneSpeech.x;
+        const dy = character.y - pendingZoneSpeech.y;
+        if (!character.moving && dx * dx + dy * dy < 100) {
+          showSpeech(pendingZoneSpeech.pool, 5.6);
+          pendingZoneSpeech = null;
+        } else if (worldTime - pendingZoneSpeech.at > 9) {
+          pendingZoneSpeech = null;
+        }
+      }
+
+      if (
+        mode.id !== "off" &&
+        !speech.active &&
+        !pendingZoneSpeech &&
+        welcomeTimer <= 0 &&
+        !character.moving &&
+        character.idleTime > mode.idle &&
+        worldTime > speechCooldown
+      ) {
+        showSpeech("idle");
+      }
+    }
+
+    function zoneAt(x, y) {
+      for (const zone of ZONES) {
+        const h = zone.hit;
+        if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return zone;
+      }
+      return null;
+    }
+
+    /* =====================================================================
+       6. WORLD LAYOUT — LANDMARKS, PROPS, AND SOLID FOOTPRINTS
+       ===================================================================== */
+    const TREES = [
+      // Zone 1 — large leafy oak, rooted upper-left, clear of the center path.
+      { key: "tree", x: 185, base: 502, scale: 1.65, shadow: [100, 17, 0.11] },
+      // Zone 3 — weeping willow, background-right behind the analytics deck.
+      { key: "willow", x: 1148, base: 520, scale: 1.55, shadow: [90, 15, 0.11] },
+      // Zone 4 — birches around the perimeter at varied depths.
+      { key: "birch", x: 54, base: 730, scale: 1.55, shadow: [27, 6, 0.13] },
+      { key: "birch", x: 1246, base: 710, scale: 1.6, shadow: [28, 6, 0.13] },
+      { key: "birch", x: 340, base: 778, scale: 1.45, shadow: [23, 5, 0.12] }
+    ];
+
+    const SPRITE_PROPS = [
+      // Zone 1 — outdoor tactical desk.
+      { key: "Workbench.png", x: 145, base: 592, scale: 1.6, shadow: [50, 9, 0.14] },
+      // Zone 2 — potted greenery flanking the cottage step.
+      { key: "Garden_Decorations.png", crop: [0, 0, 32, 32], x: 514, base: 502, scale: 1.7, shadow: [17, 4, 0.13] },
+      { key: "Garden_Decorations.png", crop: [32, 0, 32, 32], x: 766, base: 502, scale: 1.7, shadow: [17, 4, 0.13] },
+      // Zone 3 — analytics workstations, set slightly forward of the willow.
+      { key: "Alchemy_Decor.png", crop: [72, 0, 48, 64], x: 960, base: 592, scale: 1.8, shadow: [40, 8, 0.14] },
+      { key: "Alchemy_Decor.png", crop: [124, 0, 40, 64], x: 1040, base: 600, scale: 1.8, shadow: [34, 7, 0.14] },
+      { key: "Workbench.png", x: 1132, base: 608, scale: 1.6, shadow: [50, 9, 0.14] },
+      // Zone 4 — bonsai and critters around the lounge rug.
+      { key: "Bonsai.png", x: 185, base: 760, scale: 1.7, shadow: [40, 8, 0.14] },
+      { id: "fox", pet: true, key: "fox.png", x: 530, base: 722, scale: 1.8, shadow: [17, 5, 0.14], sheet: [32, 32], fps: 4.2, phase: 0.0, range: 18, speed: 14, sleepy: 0.25 },
+      { id: "doggy", pet: true, key: "doggy.png", x: 735, base: 754, scale: 1.9, shadow: [20, 5, 0.14], sheet: [32, 32], fps: 3.6, phase: 1.7, range: 0, speed: 0, sleepy: 0.4 },
+      { id: "fatcat", pet: true, key: "fat_cat.png", x: 820, base: 728, scale: 1.7, shadow: [15, 4, 0.14], sheet: [32, 32], fps: 3.0, phase: 3.1, range: 0, speed: 0, sleepy: 0.72 }
+    ];
+
+    // ------------------------------------------------------------------
+    // Pet mood + reactions
+    // ------------------------------------------------------------------
+    const petStates = new Map();
+    const hearts = [];
+
+    function getPetState(prop) {
+      let state = petStates.get(prop.id);
+      if (!state) {
+        const startsAsleep = Math.random() < prop.sleepy * 0.7;
+        state = {
+          x: prop.x,
+          targetX: prop.x,
+          facing: 1,
+          mode: startsAsleep ? "sleep" : "awake",
+          modeTimer: startsAsleep ? 4 + Math.random() * 5 : 4 + Math.random() * 5,
+          wanderTimer: 2 + Math.random() * 4,
+          reaction: 0
+        };
+        petStates.set(prop.id, state);
+      }
+      return state;
+    }
+
+    function spawnHearts(x, y) {
+      for (let i = 0; i < 5; i++) {
+        hearts.push({
+          x: x + (Math.random() - 0.5) * 30,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 24,
+          vy: -18 - Math.random() * 18,
+          life: 0,
+          max: 1.0 + Math.random() * 0.5,
+          size: 1.8 + Math.random() * 1.2,
+          color: i % 2 ? "#fb7185" : "#fda4af"
+        });
+      }
+      if (hearts.length > 60) hearts.splice(0, hearts.length - 60);
+    }
+
+    function reactPet(prop) {
+      const state = getPetState(prop);
+      state.reaction = 1.6;
+      state.mode = "awake";
+      state.modeTimer = 8 + Math.random() * 6;
+      spawnHearts(state.x, prop.base - 34);
+    }
+
+    function updatePets(dt) {
+      for (const prop of SPRITE_PROPS) {
+        if (!prop.pet) continue;
+        const state = getPetState(prop);
+
+        state.modeTimer -= dt;
+        state.reaction = Math.max(0, state.reaction - dt);
+
+        if (state.reaction > 0) {
+          state.mode = "awake";
+        } else if (state.mode === "sleep") {
+          if (state.modeTimer <= 0) {
+            state.mode = "awake";
+            state.modeTimer = 6 + Math.random() * 8;
+          }
+        } else {
+          if (state.modeTimer <= 0) {
+            if (Math.random() < prop.sleepy) {
+              state.mode = "sleep";
+              state.modeTimer = 7 + Math.random() * 11;
+            } else {
+              state.modeTimer = 6 + Math.random() * 9;
+            }
+          }
+
+          if (state.mode === "awake" && prop.range > 0) {
+            state.wanderTimer -= dt;
+            if (state.wanderTimer <= 0) {
+              state.wanderTimer = 3 + Math.random() * 6;
+              state.targetX = prop.x + (Math.random() * 2 - 1) * prop.range;
+            }
+            const dx = state.targetX - state.x;
+            if (Math.abs(dx) > 0.6) {
+              const step = Math.sign(dx) * Math.min(Math.abs(dx), prop.speed * dt);
+              state.x += step;
+              state.facing = dx < 0 ? -1 : 1;
+            }
+          }
+        }
+      }
+
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const heart = hearts[i];
+        heart.life += dt;
+        heart.x += heart.vx * dt;
+        heart.y += heart.vy * dt;
+        heart.vy -= 6 * dt;
+        if (heart.life >= heart.max) hearts.splice(i, 1);
+      }
+    }
+
+    function petAt(x, y) {
+      for (const prop of SPRITE_PROPS) {
+        if (!prop.pet) continue;
+        const state = getPetState(prop);
+        if (Math.abs(x - state.x) < 29 && y > prop.base - 40 && y < prop.base + 8) {
+          return prop;
+        }
+      }
+      return null;
+    }
+
+    function characterAt(x, y) {
+      return Math.abs(x - character.x) < 26 && y > character.y - 98 && y < character.y + 6;
+    }
+
+
+    const SIGNS = [
+      { x: 398, base: 562 }
+    ];
+
+    // These are deliberate footprints, not decorative rectangles: they keep feet out of
+    // tree canopies, cottage walls, workbenches, and pets.
+    const OBSTACLES = [
+      // Only architecture and large furniture are solid. Small decorative props
+      // (planters, pets, birch trunks, the signpost) are intentionally
+      // non-blocking so the character never snags on a thin pole mid-walk.
+      //
+      // Cottage facade + foundation (character always remains in front of the step).
+      { kind: "rect", x: 476, y: 300, w: 328, h: 197 },
+      // Oak canopy floor — cannot wander up into the leaves.
+      { kind: "rect", x: 0, y: 300, w: 414, h: 224 },
+      // Willow canopy / trunk — blocks the back-right pocket behind the tree.
+      { kind: "rect", x: 1000, y: 300, w: 280, h: 248 },
+      // Zone 1 desk.
+      { kind: "rect", x: 92, y: 566, w: 106, h: 30 },
+      // Analytics workstations.
+      { kind: "rect", x: 915, y: 570, w: 90, h: 26 },
+      { kind: "rect", x: 1004, y: 578, w: 72, h: 26 },
+      { kind: "rect", x: 1076, y: 586, w: 112, h: 26 }
+    ];
+
+    function canStand(x, y) {
+      if (x < WALK_BOUNDS.minX || x > WALK_BOUNDS.maxX) return false;
+      if (y < WALK_BOUNDS.minY || y > WALK_BOUNDS.maxY) return false;
+
+      for (const o of OBSTACLES) {
+        if (o.kind === "rect") {
+          if (
+            x > o.x - CHAR_RADIUS &&
+            x < o.x + o.w + CHAR_RADIUS &&
+            y > o.y - CHAR_RADIUS &&
+            y < o.y + o.h + CHAR_RADIUS
+          ) return false;
+        } else {
+          const dx = x - o.x;
+          const dy = y - o.y;
+          const r = o.r + CHAR_RADIUS;
+          if (dx * dx + dy * dy < r * r) return false;
+        }
+      }
+      return true;
+    }
+
+    function findFreePoint(x, y) {
+      const cx = clamp(x, WALK_BOUNDS.minX, WALK_BOUNDS.maxX);
+      const cy = clamp(y, WALK_BOUNDS.minY, WALK_BOUNDS.maxY);
+      if (canStand(cx, cy)) return { x: cx, y: cy };
+
+      for (let radius = 8; radius <= 112; radius += 8) {
+        for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 8) {
+          const px = cx + Math.cos(angle) * radius;
+          const py = cy + Math.sin(angle) * radius;
+          if (canStand(px, py)) return { x: px, y: py };
+        }
+      }
+      return { x: character.x, y: character.y };
+    }
+
+    /* =====================================================================
+       7. CHARACTER STATE
+       ===================================================================== */
+    const character = {
+      x: ZONES[1].stand.x,
+      y: ZONES[1].stand.y,
+      targetX: ZONES[1].stand.x,
+      targetY: ZONES[1].stand.y,
+      vx: 0,
+      vy: 0,
+      maxSpeed: 205,
+      facing: 1,
+      moving: false,
+      walkCycle: 0,
+      idleTime: 0,
+      lastStepPhase: -1,
+      fidget: null,
+      fidgetCooldown: 14 + Math.random() * 8
+    };
+
+    const dust = [];
+    const footprints = [];
+    const leafScuffs = [];
+    const clickFx = [];
+
+    function setWalkTarget(x, y) {
+      const point = findFreePoint(x, y);
+      character.targetX = point.x;
+      character.targetY = point.y;
+    }
+
+    function spawnDust() {
+      dust.push({
+        x: character.x + (Math.random() - 0.5) * 12,
+        y: character.y,
+        r: 1.6 + Math.random() * 1.8,
+        life: 0,
+        max: 0.42 + Math.random() * 0.2
+      });
+      if (dust.length > 40) dust.shift();
+    }
+
+    function spawnFootstep(stepPhase) {
+      const side = stepPhase === 0 ? -1 : 1;
+
+      if (currentSeason === "Winter") {
+        footprints.push({
+          x: character.x + side * 4,
+          y: character.y + (side > 0 ? 1 : 0),
+          side,
+          life: 0,
+          max: 6.5
+        });
+        if (footprints.length > 34) footprints.shift();
+      } else if (currentSeason === "Autumn") {
+        for (let i = 0; i < 2; i++) {
+          leafScuffs.push({
+            x: character.x + side * 4 + (Math.random() - 0.5) * 6,
+            y: character.y,
+            vx: side * (5 + Math.random() * 12),
+            vy: -6 - Math.random() * 10,
+            life: 0,
+            max: 0.45 + Math.random() * 0.25,
+            color: Math.random() > 0.5 ? "#c2762f" : "#a8542a"
+          });
+        }
+        if (leafScuffs.length > 44) leafScuffs.splice(0, leafScuffs.length - 44);
+      } else {
+        spawnDust();
+      }
+    }
+
+    function updateGroundFx(dt) {
+      for (let i = dust.length - 1; i >= 0; i--) {
+        const d = dust[i];
+        d.life += dt;
+        if (d.life >= d.max) dust.splice(i, 1);
+      }
+
+      for (let i = footprints.length - 1; i >= 0; i--) {
+        const f = footprints[i];
+        f.life += dt;
+        if (f.life >= f.max) footprints.splice(i, 1);
+      }
+
+      for (let i = leafScuffs.length - 1; i >= 0; i--) {
+        const s = leafScuffs[i];
+        s.life += dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.vy += 16 * dt;
+        if (s.life >= s.max) leafScuffs.splice(i, 1);
+      }
+    }
+
+    function startFidget() {
+      const roll = Math.random();
+      const choice = roll < 0.35
+        ? { name: "stretch", row: 4, duration: 1.6, frames: 4, rate: 4.0 }
+        : roll < 0.70
+          ? { name: "wave", row: 5, duration: 2.2, frames: 6, rate: 4.0 }
+          : { name: "nap", row: 6, duration: 6.5, frames: 10, rate: 3.2 };
+
+      character.fidget = { ...choice, start: worldTime };
+      character.idleTime = 0;
+    }
+
+    function updateFidget(dt) {
+      if (character.moving) {
+        if (character.fidget) character.fidget = null;
+        character.fidgetCooldown = Math.max(character.fidgetCooldown, 6);
+        return;
+      }
+
+      if (character.fidget) {
+        const fidget = character.fidget;
+        if (worldTime - fidget.start >= fidget.duration) {
+          const wasNap = fidget.name === "nap";
+          character.fidget = null;
+          character.fidgetCooldown = 20 + Math.random() * 14;
+          if (wasNap && currentChatter().id !== "off") {
+            showSpeech("nap", 4.6);
+          }
+        }
+        return;
+      }
+
+      character.fidgetCooldown -= dt;
+      if (
+        character.fidgetCooldown <= 0 &&
+        character.idleTime > 14 &&
+        !speech.active &&
+        !pendingZoneSpeech
+      ) {
+        startFidget();
+      }
+    }
+
+    function spawnClickFx(x, y, color) {
+      clickFx.push({ x, y, color, life: 0, max: 0.62 });
+      if (clickFx.length > 6) clickFx.shift();
+    }
+
+    function updateCharacter(dt) {
+      const dx = character.targetX - character.x;
+      const dy = character.targetY - character.y;
+      const dist = Math.hypot(dx, dy);
+
+      let desiredVx = 0;
+      let desiredVy = 0;
+
+      if (dist > 2) {
+        // Arrive behaviour: glide to a stop instead of snapping at the destination.
+        const speed = character.maxSpeed * clamp(dist / 112, 0.16, 1);
+        desiredVx = (dx / dist) * speed;
+        desiredVy = (dy / dist) * speed;
+      }
+
+      const ease = 1 - Math.exp(-10 * dt);
+      character.vx += (desiredVx - character.vx) * ease;
+      character.vy += (desiredVy - character.vy) * ease;
+
+      // Axis-separated movement lets the character slide naturally around solid props.
+      let blockedX = false;
+      let blockedY = false;
+      const nx = character.x + character.vx * dt;
+      if (canStand(nx, character.y)) {
+        character.x = nx;
+      } else {
+        character.vx = 0;
+        blockedX = true;
+      }
+
+      const ny = character.y + character.vy * dt;
+      if (canStand(character.x, ny)) {
+        character.y = ny;
+      } else {
+        character.vy = 0;
+        blockedY = true;
+      }
+
+      // If both axes are blocked by a round prop, take one small lateral step so
+      // the character eases around the obstacle instead of grinding to a halt.
+      if (blockedX && blockedY && dist > 20) {
+        const sideX = -dy / dist;
+        const sideY = dx / dist;
+        const step = Math.max(2, character.maxSpeed * 0.55 * dt);
+        let best = null;
+        let bestScore = Infinity;
+        let chosenSign = 1;
+
+        for (const sign of [1, -1]) {
+          const sx = character.x + sideX * sign * step;
+          const sy = character.y + sideY * sign * step;
+          if (!canStand(sx, sy)) continue;
+          const score = Math.hypot(character.targetX - sx, character.targetY - sy);
+          if (score < bestScore) {
+            bestScore = score;
+            best = { x: sx, y: sy };
+            chosenSign = sign;
+          }
+        }
+
+        if (best) {
+          character.x = best.x;
+          character.y = best.y;
+          character.vx = sideX * chosenSign * 24;
+          character.vy = sideY * chosenSign * 24;
+        }
+      }
+
+      let speed = Math.hypot(character.vx, character.vy);
+      if (dist < 2.4 && speed < 14) {
+        character.x = character.targetX;
+        character.y = character.targetY;
+        character.vx = 0;
+        character.vy = 0;
+        speed = 0;
+      }
+
+      character.moving = speed > 14 && dist > 1.5;
+
+      if (Math.abs(character.vx) > 8) {
+        character.facing = character.vx < 0 ? -1 : 1;
+      }
+
+      if (character.moving) {
+        const ratio = clamp(speed / character.maxSpeed, 0, 1);
+        character.walkCycle = (character.walkCycle + dt * (0.45 + ratio * 1.05)) % 1000;
+        character.idleTime = 0;
+
+        if (speed > 35) {
+          const stepPhase = Math.floor((character.walkCycle % 1) * 2);
+          if (stepPhase !== character.lastStepPhase) {
+            character.lastStepPhase = stepPhase;
+            spawnFootstep(stepPhase);
+          }
+        }
+      } else {
+        character.idleTime += dt;
+        character.walkCycle = 0;
+        character.lastStepPhase = -1;
+      }
+
+      updateGroundFx(dt);
+
+      // Click ripple
+      for (let i = clickFx.length - 1; i >= 0; i--) {
+        const fx = clickFx[i];
+        fx.life += dt;
+        if (fx.life >= fx.max) clickFx.splice(i, 1);
+      }
+    }
+
+    /* =====================================================================
+       8. AMBIENT WORLD STATE
+       ===================================================================== */
+    const clouds = [
+      { key: "cloud4.png", x: -40, y: 86, scale: 2.6, speed: 4.2, alpha: 0.52 },
+      { key: "cloud5.png", x: 250, y: 48, scale: 2.2, speed: 2.8, alpha: 0.66 },
+      { key: "cloud3.png", x: 620, y: 124, scale: 2.4, speed: 5.2, alpha: 0.42 },
+      { key: "cloud2.png", x: 900, y: 70, scale: 2.5, speed: 3.4, alpha: 0.58 },
+      { key: "cloud1.png", x: 1090, y: 150, scale: 2.7, speed: 6.0, alpha: 0.4 }
+    ];
+
+    const snowflakes = Array.from({ length: 110 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.7 + Math.random() * 2.2,
+      vy: 24 + Math.random() * 48,
+      vx: -12 + Math.random() * 24,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.4 + Math.random() * 0.6
+    }));
+
+    const autumnLeaves = Array.from({ length: 36 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      w: 4 + Math.random() * 4,
+      h: 2.5 + Math.random() * 2.5,
+      vy: 18 + Math.random() * 34,
+      vx: 10 + Math.random() * 26,
+      rot: Math.random() * Math.PI * 2,
+      spin: -2.2 + Math.random() * 4.4,
+      phase: Math.random() * Math.PI * 2,
+      color: Math.random() > 0.5 ? "#f59e0b" : "#ea580c"
+    }));
+
+    const motes = Array.from({ length: 26 }, () => ({
+      x: Math.random() * W,
+      y: 540 + Math.random() * (H - 540),
+      r: 0.9 + Math.random() * 1.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.5 + Math.random() * 1.1
+    }));
+
+    function updateAmbient(dt) {
+      for (const c of clouds) {
+        c.x += c.speed * dt;
+        if (c.x > W + 120) c.x = -260;
+      }
+
+      if (currentSeason === "Winter") {
+        for (const s of snowflakes) {
+          s.y += s.vy * dt;
+          s.x += (s.vx + Math.sin(ambientTime * 1.3 + s.phase) * 10) * dt;
+          if (s.y > H + 4) {
+            s.y = -6;
+            s.x = Math.random() * W;
+          }
+          if (s.x < -8) s.x = W + 8;
+          if (s.x > W + 8) s.x = -8;
+        }
+      } else if (currentSeason === "Autumn") {
+        for (const l of autumnLeaves) {
+          l.y += l.vy * dt;
+          l.x += (l.vx + Math.sin(ambientTime * 1.7 + l.phase) * 18) * dt;
+          l.rot += l.spin * dt;
+          if (l.y > H + 10 || l.x > W + 14) {
+            l.y = -10;
+            l.x = Math.random() * W;
+            l.rot = Math.random() * Math.PI * 2;
+          }
+        }
+      } else {
+        for (const m of motes) {
+          m.x += Math.sin(ambientTime * 0.55 * m.speed + m.phase) * 12 * dt;
+          m.y += Math.cos(ambientTime * 0.45 * m.speed + m.phase) * 9 * dt;
+          if (m.x < -10) m.x = W + 10;
+          if (m.x > W + 10) m.x = -10;
+          if (m.y < 510) m.y = H - 12;
+          if (m.y > H - 4) m.y = 520;
+        }
+      }
+    }
+
+    /* =====================================================================
+       9. STATIC BACKGROUND (CACHED, REBUILT PER SEASON)
+       ===================================================================== */
+    const bgCanvas = document.createElement("canvas");
+    bgCanvas.width = W;
+    bgCanvas.height = H;
+    const bgCtx = bgCanvas.getContext("2d");
+
+    function pathHalfWidth(y) {
+      const t = clamp((y - HORIZON) / (H - HORIZON), 0, 1);
+      return 64 + t * 126;
+    }
+
+    function isOnPath(x, y, pad = 0) {
+      if (y < HORIZON) return false;
+      return Math.abs(x - 640) < pathHalfWidth(y) + pad;
+    }
+
+    function drawBackdropHill(g, baseY, amp, color, phase) {
+      g.fillStyle = color;
+      g.beginPath();
+      g.moveTo(0, H);
+      g.lineTo(0, baseY);
+      for (let x = 0; x <= W; x += 8) {
+        const y = baseY
+          - Math.sin(x * 0.0048 + phase) * amp
+          - Math.sin(x * 0.0115 + phase * 1.7) * amp * 0.32;
+        g.lineTo(x, y);
+      }
+      g.lineTo(W, H);
+      g.closePath();
+      g.fill();
+    }
+
+    function drawGroundDetail(g) {
+      const pal = PALETTES[currentSeason];
+      const rng = mulberry32(1337);
+
+      // Scattered tufts and flowers, avoided on the stone path and patio.
+      const tuftCount = currentSeason === "Winter" ? 0 : 180;
+      for (let i = 0; i < tuftCount; i++) {
+        const x = rng() * W;
+        const y = HORIZON + 16 + rng() * (H - HORIZON - 24);
+        if (isOnPath(x, y, 8)) continue;
+        if (y < 520 && x > 452 && x < 828) continue;
+        if (y > 512 && x > 870 && y < 660) continue;
+        const h = 2 + Math.floor(rng() * 4);
+        g.strokeStyle = pal.tufts[i % pal.tufts.length];
+        g.lineWidth = 1;
+        g.globalAlpha = 0.35 + rng() * 0.35;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x - 1, y - h);
+        g.stroke();
+        if (rng() > 0.55) {
+          g.beginPath();
+          g.moveTo(x + 1, y);
+          g.lineTo(x + 2, y - h * 0.7);
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+
+      if (currentSeason !== "Winter") {
+        const flowerCount = 66;
+        for (let i = 0; i < flowerCount; i++) {
+          const x = rng() * W;
+          const y = HORIZON + 24 + rng() * (H - HORIZON - 34);
+          if (isOnPath(x, y, 12)) continue;
+          if (y < 525 && x > 450 && x < 830) continue;
+          if (y > 512 && x > 868 && y < 664) continue;
+          const color = pal.flowers[i % pal.flowers.length];
+          g.fillStyle = color;
+          g.fillRect(Math.round(x), Math.round(y - 3), 2, 2);
+          g.fillRect(Math.round(x - 2), Math.round(y - 2), 1, 1);
+          g.fillRect(Math.round(x + 2), Math.round(y - 2), 1, 1);
+          g.fillStyle = hexToRgba(color, 0.35);
+          g.fillRect(Math.round(x), Math.round(y + 1), 1, 2);
+        }
+      }
+
+      if (currentSeason === "Autumn") {
+        for (let i = 0; i < 55; i++) {
+          const x = rng() * W;
+          const y = HORIZON + 18 + rng() * (H - HORIZON - 24);
+          if (isOnPath(x, y, 4)) continue;
+          g.fillStyle = rng() > 0.5 ? "#b56a32" : "#8f4a24";
+          g.globalAlpha = 0.35 + rng() * 0.3;
+          g.fillRect(Math.round(x), Math.round(y), 3, 2);
+        }
+        g.globalAlpha = 1;
+      }
+
+      if (currentSeason === "Winter") {
+        for (let i = 0; i < 55; i++) {
+          const x = rng() * W;
+          const y = HORIZON + 16 + rng() * (H - HORIZON - 22);
+          if (isOnPath(x, y, 4)) continue;
+          g.fillStyle = rng() > 0.5 ? "rgba(255,255,255,.8)" : "rgba(190,214,235,.65)";
+          g.fillRect(Math.round(x), Math.round(y), 1 + Math.floor(rng() * 2), 1);
+        }
+      }
+    }
+
+    function drawPath(g) {
+      const pal = PALETTES[currentSeason];
+      const rng = mulberry32(8642);
+
+      // Main walkway.
+      g.beginPath();
+      g.moveTo(640 - 64, HORIZON);
+      g.lineTo(640 + 64, HORIZON);
+      g.lineTo(640 + 190, H);
+      g.lineTo(640 - 190, H);
+      g.closePath();
+      g.fillStyle = pal.path;
+      g.fill();
+      g.strokeStyle = pal.pathEdge;
+      g.lineWidth = 3;
+      g.stroke();
+
+      // Flagstone courses clipped to the walkway.
+      g.save();
+      g.beginPath();
+      g.moveTo(640 - 64, HORIZON);
+      g.lineTo(640 + 64, HORIZON);
+      g.lineTo(640 + 190, H);
+      g.lineTo(640 - 190, H);
+      g.closePath();
+      g.clip();
+
+      let y = HORIZON + 5;
+      let row = 0;
+      while (y < H) {
+        const t = clamp((y - HORIZON) / (H - HORIZON), 0, 1);
+        const half = 64 + t * 126;
+        const rowH = 10 + t * 18;
+        const cell = 30 + t * 34;
+        const offset = (row % 2) * cell * 0.5;
+
+        for (let x = 640 - half - offset; x < 640 + half; x += cell) {
+          const tone = rng();
+          g.fillStyle = tone > 0.5 ? "rgba(255,255,255,.085)" : "rgba(118,104,78,.055)";
+          g.fillRect(
+            Math.round(x + 2 + (rng() - 0.5) * 2),
+            Math.round(y + 2),
+            Math.round(cell - 4),
+            Math.round(rowH - 4)
+          );
+        }
+
+        g.strokeStyle = "rgba(115,101,76,.14)";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(640 - half, y);
+        g.lineTo(640 + half, y);
+        g.stroke();
+
+        y += rowH;
+        row += 1;
+      }
+      g.restore();
+
+      // Cottage patio / landing. The front step meets this at HORIZON.
+      g.beginPath();
+      g.moveTo(492, HORIZON);
+      g.lineTo(788, HORIZON);
+      g.lineTo(818, 503);
+      g.quadraticCurveTo(640, 514, 462, 503);
+      g.closePath();
+      g.fillStyle = pal.path;
+      g.fill();
+      g.strokeStyle = pal.pathEdge;
+      g.lineWidth = 3;
+      g.stroke();
+
+      g.save();
+      g.beginPath();
+      g.moveTo(492, HORIZON);
+      g.lineTo(788, HORIZON);
+      g.lineTo(818, 503);
+      g.quadraticCurveTo(640, 514, 462, 503);
+      g.closePath();
+      g.clip();
+      for (let py = HORIZON + 4; py < 512; py += 7) {
+        for (let px = 460; px < 822; px += 27) {
+          g.fillStyle = (Math.floor(px / 27) + Math.floor(py / 7)) % 2
+            ? "rgba(255,255,255,.08)"
+            : "rgba(118,104,78,.055)";
+          g.fillRect(px + 1, py, 24, 4);
+        }
+      }
+      g.restore();
+    }
+
+    function drawDeck(g) {
+      const topY = 522;
+      const bottomY = 660;
+      const topL = 940, topR = 1215;
+      const botL = 882, botR = 1268;
+
+      g.save();
+      g.beginPath();
+      g.moveTo(topL, topY);
+      g.lineTo(topR, topY);
+      g.lineTo(botR, bottomY);
+      g.lineTo(botL, bottomY);
+      g.closePath();
+      g.fillStyle = "#6f4e33";
+      g.fill();
+
+      g.clip();
+      for (let y = topY; y < bottomY; y += 11) {
+        const t = (y - topY) / (bottomY - topY);
+        const left = lerp(topL, botL, t);
+        const right = lerp(topR, botR, t);
+        g.strokeStyle = Math.floor((y - topY) / 11) % 2
+          ? "rgba(0,0,0,.16)"
+          : "rgba(255,220,180,.07)";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(left, y);
+        g.lineTo(right, y);
+        g.stroke();
+
+        g.strokeStyle = "rgba(0,0,0,.12)";
+        for (let x = left + 36; x < right; x += 64) {
+          g.beginPath();
+          g.moveTo(x + (y - topY) * 0.12, y);
+          g.lineTo(x + (y - topY) * 0.12, y + 10);
+          g.stroke();
+        }
+      }
+      g.restore();
+
+      g.beginPath();
+      g.moveTo(topL, topY);
+      g.lineTo(topR, topY);
+      g.lineTo(botR, bottomY);
+      g.lineTo(botL, bottomY);
+      g.closePath();
+      g.strokeStyle = "#4e3420";
+      g.lineWidth = 3;
+      g.stroke();
+      g.strokeStyle = "rgba(255,225,180,.18)";
+      g.lineWidth = 1;
+      g.stroke();
+
+      // Raised front edge and support posts give the deck real thickness.
+      const faceH = 10;
+      g.beginPath();
+      g.moveTo(botL, bottomY);
+      g.lineTo(botR, bottomY);
+      g.lineTo(botR, bottomY + faceH);
+      g.lineTo(botL, bottomY + faceH);
+      g.closePath();
+      g.fillStyle = "#4a3220";
+      g.fill();
+      g.strokeStyle = "rgba(0,0,0,.25)";
+      g.lineWidth = 1;
+      for (let x = botL + 18; x < botR; x += 26) {
+        g.beginPath();
+        g.moveTo(x, bottomY + 1);
+        g.lineTo(x, bottomY + faceH);
+        g.stroke();
+      }
+      g.strokeStyle = "rgba(255, 214, 160, .22)";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(botL, bottomY + 1);
+      g.lineTo(botR, bottomY + 1);
+      g.stroke();
+    }
+
+    function drawRug(g) {
+      const cx = 640;
+      const cy = 706;
+      const rx = 185;
+      const ry = 56;
+
+      g.save();
+      g.translate(cx, cy);
+      g.scale(1, ry / rx);
+
+      // Warm woven picnic rug at the end of the walkway.
+      g.beginPath();
+      g.arc(0, 0, rx, 0, Math.PI * 2);
+      g.fillStyle = "#9c5c42";
+      g.fill();
+      g.lineWidth = 5;
+      g.strokeStyle = "#7c4430";
+      g.stroke();
+
+      g.beginPath();
+      g.arc(0, 0, rx - 8, 0, Math.PI * 2);
+      g.fillStyle = "#d8b98a";
+      g.fill();
+
+      g.beginPath();
+      g.arc(0, 0, rx - 22, 0, Math.PI * 2);
+      g.fillStyle = "#c9a271";
+      g.fill();
+      g.lineWidth = 3;
+      g.strokeStyle = "rgba(122, 72, 48, .55)";
+      g.stroke();
+
+      // Woven diamond lattice.
+      g.save();
+      g.rotate(Math.PI / 4);
+      g.strokeStyle = "rgba(255, 240, 205, .28)";
+      g.lineWidth = 2;
+      for (let r = 28; r < 150; r += 26) {
+        g.strokeRect(-r, -r, r * 2, r * 2);
+      }
+      g.restore();
+
+      // Center medallion.
+      g.beginPath();
+      g.arc(0, 0, 46, 0, Math.PI * 2);
+      g.fillStyle = "rgba(156, 92, 66, .45)";
+      g.fill();
+      g.lineWidth = 2;
+      g.strokeStyle = "rgba(255, 240, 205, .4)";
+      g.stroke();
+
+      g.restore();
+
+      // Fringe around the rim.
+      g.strokeStyle = "rgba(232, 209, 166, .55)";
+      g.lineWidth = 1;
+      for (let i = -9; i <= 9; i++) {
+        const t = i / 10;
+        const yy = cy + t * ry;
+        const dx = Math.sqrt(Math.max(0, 1 - t * t)) * rx;
+        g.beginPath();
+        g.moveTo(cx - dx, yy);
+        g.lineTo(cx - dx - 7, yy + 2);
+        g.moveTo(cx + dx, yy);
+        g.lineTo(cx + dx + 7, yy + 2);
+        g.stroke();
+      }
+    }
+
+    function buildBackground() {
+      const g = bgCtx;
+      const pal = PALETTES[currentSeason];
+      g.imageSmoothingEnabled = false;
+      g.clearRect(0, 0, W, H);
+
+      // Sky.
+      const sky = g.createLinearGradient(0, 0, 0, HORIZON);
+      sky.addColorStop(0, pal.skyTop);
+      sky.addColorStop(0.68, pal.skyMid);
+      sky.addColorStop(1, pal.skyBottom);
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, HORIZON);
+
+      // Sun and haze.
+      const sunX = 1048;
+      const sunY = 118;
+      const sunGlow = g.createRadialGradient(sunX, sunY, 8, sunX, sunY, 168);
+      sunGlow.addColorStop(0, hexToRgba(pal.sunGlow, 0.55));
+      sunGlow.addColorStop(0.38, hexToRgba(pal.sunGlow, 0.16));
+      sunGlow.addColorStop(1, hexToRgba(pal.sunGlow, 0));
+      g.fillStyle = sunGlow;
+      g.beginPath();
+      g.arc(sunX, sunY, 168, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = hexToRgba(pal.sun, 0.92);
+      g.beginPath();
+      g.arc(sunX, sunY, 30, 0, Math.PI * 2);
+      g.fill();
+
+      // Layered hills.
+      drawBackdropHill(g, 482, 58, pal.hillFar, 0.6);
+      drawBackdropHill(g, 486, 38, pal.hillMid, 2.4);
+      drawBackdropHill(g, 490, 22, pal.hillNear, 4.1);
+
+      // Far tree line.
+      const rng = mulberry32(512);
+      for (let i = 0; i < 42; i++) {
+        const x = rng() * W;
+        const h = 7 + rng() * 20;
+        const w = h * (0.3 + rng() * 0.16);
+        g.fillStyle = hexToRgba(pal.treeLine, 0.32 + rng() * 0.28);
+        g.beginPath();
+        g.moveTo(x, HORIZON + 2 - h);
+        g.lineTo(x - w, HORIZON + 3);
+        g.lineTo(x + w, HORIZON + 3);
+        g.closePath();
+        g.fill();
+      }
+
+      // Ground plane.
+      const ground = g.createLinearGradient(0, HORIZON, 0, H);
+      ground.addColorStop(0, pal.groundTop);
+      ground.addColorStop(1, pal.groundBottom);
+      g.fillStyle = ground;
+      g.fillRect(0, HORIZON, W, H - HORIZON);
+
+      // Horizon rim light.
+      const rim = g.createLinearGradient(0, HORIZON, 0, HORIZON + 18);
+      rim.addColorStop(0, "rgba(255,255,255,.16)");
+      rim.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = rim;
+      g.fillRect(0, HORIZON, W, 18);
+
+      // Tall grass along the horizon, deliberately clear of cottage + path.
+      if (!pal.snow) {
+        const clusters = [70, 180, 300, 420, 892, 990, 1090, 1195, 1258];
+        clusters.forEach((x, i) => {
+          if (x > 448 && x < 832) return;
+          blit(g, "Tall_Grass.png", x, HORIZON + 4, 1.28 + (i % 3) * 0.12);
+        });
+      } else {
+        // Soft snow banks at the horizon.
+        g.fillStyle = "rgba(255,255,255,.75)";
+        for (let x = 0; x < W; x += 48) {
+          const h = 3 + (Math.sin(x * 0.03) + 1) * 2;
+          g.fillRect(x, HORIZON - h, 52, h + 2);
+        }
+      }
+
+      drawPath(g);
+      drawGroundDetail(g);
+      drawDeck(g);
+
+      // Foreground shade keeps the diorama grounded, then the lounge rug sits on top.
+      const shade = g.createLinearGradient(0, H - 140, 0, H);
+      shade.addColorStop(0, "rgba(0,0,0,0)");
+      shade.addColorStop(1, "rgba(0,0,0,.18)");
+      g.fillStyle = shade;
+      g.fillRect(0, H - 140, W, 140);
+
+      drawRug(g);
+    }
+
+    /* =====================================================================
+       10. COTTAGE (LIBRARY & ARCHIVE CENTERPIECE)
+       ===================================================================== */
+    function drawCottage(t) {
+      const cx = COTTAGE.x;
+      const by = COTTAGE.y;
+      const S = COTTAGE.scale;
+      const snow = currentSeason === "Winter";
+      const autumn = currentSeason === "Autumn";
+
+      const r = (x, y, w, h, color) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(cx + x * S),
+          Math.round(by + y * S),
+          Math.round(w * S),
+          Math.round(h * S)
+        );
+      };
+
+      const plaster = snow ? "#e7e4d8" : "#ead8b5";
+      const plasterShade = snow ? "#d3d2c9" : "#d7bf95";
+      const timber = "#5d3b25";
+      const timberDark = "#422817";
+      const stoneA = "#78808c";
+      const stoneB = "#626b78";
+      const stoneC = "#8d96a2";
+      const roofMain = snow ? "#e9eff7" : autumn ? "#8e4528" : "#9c4f2e";
+      const roofDark = snow ? "#c6d5e4" : autumn ? "#6d3019" : "#76371f";
+      const roofTrim = snow ? "#93a9bd" : "#4a2715";
+      const windowGlow = "#ffd782";
+
+      // --- Chimney (behind the roof) -------------------------------------
+      r(36, -110, 12, 38, stoneA);
+      r(34, -114, 16, 4, stoneB);
+      r(37, -102, 4, 4, stoneB);
+      r(42, -94, 4, 4, stoneB);
+      r(34, -80, 16, 4, stoneB);
+
+      // --- Walls ----------------------------------------------------------
+      r(-50, -64, 100, 52, plaster);
+      r(44, -64, 6, 52, plasterShade);
+      r(-50, -64, 4, 52, timber);
+      r(46, -64, 4, 52, timberDark);
+      r(-50, -18, 100, 4, timber);
+      r(-6, -64, 4, 46, timber);
+      r(-50, -64, 100, 3, timberDark);
+
+      // Corner braces.
+      ctx.save();
+      ctx.strokeStyle = timber;
+      ctx.lineWidth = 3;
+      ctx.lineCap = "square";
+      ctx.beginPath();
+      ctx.moveTo(cx - 47 * S, by - 59 * S);
+      ctx.lineTo(cx - 32 * S, by - 42 * S);
+      ctx.moveTo(cx + 47 * S, by - 59 * S);
+      ctx.lineTo(cx + 32 * S, by - 42 * S);
+      ctx.stroke();
+      ctx.restore();
+
+      // --- Roof shingles --------------------------------------------------
+      for (let i = 0; i < 15; i++) {
+        const y = -100 + i * 3;
+        const progress = clamp((y + 100) / 42, 0, 1);
+        const half = 6 + progress * 58;
+        r(-half, y, half * 2, 3, i % 2 ? roofDark : roofMain);
+        r(-half, y + 2, half * 2, 1, "rgba(0,0,0,.10)");
+      }
+
+      // --- Gable wall -----------------------------------------------------
+      for (let i = 0; i < 12; i++) {
+        const y = -94 + i * 2.8;
+        const half = 4 + (i / 11) * 44;
+        r(-half, y, half * 2, 2.9, plaster);
+      }
+      ctx.save();
+      ctx.strokeStyle = timber;
+      ctx.lineWidth = 3;
+      ctx.lineCap = "square";
+      ctx.beginPath();
+      ctx.moveTo(cx - 45 * S, by - 61 * S);
+      ctx.lineTo(cx - 8 * S, by - 88 * S);
+      ctx.moveTo(cx + 45 * S, by - 61 * S);
+      ctx.lineTo(cx + 8 * S, by - 88 * S);
+      ctx.stroke();
+      ctx.restore();
+      r(-2, -91, 4, 32, timber);
+
+      // Attic window.
+      r(-7, -87, 14, 13, timberDark);
+      r(-5, -85, 10, 9, windowGlow);
+      r(-1, -85, 2, 9, timberDark);
+      r(-5, -81, 10, 2, timberDark);
+
+      // Roof silhouette trim.
+      ctx.save();
+      ctx.strokeStyle = roofTrim;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "square";
+      ctx.beginPath();
+      ctx.moveTo(cx, by - 102 * S);
+      ctx.lineTo(cx - 64 * S, by - 58 * S);
+      ctx.moveTo(cx, by - 102 * S);
+      ctx.lineTo(cx + 64 * S, by - 58 * S);
+      ctx.stroke();
+      if (snow) {
+        ctx.strokeStyle = "#f7fbff";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx, by - 99 * S);
+        ctx.lineTo(cx - 58 * S, by - 60 * S);
+        ctx.moveTo(cx, by - 99 * S);
+        ctx.lineTo(cx + 58 * S, by - 60 * S);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Ridge cap + eaves beam.
+      r(-4, -104, 8, 4, roofTrim);
+      r(-66, -60, 132, 4, timberDark);
+      r(-66, -60, 132, 1, "#8a5f3a");
+
+      // --- Stone foundation ----------------------------------------------
+      r(-54, -12, 108, 12, stoneA);
+      for (let i = 0; i < 9; i++) {
+        const x = -54 + i * 12;
+        r(x, -12, 11, 5, i % 2 ? stoneB : stoneC);
+        r(x + 5, -7, 11, 5, i % 2 ? stoneC : stoneB);
+      }
+      r(-54, -12, 108, 2, "#9aa3ae");
+
+      // --- Door -----------------------------------------------------------
+      r(-18, -46, 28, 34, "#3c2414");
+      r(-16, -44, 24, 32, "#6b4426");
+      for (let i = 0; i < 3; i++) {
+        r(-15 + i * 8, -44, 1, 32, "#54331c");
+      }
+      r(-16, -44, 24, 2, "#8a5a34");
+      r(4, -28, 2, 2, "#f2c14e");
+      r(-14, -12, 20, 2, "#ffd77a");
+      r(-20, -48, 32, 3, timberDark);
+
+      // --- Windows --------------------------------------------------------
+      const drawWindow = (wx, wy, ww, wh) => {
+        r(wx - 2, wy - 2, ww + 4, wh + 4, timberDark);
+        r(wx, wy, ww, wh, windowGlow);
+        r(wx + ww / 2 - 1, wy, 2, wh, timberDark);
+        r(wx, wy + wh / 2 - 1, ww, 2, timberDark);
+        r(wx - 3, wy + wh + 2, ww + 6, 3, "#6b4426");
+        // Flower box.
+        r(wx - 2, wy + wh + 1, 2, 2, "#c2410c");
+        r(wx + 3, wy + wh, 2, 3, "#f59e0b");
+        r(wx + ww - 3, wy + wh + 1, 2, 2, "#e879f9");
+      };
+      drawWindow(12, -48, 17, 15);
+      drawWindow(35, -46, 11, 12);
+      drawWindow(-44, -46, 12, 12);
+
+      // Wall lantern beside the door.
+      r(-27, -52, 8, 3, timberDark);
+      r(-25, -50, 4, 7, "#3f2a18");
+      r(-24, -49, 2, 4, windowGlow);
+
+      // --- Front step (flush with the walkway) ----------------------------
+      r(-34, 0, 68, 4, stoneC);
+      r(-26, 4, 52, 3, stoneB);
+      r(-34, 0, 68, 1, "#aab3be");
+
+      // --- Chimney smoke ---------------------------------------------------
+      for (let i = 0; i < 4; i++) {
+        const p = (t * 0.16 + i * 0.25) % 1;
+        const sx = cx + (42 + Math.sin(p * 6 + t) * 7 + p * 16) * S;
+        const sy = by + (-112 - p * 54) * S;
+        const radius = (3 + p * 8) * S * 0.55;
+        ctx.save();
+        ctx.globalAlpha = (1 - p) * (snow ? 0.38 : 0.24);
+        ctx.fillStyle = "#e9e6dc";
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    /* =====================================================================
+       11. SMALL PROPS
+       ===================================================================== */
+    function drawSignpost() {
+      const { x, base } = SIGNS[0];
+      const wood = "#7a4f2c";
+      const woodDark = "#4a2c18";
+      const woodLight = "#96653a";
+
+      // Shadow.
+      ctx.save();
+      ctx.fillStyle = "rgba(0,0,0,.20)";
+      ctx.beginPath();
+      ctx.ellipse(x, base + 1, 20, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Post.
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(x - 3, base - 58, 6, 58);
+      ctx.fillStyle = wood;
+      ctx.fillRect(x - 2, base - 58, 3, 58);
+      ctx.fillStyle = woodLight;
+      ctx.fillRect(x - 2, base - 58, 1, 58);
+
+      // Sign board.
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(x - 34, base - 64, 68, 30);
+      ctx.fillStyle = wood;
+      ctx.fillRect(x - 32, base - 62, 64, 26);
+      ctx.fillStyle = "rgba(255,235,200,.20)";
+      ctx.fillRect(x - 30, base - 60, 60, 1);
+
+      ctx.fillStyle = "#ffe8bd";
+      ctx.font = "700 8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("COMMAND", x, base - 54);
+      ctx.fillStyle = "#d8a657";
+      ctx.fillText("CENTER", x, base - 44);
+
+      // Pointer diamond.
+      ctx.save();
+      ctx.translate(x + 25, base - 49);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "#4ade80";
+      ctx.fillRect(-2, -2, 4, 4);
+      ctx.restore();
+
+      // Little lantern hanging from the post.
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(x + 27, base - 39, 2, 7);
+      ctx.fillStyle = "#3f2a18";
+      ctx.fillRect(x + 24, base - 32, 8, 10);
+      ctx.fillStyle = "#ffd77a";
+      ctx.fillRect(x + 26, base - 30, 4, 6);
+      ctx.fillStyle = "rgba(255,231,160,.35)";
+      ctx.fillRect(x + 25, base - 31, 6, 1);
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
+
+    function drawWisp(t) {
+      const bob = Math.sin(t * 1.8) * 3;
+      const frame = Math.floor(t * 8) % 5;
+      blitFrame(ctx, "Wisp.png", 1004, 530 + bob, 1.35, 32, 32, frame, 0);
+    }
+
+    /* =====================================================================
+       12. Y-SORTED ENTITY PASS
+       ===================================================================== */
+    function treeSprite(key) {
+      return spritePaths[currentSeason][key];
+    }
+
+    function drawPet(prop, t) {
+      const state = getPetState(prop);
+      const sleeping = state.mode === "sleep" && state.reaction <= 0;
+      const row = sleeping ? 1 : 0;
+      const rate = sleeping ? 2.2 : prop.fps;
+      const frame = Math.floor((t + prop.phase) * rate) % 6;
+      const hop = state.reaction > 0
+        ? Math.abs(Math.sin(state.reaction * Math.PI * 6)) * 3
+        : 0;
+      blitFrame(
+        ctx, prop.key, state.x, prop.base - hop, prop.scale,
+        prop.sheet[0], prop.sheet[1], frame, row,
+        { flip: state.facing < 0 }
+      );
+    }
+
+    function collectEntities(t) {
+      const entities = [];
+
+      // Cottage.
+      entities.push({
+        base: COTTAGE.base,
+        priority: 0,
+        shadow: { x: COTTAGE.x, y: COTTAGE.base + 1, rx: 168, ry: 10, alpha: 0.14 },
+        draw: () => drawCottage(t)
+      });
+
+      // Trees.
+      for (const tree of TREES) {
+        entities.push({
+          base: tree.base,
+          priority: 2,
+          shadow: { x: tree.x, y: tree.base + 1, rx: tree.shadow[0], ry: tree.shadow[1], alpha: tree.shadow[2] },
+          draw: () => blit(ctx, treeSprite(tree.key), tree.x, tree.base, tree.scale)
+        });
+      }
+
+      // Sprite props, crops, and critters.
+      for (const prop of SPRITE_PROPS) {
+        const petState = prop.pet ? getPetState(prop) : null;
+        entities.push({
+          base: prop.base,
+          priority: 4,
+          shadow: prop.shadow
+            ? {
+                x: petState ? petState.x : prop.x,
+                y: prop.base + 1,
+                rx: prop.shadow[0],
+                ry: prop.shadow[1],
+                alpha: prop.shadow[2]
+              }
+            : null,
+          draw: () => {
+            if (prop.pet) {
+              drawPet(prop, t);
+            } else if (prop.sheet) {
+              const frame = Math.floor(t * prop.fps + prop.phase) % 6;
+              blitFrame(ctx, prop.key, prop.x, prop.base, prop.scale, prop.sheet[0], prop.sheet[1], frame, 0);
+            } else if (prop.crop) {
+              blitCrop(ctx, prop.key, prop.x, prop.base, prop.scale, prop.crop[0], prop.crop[1], prop.crop[2], prop.crop[3]);
+            } else {
+              blit(ctx, prop.key, prop.x, prop.base, prop.scale);
+            }
+          }
+        });
+      }
+
+      // Signpost is a hand-drawn prop.
+      entities.push({
+        base: SIGNS[0].base,
+        priority: 5,
+        shadow: null,
+        draw: () => drawSignpost()
+      });
+
+      // Character.
+      entities.push({
+        base: character.y,
+        priority: 50,
+        shadow: { x: character.x, y: character.y, rx: 18, ry: 5.5, alpha: 0.26 },
+        draw: () => drawCharacter()
+      });
+
+      entities.sort((a, b) => (a.base - b.base) || (a.priority - b.priority));
+      return entities;
+    }
+
+    function drawShadowAt(shadow) {
+      const winter = currentSeason === "Winter";
+      const alpha = winter ? shadow.alpha * 0.78 : shadow.alpha;
+      ctx.save();
+      ctx.fillStyle = winter
+        ? `rgba(62, 92, 120, ${alpha})`
+        : `rgba(0, 0, 0, ${alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(shadow.x, shadow.y, shadow.rx, shadow.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawEntities(t) {
+      const entities = collectEntities(t);
+
+      // Ground shadows first so no shadow ever paints over a sprite.
+      for (const e of entities) {
+        if (e.shadow) drawShadowAt(e.shadow);
+      }
+      for (const e of entities) e.draw();
+    }
+
+    function drawCharacter() {
+      const fidget = !character.moving ? character.fidget : null;
+      const bob = character.moving
+        ? Math.abs(Math.sin(character.walkCycle * Math.PI * 4)) * 2.4
+        : 0;
+      const sway = character.moving
+        ? Math.sin(character.walkCycle * Math.PI * 2) * 0.8
+        : 0;
+      const breath = character.moving || fidget ? 1 : 1 + Math.sin(worldTime * 2.1) * 0.008;
+
+      let frameCol = character.moving ? Math.floor(character.walkCycle * 8) % 8 : 0;
+      let row = character.moving ? 2 : 0;
+
+      if (fidget) {
+        const elapsed = Math.max(0, worldTime - fidget.start);
+        row = fidget.row;
+        frameCol = Math.min(fidget.frames - 1, Math.floor(elapsed * fidget.rate));
+      }
+
+      const baseX = Math.round(character.x + sway);
+      const baseY = Math.round(character.y - bob);
+      const dw = CHAR_FRAME_W * CHAR_SCALE;
+      const dh = CHAR_FRAME_H * CHAR_SCALE;
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(baseX, baseY);
+      ctx.scale(character.facing, breath);
+
+      for (const layer of CHAR_LAYERS) {
+        const img = sprites[layer];
+        if (!img || !img.complete || !img.naturalWidth) continue;
+        const fw = img.naturalWidth / CHAR_COLS;
+        const fh = img.naturalHeight / CHAR_ROWS;
+        ctx.drawImage(
+          img,
+          frameCol * fw, row * fh, fw, fh,
+          -dw / 2, -dh, dw, dh
+        );
+      }
+      ctx.restore();
+    }
+
+    /* =====================================================================
+       13. GROUND MARKS, DUST, LIGHTING, WEATHER
+       ===================================================================== */
+    function drawGroundMarkers(t) {
+      if (!showGroundMarkers) return;
+
+      for (const zone of ZONES) {
+        const isActive = zone === activeZone;
+        const isHovered = zone === hoverZone;
+        const marker = zone.marker;
+        const baseAlpha = isActive ? 0.13 : isHovered ? 0.18 : 0.035;
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 + zone.marker.x * 0.01);
+
+        // Soft elliptical ground light.
+        ctx.save();
+        ctx.translate(marker.x, marker.y);
+        ctx.scale(1, 0.32);
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 82);
+        glow.addColorStop(0, hexToRgba(zone.color, baseAlpha * 1.7));
+        glow.addColorStop(0.55, hexToRgba(zone.color, baseAlpha * 0.65));
+        glow.addColorStop(1, hexToRgba(zone.color, 0));
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Individual paving stones form a quiet ring — no dashed debug box.
+        const stoneAlpha = isActive ? 0.55 : isHovered ? 0.6 : 0.18;
+        for (let i = 0; i < 14; i++) {
+          const angle = (i / 14) * Math.PI * 2;
+          const sx = marker.x + Math.cos(angle) * 62;
+          const sy = marker.y + Math.sin(angle) * 18;
+          ctx.fillStyle = hexToRgba(zone.color, stoneAlpha * (0.55 + 0.45 * Math.sin(i * 2.3 + t)));
+          ctx.fillRect(Math.round(sx) - 2, Math.round(sy), 4, 2);
+        }
+
+        // Center rune.
+        const runeAlpha = isActive ? 0.6 + pulse * 0.2 : isHovered ? 0.55 : 0.14;
+        ctx.save();
+        ctx.translate(marker.x, marker.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = hexToRgba(zone.color, runeAlpha);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-3, -3, 6, 6);
+        ctx.restore();
+
+        if (isActive || isHovered) {
+          ctx.save();
+          ctx.strokeStyle = hexToRgba(zone.color, 0.22 + pulse * 0.16);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(marker.x, marker.y, 66 + pulse * 4, 19 + pulse * 2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawClickFx() {
+      for (const fx of clickFx) {
+        const p = fx.life / fx.max;
+        const radius = 8 + p * 30;
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(fx.color, (1 - p) * 0.5);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(fx.x, fx.y, radius, radius * 0.32, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = hexToRgba(fx.color, (1 - p) * 0.65);
+        ctx.fillRect(Math.round(fx.x) - 1, Math.round(fx.y) - 1, 2, 2);
+        ctx.restore();
+      }
+    }
+
+    function drawDust() {
+      for (const d of dust) {
+        const p = d.life / d.max;
+        ctx.save();
+        ctx.globalAlpha = (1 - p) * 0.32;
+        ctx.fillStyle = "#e6dcc0";
+        ctx.beginPath();
+        ctx.arc(d.x, d.y - p * 12, d.r + p * 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawFootprints() {
+      for (const f of footprints) {
+        const p = f.life / f.max;
+        const alpha = Math.max(0, (1 - p) * 0.34);
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.side * -0.16);
+        ctx.fillStyle = `rgba(63, 94, 122, ${alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 3.4, 1.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(63, 94, 122, ${alpha * 0.8})`;
+        ctx.fillRect(-1, -2.4, 3, 1.2);
+        ctx.restore();
+      }
+    }
+
+    function drawLeafScuffs() {
+      for (const s of leafScuffs) {
+        const p = s.life / s.max;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, (1 - p) * 0.8);
+        ctx.fillStyle = s.color;
+        ctx.fillRect(Math.round(s.x), Math.round(s.y), 2, 2);
+        ctx.restore();
+      }
+    }
+
+    function drawPixelHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x - size * 1.5), Math.round(y - size), Math.ceil(size), Math.ceil(size));
+      ctx.fillRect(Math.round(x + size * 0.5), Math.round(y - size), Math.ceil(size), Math.ceil(size));
+      ctx.fillRect(Math.round(x - size * 2), Math.round(y), Math.ceil(size * 4), Math.ceil(size));
+      ctx.fillRect(Math.round(x - size * 1.5), Math.round(y + size), Math.ceil(size * 3), Math.ceil(size));
+      ctx.fillRect(Math.round(x - size * 0.5), Math.round(y + size * 2), Math.ceil(size * 2), Math.ceil(size));
+      ctx.restore();
+    }
+
+    function drawHearts() {
+      for (const heart of hearts) {
+        const p = heart.life / heart.max;
+        drawPixelHeart(heart.x, heart.y, heart.size, heart.color, 1 - p);
+      }
+    }
+
+    function glowAt(x, y, radius, rgb, alpha) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+      g.addColorStop(0.42, `rgba(${rgb}, ${alpha * 0.36})`);
+      g.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawLights(t) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+
+      // Warm cottage windows + door light.
+      glowAt(693, 370, 50, "255, 207, 118", 0.18);
+      glowAt(745, 371, 40, "255, 207, 118", 0.13);
+      glowAt(630, 405, 34, "255, 205, 120", 0.12);
+      glowAt(580, 354, 26, "255, 214, 130", 0.13); // wall lantern
+      glowAt(640, 264, 24, "255, 214, 140", 0.09); // attic window
+
+      // Sign lantern.
+      glowAt(426, 535, 34, "255, 210, 120", 0.14);
+
+      // Wisp.
+      const wispBob = Math.sin(t * 1.8) * 3;
+      glowAt(1004, 510 + wispBob, 62, "92, 200, 255", 0.18);
+
+      // Pollen motes in the normal season.
+      if (currentSeason === "Normal") {
+        for (const m of motes) {
+          const alpha = Math.max(0.08, 0.18 + 0.2 * Math.sin(t * 2.2 * m.speed + m.phase));
+          ctx.fillStyle = `rgba(255, 235, 160, ${alpha * 0.16})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(255, 244, 188, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+
+      // Wisp sprite sits above the analytics table.
+      drawWisp(t);
+    }
+
+    function drawClouds() {
+      for (const c of clouds) {
+        const img = sprites[c.key];
+        if (!img || !img.complete || !img.naturalWidth) continue;
+        const dw = img.naturalWidth * c.scale;
+        const dh = img.naturalHeight * c.scale;
+        ctx.save();
+        ctx.globalAlpha = c.alpha;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, Math.round(c.x), Math.round(c.y), Math.round(dw), Math.round(dh));
+        ctx.restore();
+      }
+    }
+
+    function drawWeather() {
+      if (currentSeason === "Winter") {
+        ctx.save();
+        for (const s of snowflakes) {
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = "#ffffff";
+          const size = s.r > 2 ? 2 : 1;
+          ctx.fillRect(Math.round(s.x), Math.round(s.y), size, size);
+          if (s.r > 2.3) {
+            ctx.fillStyle = "rgba(255,255,255,.55)";
+            ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y), 1, 1);
+          }
+        }
+        ctx.restore();
+      } else if (currentSeason === "Autumn") {
+        ctx.save();
+        for (const l of autumnLeaves) {
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(l.rot);
+          ctx.fillStyle = l.color;
+          ctx.fillRect(-l.w / 2, -l.h / 2, l.w, l.h);
+          ctx.fillStyle = "rgba(80,40,10,.35)";
+          ctx.fillRect(-l.w / 2 + 1, 0, l.w - 2, 1);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+    }
+
+    function wrapSpeechText(text, maxWidth) {
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = next;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawSpeechBubble() {
+      if (!speech.active) return;
+
+      const elapsed = worldTime - speech.startTime;
+      const fadeIn = clamp(elapsed / 0.22, 0, 1);
+      const fadeOut = clamp((speech.duration - elapsed) / 0.35, 0, 1);
+      const alpha = Math.min(fadeIn, fadeOut);
+      if (alpha <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+
+      const maxTextWidth = 272;
+      const lines = wrapSpeechText(speech.text, maxTextWidth);
+      const padX = 12;
+      const padY = 10;
+      const lineH = 16;
+
+      let textWidth = 0;
+      for (const line of lines) {
+        textWidth = Math.max(textWidth, ctx.measureText(line).width);
+      }
+
+      const w = Math.min(310, Math.max(150, Math.ceil(textWidth) + padX * 2 + 9));
+      const h = lines.length * lineH + padY * 2;
+      let x = clamp(character.x - w / 2, 10, W - w - 10);
+      let y = clamp(character.y - 110 - h, 10, H - h - 10);
+      const tailBaseX = clamp(character.x, x + 18, x + w - 18);
+      const tailTipX = clamp(character.x, x + 10, x + w - 10);
+      const tailTipY = character.y - 98;
+
+      // Hard pixel shadow.
+      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
+      roundRectPath(ctx, x + 4, y + 4, w, h, 5);
+      ctx.fill();
+
+      // Tail first so the card body covers its top seam.
+      ctx.beginPath();
+      ctx.moveTo(tailBaseX - 8, y + h - 2);
+      ctx.lineTo(tailBaseX + 8, y + h - 2);
+      ctx.lineTo(tailTipX, tailTipY);
+      ctx.closePath();
+      ctx.fillStyle = "#fff6df";
+      ctx.fill();
+      ctx.strokeStyle = "#2e1e12";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Parchment card with a strong outline so it reads over the cottage.
+      roundRectPath(ctx, x, y, w, h, 5);
+      ctx.fillStyle = "#fff6df";
+      ctx.fill();
+      ctx.strokeStyle = "#2e1e12";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Colored ribbon ties the bubble to the active room.
+      ctx.fillStyle = speech.color;
+      ctx.globalAlpha = alpha * 0.95;
+      ctx.fillRect(x + 3, y + 8, 4, h - 16);
+      ctx.globalAlpha = alpha;
+
+      // 1px highlight along the top edge.
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y + 1);
+      ctx.lineTo(x + w - 6, y + 1);
+      ctx.stroke();
+
+      ctx.fillStyle = "#241a12";
+      lines.forEach((line, index) => {
+        ctx.fillText(line, x + padX + 6, y + padY + index * lineH);
+      });
+
+      ctx.restore();
+    }
+
+    function drawCharacterHint() {
+      if (!hoverCharacter || speech.active) return;
+
+      const x = clamp(character.x, 30, W - 30);
+      const y = clamp(character.y - 122, 16, H - 40);
+      ctx.save();
+      ctx.globalAlpha = 0.92;
+      roundRectPath(ctx, x - 17, y, 34, 16, 4);
+      ctx.fillStyle = "rgba(255, 246, 223, 0.96)";
+      ctx.fill();
+      ctx.strokeStyle = "#2e1e12";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#2b2118";
+      for (let i = 0; i < 3; i++) {
+        ctx.fillRect(x - 7 + i * 6, y + 7, 2, 2);
+      }
+      ctx.restore();
+    }
+
+    function drawPetHint() {
+      if (!hoverPet) return;
+      const state = getPetState(hoverPet);
+      const pulse = 1.9 + Math.sin(worldTime * 5) * 0.25;
+      drawPixelHeart(state.x, hoverPet.base - 46, pulse, "#fda4af", 0.92);
+    }
+
+    function drawNapZzz() {
+      if (!character.fidget || character.fidget.name !== "nap") return;
+      const elapsed = worldTime - character.fidget.start;
+      ctx.save();
+      ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillStyle = "#2f4f6b";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < 3; i++) {
+        const p = (elapsed * 0.28 + i * 0.33) % 1;
+        ctx.globalAlpha = Math.max(0, (1 - p) * 0.85);
+        ctx.fillText("z", character.x + 11 + p * 16, character.y - 34 - p * 24);
+      }
+      ctx.restore();
+    }
+
+    function drawHoverTooltip() {
+      if (!showGroundMarkers || !hoverZone || !pointer.inside) return;
+
+      const zone = hoverZone;
+      const title = zone.title;
+      const sub = zone.subtitle;
+      ctx.save();
+      ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+      const titleW = ctx.measureText(title).width;
+      ctx.font = "10px ui-sans-serif, system-ui, sans-serif";
+      const subW = ctx.measureText(sub).width;
+      const w = Math.min(290, Math.max(titleW, subW) + 34);
+      const h = 42;
+      let x = pointer.x + 18;
+      let y = pointer.y - 54;
+      x = clamp(x, 10, W - w - 10);
+      y = clamp(y, 10, H - h - 10);
+
+      roundRectPath(ctx, x, y, w, h, 8);
+      ctx.fillStyle = "rgba(8, 17, 13, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(zone.color, 0.55);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = zone.color;
+      ctx.fillRect(x + 1, y + 9, 3, h - 18);
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#f2fbf5";
+      ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(title, x + 12, y + 17);
+      ctx.fillStyle = "rgba(219, 238, 227, .72)";
+      ctx.font = "10px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(sub, x + 12, y + 31);
+      ctx.restore();
+    }
+
+    /* =====================================================================
+       14. MAIN LOOP
+       ===================================================================== */
+    let lastFrame = performance.now();
+
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+      lastFrame = now;
+
+      worldTime += dt;
+      if (isAnimPlaying) {
+        ambientTime += dt;
+        updateAmbient(dt);
+        updatePets(dt);
+      }
+
+      updateCharacter(dt);
+      updateFidget(dt);
+      updateSpeech(dt);
+      if (bgDirty) {
+        buildBackground();
+        bgDirty = false;
+      }
+
+      // Draw.
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(bgCanvas, 0, 0);
+      drawClouds();
+      drawGroundMarkers(worldTime);
+      drawClickFx();
+      drawFootprints();
+      drawLeafScuffs();
+      drawDust();
+      drawEntities(ambientTime);
+      drawLights(ambientTime);
+      drawWeather();
+      drawHearts();
+      drawPetHint();
+      drawCharacterHint();
+      drawNapZzz();
+      drawSpeechBubble();
+      drawHoverTooltip();
+
+      requestAnimationFrame(tick);
+    }
+
+    /* =====================================================================
+       15. POINTER INPUT
+       ===================================================================== */
+    const pointer = { x: 0, y: 0, inside: false };
+
+    function getWorldPoint(event) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: 0, y: 0, inside: false };
+      const scale = Math.min(rect.width / W, rect.height / H);
+      const drawW = W * scale;
+      const drawH = H * scale;
+      const left = rect.left + (rect.width - drawW) / 2;
+      const top = rect.top + (rect.height - drawH) / 2;
+      const x = (event.clientX - left) / scale;
+      const y = (event.clientY - top) / scale;
+      return {
+        x,
+        y,
+        inside: x >= 0 && x <= W && y >= 0 && y <= H
+      };
+    }
+
+    canvas.addEventListener("pointermove", (event) => {
+      const p = getWorldPoint(event);
+      pointer.x = p.x;
+      pointer.y = p.y;
+      pointer.inside = p.inside;
+
+      const onCharacter = p.inside && characterAt(p.x, p.y);
+      const pet = p.inside && !onCharacter ? petAt(p.x, p.y) : null;
+      const zone = p.inside && !onCharacter && !pet ? zoneAt(p.x, p.y) : null;
+
+      hoverCharacter = onCharacter;
+      hoverPet = pet;
+      hoverZone = zone;
+      canvas.style.cursor = onCharacter || pet || zone ? "pointer" : "default";
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      pointer.inside = false;
+      hoverCharacter = false;
+      hoverPet = null;
+      hoverZone = null;
+      canvas.style.cursor = "default";
+    });
+
+    canvas.addEventListener("click", (event) => {
+      const p = getWorldPoint(event);
+      if (!p.inside) return;
+
+      // Click the mentor to hear a reaction. This also wakes him from a fidget/nap.
+      if (characterAt(p.x, p.y)) {
+        if (character.fidget) {
+          character.fidget = null;
+          character.fidgetCooldown = 10 + Math.random() * 8;
+        }
+        showSpeech("click", 4.6);
+        return;
+      }
+
+      // Click a pet to wake it up and get a little heart burst.
+      const pet = petAt(p.x, p.y);
+      if (pet) {
+        reactPet(pet);
+        return;
+      }
+
+      const zone = zoneAt(p.x, p.y);
+      if (zone) {
+        selectZone(zone, true);
+        return;
+      }
+
+      if (p.y < HORIZON) return;
+
+      pendingZoneSpeech = null;
+      setWalkTarget(p.x, p.y);
+      spawnClickFx(
+        character.targetX,
+        character.targetY,
+        currentSeason === "Winter" ? "#bae6fd" : currentSeason === "Autumn" ? "#fbbf24" : "#4ade80"
+      );
+    });
+
+    /* =====================================================================
+       16. MENTOR CONSOLE UI
+       ===================================================================== */
     const badgeEl = document.getElementById("active-zone-badge");
     const descEl = document.getElementById("zone-description");
     const quickActionsEl = document.getElementById("quick-actions");
     const chatInputEl = document.getElementById("chat-input");
     const chatLogEl = document.getElementById("chat-log");
+    const chatForm = document.getElementById("chat-form");
+    const sendBtn = document.getElementById("send-btn");
 
-    function appendMessage(role, text) {
-      if (!chatLogEl) return;
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      chatLogEl.appendChild(div);
-      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+    function applySeasonTheme(season) {
+      const theme = UI_THEMES[season] || UI_THEMES.Normal;
+      const root = document.documentElement;
+      Object.entries(theme).forEach(([key, value]) => root.style.setProperty(key, value));
+    }
+
+    function scrollChatToEnd() {
+      requestAnimationFrame(() => {
+        chatLogEl.scrollTop = chatLogEl.scrollHeight;
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function inlineMarkdown(text) {
+      return text
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function renderMarkdown(raw) {
+      const codeBlocks = [];
+      let text = String(raw == null ? "" : raw);
+
+      // Pull fenced code out first so its contents are never touched by inline formatting.
+      text = text.replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        codeBlocks.push(
+          `<pre><code data-lang="${escapeHtml(lang || "")}">${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`
+        );
+        return `\u0000BLOCK${codeBlocks.length - 1}\u0000`;
+      });
+
+      text = escapeHtml(text);
+
+      const lines = text.split("\n");
+      const out = [];
+      let paragraph = [];
+      let listOpen = false;
+
+      const flushParagraph = () => {
+        if (paragraph.length) {
+          out.push(`<p>${paragraph.map(inlineMarkdown).join("<br>")}</p>`);
+          paragraph = [];
+        }
+      };
+
+      const closeList = () => {
+        if (listOpen) {
+          out.push("</ul>");
+          listOpen = false;
+        }
+      };
+
+      for (const line of lines) {
+        const blockMatch = line.trim().match(/^\u0000BLOCK(\d+)\u0000$/);
+        if (blockMatch) {
+          flushParagraph();
+          closeList();
+          out.push(codeBlocks[Number(blockMatch[1])]);
+          continue;
+        }
+
+        if (!line.trim()) {
+          flushParagraph();
+          closeList();
+          continue;
+        }
+
+        const heading = line.match(/^(#{1,4})\s+(.*)$/);
+        if (heading) {
+          flushParagraph();
+          closeList();
+          out.push(`<p class="md-h"><strong>${inlineMarkdown(heading[2])}</strong></p>`);
+          continue;
+        }
+
+        const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+        if (bullet) {
+          flushParagraph();
+          if (!listOpen) {
+            out.push("<ul>");
+            listOpen = true;
+          }
+          out.push(`<li>${inlineMarkdown(bullet[1])}</li>`);
+          continue;
+        }
+
+        const numbered = line.match(/^\s*\d+[.)]\s+(.*)$/);
+        if (numbered) {
+          flushParagraph();
+          if (!listOpen) {
+            out.push("<ul>");
+            listOpen = true;
+          }
+          out.push(`<li>${inlineMarkdown(numbered[1])}</li>`);
+          continue;
+        }
+
+        closeList();
+        paragraph.push(line);
+      }
+
+      flushParagraph();
+      closeList();
+      return out.join("").replace(/\u0000BLOCK(\d+)\u0000/g, (_, index) => codeBlocks[Number(index)]);
+    }
+
+    function appendMessage(role, text, options = {}) {
+      const row = document.createElement("div");
+      row.className = `msg ${role}`;
+
+      if (role === "system") {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = text;
+        row.appendChild(bubble);
+      } else {
+        const avatar = document.createElement("div");
+        avatar.className = "msg-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = role === "assistant" ? "🌿" : "R";
+
+        const stack = document.createElement("div");
+        stack.className = "msg-stack";
+
+        const label = document.createElement("div");
+        label.className = "msg-role";
+        label.textContent = role === "assistant" ? "Mentor" : "You";
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        if (role === "assistant" && options.markdown) {
+          bubble.innerHTML = renderMarkdown(text);
+        } else {
+          bubble.textContent = text;
+        }
+
+        stack.appendChild(label);
+        stack.appendChild(bubble);
+        row.appendChild(avatar);
+        row.appendChild(stack);
+      }
+
+      chatLogEl.appendChild(row);
+      scrollChatToEnd();
+      return row;
+    }
+
+    function showTyping() {
+      const row = document.createElement("div");
+      row.className = "msg assistant typing";
+      row.setAttribute("aria-label", "Mentor is typing");
+      row.innerHTML = `
+        <div class="msg-avatar" aria-hidden="true">🌿</div>
+        <div class="msg-stack">
+          <div class="msg-role">Mentor</div>
+          <div class="bubble">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      `;
+      chatLogEl.appendChild(row);
+      scrollChatToEnd();
+      return row;
     }
 
     function renderQuickActions(zone) {
-      if (!quickActionsEl) return;
       quickActionsEl.innerHTML = "";
-      zone.prompts.forEach((promptText) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = promptText;
-        btn.addEventListener("click", () => {
-          chatInputEl.value = promptText;
+      for (const prompt of zone.prompts) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = prompt;
+        button.addEventListener("click", () => {
+          chatInputEl.value = prompt;
+          autoGrowInput();
           chatInputEl.focus();
         });
-        quickActionsEl.appendChild(btn);
-      });
+        quickActionsEl.appendChild(button);
+      }
+    }
+
+    function autoGrowInput() {
+      chatInputEl.style.height = "auto";
+      chatInputEl.style.height = `${Math.min(chatInputEl.scrollHeight, 132)}px`;
     }
 
     function selectZone(zone, announce = true) {
+      const isNewZone = zone !== activeZone;
       activeZone = zone;
-      charState.targetX = zone.stand.x;
-      charState.targetY = zone.stand.y;
-      charState.moving = true;
 
-      if (badgeEl) badgeEl.textContent = zone.badge;
-      if (descEl) descEl.innerHTML = zone.desc;
-      if (chatInputEl) chatInputEl.placeholder = zone.placeholder;
+      setWalkTarget(zone.stand.x, zone.stand.y);
+      spawnClickFx(zone.marker.x, zone.marker.y, zone.color);
+
+      if (isNewZone) queueZoneSpeech(zone);
+
+      badgeEl.textContent = zone.badge;
+      descEl.innerHTML = zone.desc;
+      chatInputEl.placeholder = zone.placeholder;
       renderQuickActions(zone);
+      autoGrowInput();
 
-      if (announce) {
-        appendMessage("system", `Moved to ${zone.title} — ${zone.subtitle}`);
+      if (announce && isNewZone) {
+        appendMessage("system", `Heading to ${zone.title} — ${zone.subtitle}`);
       }
     }
 
-    // =========================================================================
-    // 5. FLUID CLICK-TO-WALK CHARACTER & AMBIENT WORLD STATE
-    // =========================================================================
-    const charState = {
-      x: ZONES[1].stand.x,
-      y: ZONES[1].stand.y,
-      targetX: ZONES[1].stand.x,
-      targetY: ZONES[1].stand.y,
-      maxSpeed: 260,
-      moving: false,
-      facingLeft: false,
-      animTimer: 0,
-      walkFrame: 0
-    };
+    // Chat endpoint: the page has always posted to /chat; FastAPI exposes /api/chat.
+    // Fall back once, then remember which route the server actually serves.
+    let chatEndpoint = "/chat";
 
-    const clouds = [
-      { file: "cloud1.png", x: 90,   y: 45,  speed: 15, scale: 2.1 },
-      { file: "cloud3.png", x: 430,  y: 82,  speed: 10, scale: 1.9 },
-      { file: "cloud5.png", x: 780,  y: 50,  speed: 13, scale: 2.0 },
-      { file: "cloud6.png", x: 1080, y: 95,  speed: 9,  scale: 1.8 }
-    ];
-
-    const snowflakes = Array.from({ length: 50 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.4 + 1.1,
-      vy: Math.random() * 48 + 24,
-      vx: (Math.random() - 0.5) * 26
-    }));
-
-    const autumnLeaves = Array.from({ length: 24 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      w: 6,
-      h: 4,
-      vy: Math.random() * 38 + 20,
-      vx: Math.random() * 42 + 12,
-      color: Math.random() > 0.5 ? "#f59e0b" : "#ea580c"
-    }));
-
-    canvas.addEventListener("click", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const scaleY = H / rect.height;
-      const clickX = (e.clientX - rect.left) * scaleX;
-      const clickY = (e.clientY - rect.top) * scaleY;
-
-      for (const z of ZONES) {
-        if (clickX >= z.x && clickX <= z.x + z.w && clickY >= z.y && clickY <= z.y + z.h) {
-          selectZone(z, true);
-          return;
-        }
-      }
-
-      if (clickY >= 240) {
-        charState.targetX = Math.max(40, Math.min(W - 40, clickX));
-        charState.targetY = Math.max(260, Math.min(H - 24, clickY));
-        charState.moving = true;
-      }
-    });
-
-    function updateSimulation(dt) {
-      const dx = charState.targetX - charState.x;
-      const dy = charState.targetY - charState.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > 2) {
-        charState.moving = true;
-        const speedFactor = dist < 36 ? Math.max(0.35, dist / 36) : 1;
-        const step = Math.min(dist, charState.maxSpeed * speedFactor * dt);
-
-        charState.x += (dx / dist) * step;
-        charState.y += (dy / dist) * step;
-
-        if (Math.abs(dx) > 1.5) {
-          charState.facingLeft = dx < 0;
-        }
-
-        charState.animTimer += dt;
-        if (charState.animTimer >= 0.095) {
-          charState.animTimer = 0;
-          charState.walkFrame = (charState.walkFrame + 1) % 8;
-        }
-      } else {
-        charState.x = charState.targetX;
-        charState.y = charState.targetY;
-        charState.moving = false;
-        charState.walkFrame = 0;
-        charState.animTimer = 0;
-      }
-
-      if (!isAnimPlaying) return;
-
-      clouds.forEach((c) => {
-        c.x += c.speed * dt;
-        if (c.x > W + 160) c.x = -220;
-      });
-
-      if (currentSeason === "Winter") {
-        snowflakes.forEach((s) => {
-          s.y += s.vy * dt;
-          s.x += s.vx * dt;
-          if (s.y > H) { s.y = -6; s.x = Math.random() * W; }
-        });
-      } else if (currentSeason === "Autumn") {
-        autumnLeaves.forEach((l) => {
-          l.y += l.vy * dt;
-          l.x += l.vx * dt;
-          if (l.y > H) { l.y = -6; l.x = Math.random() * W; }
-          if (l.x > W) { l.x = -10; }
-        });
-      }
-    }
-
-    // =========================================================================
-    // 6. RENDER PIPELINE
-    // =========================================================================
-function renderBackground() {
-      const palettes = {
-        Normal: { skyTop: "#38bdf8", skyBot: "#bae6fd", ground: "#2f7a4d", path: "rgba(231, 229, 228, 0.55)" },
-        Autumn: { skyTop: "#60a5fa", skyBot: "#fed7aa", ground: "#9a5b25", path: "rgba(231, 229, 228, 0.45)" },
-        Winter: { skyTop: "#7ea9d6", skyBot: "#cbd5e1", ground: "#dbeafe", path: "rgba(241, 245, 249, 0.65)" }
+    async function postChat(payload) {
+      const options = {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       };
-      const pal = palettes[currentSeason] || palettes.Normal;
-      const horizonY = 475;
 
-      // Sky gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-      skyGrad.addColorStop(0, pal.skyTop);
-      skyGrad.addColorStop(1, pal.skyBot);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, horizonY);
+      let response = await fetch(chatEndpoint, options);
+      if ((response.status === 404 || response.status === 405) && chatEndpoint === "/chat") {
+        chatEndpoint = "/api/chat";
+        response = await fetch(chatEndpoint, options);
+      }
+      return response;
+    }
 
-      // Drifting clouds
-      clouds.forEach((c) => {
-        drawSprite(c.file, c.x, c.y, c.scale);
-      });
+    let isSending = false;
 
-      // Ground plane
-      ctx.fillStyle = pal.ground;
-      ctx.fillRect(0, horizonY, W, H - horizonY);
+    async function sendMessage(rawMessage) {
+      const message = rawMessage.trim();
+      if (!message || isSending) return;
 
-      // Center white walkway leading right up to the cottage foundation
-      ctx.fillStyle = pal.path;
-      ctx.beginPath();
-      ctx.moveTo(570, horizonY);
-      ctx.lineTo(710, horizonY);
-      ctx.lineTo(810, H);
-      ctx.lineTo(470, H);
-      ctx.closePath();
-      ctx.fill();
+      isSending = true;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Thinking…";
+      chatLogEl.setAttribute("aria-busy", "true");
 
-      // Grass along horizon — skipped underneath the house (x: 525 to 755)
-      if (currentSeason !== "Winter") {
-        const grassImg = sprites["Tall_Grass.png"];
-        if (grassImg) {
-          const step = grassImg.width * 1.6;
-          for (let gx = 0; gx < W; gx += step) {
-            if (gx + step > 530 && gx < 750) continue;
-            drawSprite("Tall_Grass.png", gx, horizonY - grassImg.height * 1.25, 1.6);
-          }
+      appendMessage("user", message);
+      chatInputEl.value = "";
+      autoGrowInput();
+
+      const typingEl = showTyping();
+
+      try {
+        const response = await postChat({
+          message,
+          zone: activeZone.id,
+          room: activeZone.title,
+          season: currentSeason
+        });
+
+        if (!response.ok) {
+          throw new Error(`server returned ${response.status}`);
         }
-      } else {
-        ctx.fillStyle = "rgba(241, 245, 249, 0.85)";
-        ctx.fillRect(0, horizonY - 4, 535, 6);
-        ctx.fillRect(745, horizonY - 4, W - 745, 6);
+
+        const data = await response.json();
+        const reply = typeof data === "string"
+          ? data
+          : (data.reply || data.response || data.message || data.answer || "");
+
+        typingEl.remove();
+
+        if (!reply) {
+          appendMessage("system", "The mentor returned an empty response. Check the FastAPI /chat handler.");
+        } else {
+          appendMessage("assistant", reply, { markdown: true });
+        }
+      } catch (error) {
+        typingEl.remove();
+        appendMessage(
+          "system",
+          `Couldn't reach the mentor backend (${error.message}). Make sure FastAPI is running and /chat (or /api/chat) is reachable.`
+        );
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Ask Mentor";
+        chatLogEl.removeAttribute("aria-busy");
+        chatInputEl.focus();
       }
     }
 
-    function renderEnvironmentAndProps() {
-      const suffix = currentSeason === "Winter" ? "W" : (currentSeason === "Autumn" ? "A" : "N");
-      const birch = `Birch_${suffix}.png`;
-      const tree = `Tree_${suffix}.png`;
-      const willow = `Weeping_Willow_${suffix}.png`;
+    /* =====================================================================
+       17. CONTROLS & INITIALISATION
+       ===================================================================== */
+    document.querySelectorAll("#season-controls button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const season = button.getAttribute("data-season");
+        if (!season || season === currentSeason) return;
 
-      // 1. BACKGROUND TREES (2 large trees replacing the 4 back trees)
-      drawSprite(tree, 235, 245, 1.75);
-      drawSprite(willow, 795, 240, 1.75);
+        currentSeason = season;
+        applySeasonTheme(season);
+        bgDirty = true;
+        footprints.length = 0;
+        leafScuffs.length = 0;
+        dust.length = 0;
+        character.lastStepPhase = -1;
 
-      // Centered Pixel-Art Cottage resting flush on the top edge of the white path
-      drawCompletePixelHouse(520, 271, 2);
-
-      // 2. FOREGROUND SMALLER TREES (spaced cleanly away from Bonsai, Workbench & critters)
-      drawSprite(birch, 20, 465, 1.45);
-      drawSprite(birch, 375, 465, 1.45);
-      drawSprite(birch, 835, 465, 1.45);
-      drawSprite(birch, 1175, 465, 1.45);
-
-      // 3. HABITAT LOUNGE PROPS & CRITTER FRAMES
-      drawSprite("Bonsai.png", 125, 555, 1.85);
-      drawSprite("Workbench.png", 925, 550, 1.85);
-      drawSprite("Alchemy_Decor.png", 1065, 515, 1.75);
-
-      drawFirstFrame("Torch.png", 495, 430, 32, 32, 1.5);
-      drawFirstFrame("Torch.png", 765, 430, 32, 32, 1.5);
-      drawFirstFrame("fox.png", 495, 585, 32, 32, 1.8);
-      drawFirstFrame("doggy.png", 745, 585, 32, 32, 1.8);
-      drawFirstFrame("fat_cat.png", 805, 595, 32, 32, 1.8);
-    }
-    
-    function renderZones() {
-      if (!showZoneLabels) return;
-
-      ZONES.forEach((z) => {
-        const isSelected = activeZone.id === z.id;
-        ctx.save();
-        ctx.fillStyle = z.bg;
-        ctx.fillRect(z.x, z.y, z.w, z.h);
-
-        ctx.strokeStyle = z.color;
-        ctx.lineWidth = isSelected ? 3 : 2;
-        ctx.setLineDash(isSelected ? [] : [6, 6]);
-        ctx.strokeRect(z.x, z.y, z.w, z.h);
-        ctx.setLineDash([]);
-
-        const pillW = Math.min(265, z.w - 16);
-        ctx.fillStyle = "rgba(11, 21, 17, 0.88)";
-        ctx.fillRect(z.x + 10, z.y + 10, pillW, 40);
-
-        ctx.fillStyle = "#f1f8f4";
-        ctx.font = "bold 13px system-ui, sans-serif";
-        ctx.fillText(z.title, z.x + 18, z.y + 27);
-
-        ctx.fillStyle = z.color;
-        ctx.font = "11px system-ui, sans-serif";
-        ctx.fillText(z.subtitle, z.x + 18, z.y + 42);
-        ctx.restore();
-      });
-    }
-
-    function renderCharacter() {
-      const bobOffset = charState.moving
-        ? Math.abs(Math.sin(charState.walkFrame * (Math.PI / 4))) * 2.5
-        : 0;
-
-      // Ground shadow
-      ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
-      ctx.beginPath();
-      ctx.ellipse(charState.x, charState.y, 16, 5.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      const row = charState.moving ? 2 : 0;
-      const col = charState.moving ? charState.walkFrame : 0;
-      const flipHorizontal = charState.moving ? !charState.facingLeft : false;
-
-      const layers = [
-        "Character/Male_Skin.png",
-        "Character/Green_Pants.png",
-        "Character/Green_Shirt.png",
-        "Character/Boots.png",
-        "Character/Male_Hair.png"
-      ];
-      layers.forEach((layer) => {
-        drawCharacterLayer(layer, col, row, charState.x, charState.y - bobOffset, 2.2, flipHorizontal);
-      });
-    }
-
-    function renderWeather() {
-      if (currentSeason === "Winter") {
-        ctx.save();
-        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-        snowflakes.forEach((s) => {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
+        document.querySelectorAll("#season-controls button").forEach((b) => {
+          const on = b === button;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        ctx.restore();
-      } else if (currentSeason === "Autumn") {
-        ctx.save();
-        autumnLeaves.forEach((l) => {
-          ctx.fillStyle = l.color;
-          ctx.fillRect(l.x, l.y, l.w, l.h);
-        });
-        ctx.restore();
-      }
-    }
-
-    let lastFrameTime = performance.now();
-    function renderLoop(now) {
-      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
-
-      ctx.clearRect(0, 0, W, H);
-      updateSimulation(dt);
-      renderBackground();
-      renderEnvironmentAndProps();
-      renderZones();
-      renderCharacter();
-      renderWeather();
-      requestAnimationFrame(renderLoop);
-    }
-
-    // =========================================================================
-    // 7. HUD CONTROLS & FASTAPI /CHAT BACKEND WIRING
-    // =========================================================================
-    document.querySelectorAll("#season-controls button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentSeason = btn.getAttribute("data-season");
-        document.querySelectorAll("#season-controls button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        applySeasonTheme(currentSeason);
       });
     });
 
     const toggleAnimBtn = document.getElementById("toggle-anim");
-    if (toggleAnimBtn) {
-      toggleAnimBtn.addEventListener("click", () => {
-        isAnimPlaying = !isAnimPlaying;
-        toggleAnimBtn.textContent = isAnimPlaying ? "Pause Anim" : "Resume Anim";
-        toggleAnimBtn.classList.toggle("active", !isAnimPlaying);
-      });
-    }
+    toggleAnimBtn.addEventListener("click", () => {
+      isAnimPlaying = !isAnimPlaying;
+      toggleAnimBtn.textContent = isAnimPlaying ? "Pause Ambience" : "Resume Ambience";
+      toggleAnimBtn.classList.toggle("active", !isAnimPlaying);
+      toggleAnimBtn.setAttribute("aria-pressed", isAnimPlaying ? "false" : "true");
+    });
 
     const toggleZonesBtn = document.getElementById("toggle-zones");
-    if (toggleZonesBtn) {
-      toggleZonesBtn.addEventListener("click", () => {
-        showZoneLabels = !showZoneLabels;
-        toggleZonesBtn.textContent = showZoneLabels ? "Zone Labels: On" : "Zone Labels: Off";
-        toggleZonesBtn.classList.toggle("active", showZoneLabels);
-      });
+    toggleZonesBtn.addEventListener("click", () => {
+      showGroundMarkers = !showGroundMarkers;
+      toggleZonesBtn.textContent = showGroundMarkers ? "Ground Markers: On" : "Ground Markers: Off";
+      toggleZonesBtn.classList.toggle("active", showGroundMarkers);
+      toggleZonesBtn.setAttribute("aria-pressed", showGroundMarkers ? "true" : "false");
+      if (!showGroundMarkers) {
+        hoverZone = null;
+        canvas.style.cursor = "default";
+      }
+    });
+
+    const toggleChatterBtn = document.getElementById("toggle-chatter");
+    function syncChatterButton() {
+      const mode = currentChatter();
+      toggleChatterBtn.textContent = `Chatter: ${mode.label}`;
+      toggleChatterBtn.classList.toggle("active", mode.id !== "off");
+      toggleChatterBtn.setAttribute("aria-pressed", mode.id !== "off" ? "true" : "false");
     }
+    toggleChatterBtn.addEventListener("click", () => {
+      chatterIndex = (chatterIndex + 1) % CHATTER_MODES.length;
+      if (currentChatter().id === "off") {
+        speech.active = false;
+        pendingZoneSpeech = null;
+      } else {
+        speechCooldown = Math.min(speechCooldown, worldTime + 6);
+      }
+      syncChatterButton();
+    });
+    syncChatterButton();
 
-    const chatForm = document.getElementById("chat-form");
-    const sendBtn = document.getElementById("send-btn");
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendMessage(chatInputEl.value);
+    });
 
-    if (chatForm) {
-      chatForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const message = chatInputEl.value.trim();
-        if (!message) return;
+    chatInputEl.addEventListener("input", autoGrowInput);
+    chatInputEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
 
-        appendMessage("user", message);
-        chatInputEl.value = "";
-        sendBtn.disabled = true;
-        sendBtn.textContent = "Thinking...";
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) lastFrame = performance.now();
+    });
 
-        try {
-          const res = await fetch("/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              message,
-              zone: activeZone.id,
-              room: activeZone.title,
-              season: currentSeason
-            })
-          });
-
-          if (!res.ok) throw new Error(`Server returned ${res.status}`);
-          const data = await res.json();
-          const reply = data.reply || data.response || data.message || JSON.stringify(data);
-          appendMessage("assistant", reply);
-        } catch (err) {
-          appendMessage("system", `Backend connection note (${err.message}). Make sure your FastAPI /chat route is running.`);
-        } finally {
-          sendBtn.disabled = false;
-          sendBtn.textContent = "Ask Mentor";
-        }
-      });
-    }
-
+    // Kick off.
     applySeasonTheme(currentSeason);
+    autoGrowInput();
+    renderQuickActions(activeZone);
     selectZone(ZONES[1], false);
-    requestAnimationFrame(renderLoop);
+    buildBackground();
+    bgDirty = false;
+    requestAnimationFrame(tick);
+  })();
   </script>
 </body>
 </html>
+
