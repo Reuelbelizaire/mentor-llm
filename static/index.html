@@ -32,10 +32,10 @@
 
     body {
       margin: 0;
-      padding: 13px clamp(12px, 2vw, 24px);
+      padding: 12px clamp(12px, 2vw, 22px);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       align-items: center;
       overflow: hidden;
       color: var(--text-main);
@@ -53,14 +53,15 @@
 
     /* ------------------------------- HUD -------------------------------- */
     .hud-bar {
+      position: relative;
+      z-index: 20;
       width: 100%;
       max-width: 1480px;
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 9px 13px;
+      gap: 10px;
+      padding: 8px 13px;
       border: 1px solid var(--panel-border);
       border-radius: 15px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent), var(--panel-bg);
@@ -71,8 +72,8 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
@@ -82,39 +83,101 @@
         radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.17), transparent 55%),
         linear-gradient(145deg, var(--accent-soft), rgba(0, 0, 0, 0.24));
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
-    .brand-title { font-size: 0.98rem; font-weight: 750; letter-spacing: 0.01em; line-height: 1.15; }
+    .brand-title { font-size: 0.95rem; font-weight: 750; letter-spacing: 0.01em; line-height: 1.15; white-space: nowrap; }
     .brand-sub {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--text-muted);
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .hud-controls { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    /* RPG Study XP & Streak Bar */
+    .xp-widget {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 11px;
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.26);
+      min-width: 210px;
+    }
+
+    .xp-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 136px;
+    }
+
+    .xp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .xp-rank { color: var(--accent); white-space: nowrap; }
+    .xp-nums { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: 0.64rem; white-space: nowrap; }
+
+    .xp-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .streak-pill {
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a;
+      font-size: 0.67rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hud-controls { margin-left: auto; display: flex; align-items: center; gap: 7px; }
 
     .seg {
       display: flex;
       gap: 2px;
       padding: 3px;
       border: 1px solid var(--panel-border);
-      border-radius: 11px;
+      border-radius: 10px;
       background: rgba(0, 0, 0, 0.24);
     }
 
     .seg button {
       border: 0;
-      border-radius: 8px;
-      padding: 6px 11px;
+      border-radius: 7px;
+      padding: 5px 9px;
       color: var(--text-muted);
       background: transparent;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 650;
       cursor: pointer;
-      transition: box-shadow 0.16s ease;
+      transition: box-shadow 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
     }
 
     .seg button:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.055); }
@@ -128,13 +191,14 @@
     .btn {
       border: 1px solid var(--panel-border);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       color: var(--text-main);
       background: rgba(255, 255, 255, 0.045);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 650;
       cursor: pointer;
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -144,6 +208,65 @@
     }
 
     .btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* Settings Popover */
+    .settings-wrap { position: relative; }
+
+    .settings-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      padding: 12px;
+      border: 1px solid var(--panel-strong);
+      border-radius: 14px;
+      background: var(--panel-bg);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .settings-popover[hidden] { display: none; }
+
+    .pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-main);
+    }
+
+    .pop-label { color: var(--text-muted); font-weight: 600; }
+
+    .pop-divider {
+      height: 1px;
+      background: var(--panel-border);
+      margin: 1px 0;
+    }
+
+    .vol-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vol-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .vol-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
 
     /* ----------------------------- WORKSPACE ---------------------------- */
     .workspace {
@@ -182,7 +305,7 @@
       pointer-events: none;
       border-radius: inherit;
       box-shadow:
-        inset 0 0 70px rgba(0, 0, 0, 0.48),
+        inset 0 0 60px rgba(0, 0, 0, 0.42),
         inset 0 0 0 1px rgba(255, 255, 255, 0.035);
     }
 
@@ -224,33 +347,33 @@
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 13px;
+      gap: 8px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--panel-border);
-      background: rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.14);
     }
 
     .mentor-avatar {
-      width: 35px;
-      height: 35px;
+      width: 32px;
+      height: 32px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--panel-border);
       background:
         radial-gradient(circle at 35% 22%, rgba(255, 255, 255, 0.2), transparent 55%),
         linear-gradient(145deg, var(--accent-soft), rgba(0, 0, 0, 0.25));
-      font-size: 1rem;
+      font-size: 0.95rem;
       box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.3);
     }
 
     .chat-heading { min-width: 0; }
-    .chat-title { font-size: 0.88rem; font-weight: 750; letter-spacing: 0.01em; }
+    .chat-title { font-size: 0.85rem; font-weight: 750; letter-spacing: 0.01em; }
     .chat-sub {
-      margin-top: 2px;
-      font-size: 0.55rem;
-      letter-spacing: 0.055em;
+      margin-top: 1px;
+      font-size: 0.54rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-muted);
       white-space: nowrap;
@@ -258,10 +381,47 @@
       text-overflow: ellipsis;
     }
 
-    .zone-pill {
+    .header-actions {
       margin-left: auto;
-      max-width: 50%;
-      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .icon-btn {
+      height: 26px;
+      padding: 0 8px;
+      border: 1px solid var(--panel-border);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.67rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .zone-subbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .zone-pill {
+      padding: 3px 8px;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -269,22 +429,56 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.63rem;
-      font-weight: 650;
+      font-size: 0.64rem;
+      font-weight: 700;
       letter-spacing: 0.01em;
+    }
+
+    .zone-hint-tag {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .zone-desc {
       flex: 0 0 auto;
-      padding: 10px 13px;
+      padding: 9px 13px;
       border-bottom: 1px solid var(--panel-border);
       color: var(--text-muted);
-      font-size: 0.75rem;
-      line-height: 1.5;
+      font-size: 0.74rem;
+      line-height: 1.48;
       background: rgba(255, 255, 255, 0.018);
     }
 
     .zone-desc strong { color: var(--text-main); font-weight: 700; }
+
+    /* Pinned Help Drawer (outside scrolling log) */
+    .help-drawer {
+      flex: 0 0 auto;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--panel-strong);
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      line-height: 1.55;
+    }
+
+    .help-drawer[hidden] { display: none; }
+    .help-drawer-title {
+      font-weight: 750;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      color: var(--text-muted);
+    }
+    .help-grid strong { color: var(--text-main); }
 
     .quick-actions {
       flex: 0 0 auto;
@@ -322,7 +516,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       scroll-behavior: smooth;
       scrollbar-width: thin;
       scrollbar-color: var(--panel-strong) transparent;
@@ -336,6 +530,15 @@
       background-clip: padding-box;
     }
     .chat-log::-webkit-scrollbar-track { background: transparent; }
+
+    .empty-state {
+      margin: auto 0;
+      padding: 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      line-height: 1.55;
+    }
 
     .msg { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
     .msg.user { justify-content: flex-start; flex-direction: row-reverse; }
@@ -355,7 +558,7 @@
       color: var(--accent);
     }
 
-    .msg-stack { display: flex; flex-direction: column; max-width: 86%; min-width: 0; }
+    .msg-stack { display: flex; flex-direction: column; max-width: 87%; min-width: 0; }
     .msg.user .msg-stack { align-items: flex-end; }
 
     .msg-role {
@@ -391,12 +594,12 @@
     .msg.system { justify-content: center; }
     .msg.system .bubble {
       max-width: 100%;
-      padding: 3px 6px;
+      padding: 4px 8px;
       border: 0;
       background: transparent;
       color: var(--text-muted);
       font-size: 0.7rem;
-      line-height: 1.6;
+      line-height: 1.5;
       text-align: center;
     }
 
@@ -420,19 +623,60 @@
       font-size: 0.86em;
     }
 
-    .bubble pre {
-      max-height: 300px;
+    /* Code Block with Copy Button */
+    .code-wrap {
       margin: 0.55em 0;
-      padding: 10px;
-      overflow: auto;
       border: 1px solid var(--panel-border);
       border-radius: 8px;
       background: #07110c;
+      overflow: hidden;
       box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--panel-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .copy-code-btn {
+      border: 1px solid var(--panel-border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.63rem;
+      font-weight: 650;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .copy-code-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .code-wrap pre {
+      max-height: 290px;
+      margin: 0;
+      padding: 9px 10px;
+      overflow: auto;
       scrollbar-width: thin;
     }
 
-    .bubble pre code {
+    .code-wrap pre code {
       display: block;
       color: #c9f7dc;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -441,7 +685,21 @@
       white-space: pre;
     }
 
-    /* Typing dots */
+    /* Streaming Caret & Typing Dots */
+    .stream-caret {
+      display: inline-block;
+      width: 6px;
+      height: 13px;
+      margin-left: 3px;
+      vertical-align: -2px;
+      background: var(--accent);
+      animation: caret-blink 0.8s steps(2, start) infinite;
+    }
+
+    @keyframes caret-blink {
+      to { visibility: hidden; }
+    }
+
     .msg.typing .bubble {
       display: flex;
       align-items: center;
@@ -547,7 +805,7 @@
       border-radius: 5px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
       font-size: 0.92em;
     }
 
@@ -571,24 +829,20 @@
       }
       .stage-wrap { aspect-ratio: 16 / 9; min-height: 0; }
       .chat-panel { height: 560px; }
-      .zone-pill { max-width: 56%; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       body { padding: 10px; gap: 9px; }
-      .hud-bar { padding: 8px 10px; gap: 9px; }
+      .hud-bar { flex-wrap: wrap; padding: 8px 10px; }
       .brand-sub { display: none; }
       .hud-controls { width: 100%; margin-left: 0; justify-content: space-between; }
       .workspace { grid-template-rows: auto 600px; }
       .stage-wrap { aspect-ratio: 4 / 3; }
       .chat-panel { height: 600px; }
-      .zone-desc { font-size: 0.72rem; }
-      .bubble { font-size: 0.78rem; }
-      .status-strip { font-size: 0.63rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .typing-dot { animation: none; opacity: 0.7; }
+      .typing-dot, .stream-caret { animation: none; opacity: 0.7; }
       * { scroll-behavior: auto !important; }
     }
   </style>
@@ -603,15 +857,60 @@
       </div>
     </div>
 
+    <div class="xp-widget" title="Earn +5 DS Study XP for every question you ask">
+      <div class="xp-meta">
+        <div class="xp-top">
+          <span class="xp-rank" id="xp-rank">Lv. 1 Data Apprentice</span>
+          <span class="xp-nums" id="xp-nums">0 / 100 XP</span>
+        </div>
+        <div class="xp-track">
+          <div class="xp-fill" id="xp-fill"></div>
+        </div>
+      </div>
+      <div class="streak-pill" id="streak-pill">🔥 1d</div>
+    </div>
+
     <div class="hud-controls">
       <div class="seg" id="season-controls" role="group" aria-label="Season">
         <button type="button" data-season="Normal" class="active" aria-pressed="true">Normal</button>
         <button type="button" data-season="Autumn" aria-pressed="false">Autumn</button>
         <button type="button" data-season="Winter" aria-pressed="false">Winter</button>
       </div>
-      <button type="button" class="btn" id="toggle-anim" aria-pressed="false">Pause Ambience</button>
-      <button type="button" class="btn active" id="toggle-zones" aria-pressed="true">Ground Markers: On</button>
-      <button type="button" class="btn active" id="toggle-chatter" aria-pressed="true" title="Cycle mentor chatter frequency">Chatter: Normal</button>
+      <div class="seg" id="time-controls" role="group" aria-label="Time of day">
+        <button type="button" data-time="Day" class="active" aria-pressed="true">Day</button>
+        <button type="button" data-time="Dusk" aria-pressed="false">Dusk</button>
+        <button type="button" data-time="Night" aria-pressed="false">Night</button>
+      </div>
+
+      <div class="settings-wrap">
+        <button type="button" class="btn" id="settings-btn" aria-expanded="false" aria-controls="settings-popover">⚙ Settings</button>
+        <div class="settings-popover" id="settings-popover" hidden>
+          <div class="pop-row">
+            <span class="pop-label">Cozy Lo-Fi Audio</span>
+            <button type="button" class="btn" id="toggle-audio" aria-pressed="false">Music: Off</button>
+          </div>
+          <div class="vol-row">
+            <div class="vol-header">
+              <span>Volume</span>
+              <span id="vol-pct">75%</span>
+            </div>
+            <input type="range" class="vol-slider" id="vol-slider" min="0" max="100" value="75" aria-label="Music volume" />
+          </div>
+          <div class="pop-divider"></div>
+          <div class="pop-row">
+            <span class="pop-label">World Ambience</span>
+            <button type="button" class="btn" id="toggle-anim" aria-pressed="false">Pause</button>
+          </div>
+          <div class="pop-row">
+            <span class="pop-label">Ground Markers</span>
+            <button type="button" class="btn active" id="toggle-zones" aria-pressed="true">On</button>
+          </div>
+          <div class="pop-row">
+            <span class="pop-label">Mentor Chatter</span>
+            <button type="button" class="btn active" id="toggle-chatter" aria-pressed="true">Normal</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -622,7 +921,7 @@
         width="1280"
         height="800"
         tabindex="0"
-        aria-label="Interactive pixel-art sanctuary. Click a glowing ground marker to switch rooms, or click the ground to walk."
+        aria-label="Interactive pixel-art sanctuary. Click a glowing ground marker to switch rooms, click pets to pet them, or click the ground to walk."
       ></canvas>
     </section>
 
@@ -633,22 +932,40 @@
           <div class="chat-title">Mentor Console</div>
           <div class="chat-sub">Simplicity · Reliability · Impact</div>
         </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="toggle-help" aria-expanded="false" aria-controls="help-drawer" title="Show room &amp; shortcut guide">? Help</button>
+          <button type="button" class="icon-btn" id="new-session-btn" title="Clear chat and start a fresh session">↻ New</button>
+        </div>
+      </div>
+
+      <div class="zone-subbar">
         <span class="zone-pill" id="active-zone-badge">Room: Library &amp; Archive</span>
+        <span class="zone-hint-tag" id="zone-sub-tag">Saved Project Memory</span>
       </div>
 
       <div class="zone-desc" id="zone-description">
         <strong>Library &amp; Archive:</strong> Recall past project notes, saved SQL patterns, and dataset documentation.
       </div>
 
+      <div class="help-drawer" id="help-drawer" hidden>
+        <div class="help-drawer-title">
+          <span>Sanctuary Room &amp; Shortcut Guide</span>
+        </div>
+        <div class="help-grid">
+          <div><strong>01 · Command Center</strong> — Mentor chat &amp; architecture</div>
+          <div><strong>02 · Library &amp; Archive</strong> — Saved project memory</div>
+          <div><strong>03 · Analytics Studio</strong> — SQL, R &amp; Python modeling</div>
+          <div><strong>04 · Habitat Lounge</strong> — Career &amp; portfolio prep</div>
+          <div style="margin-top:4px;">Click markers to travel · click pets to say hi · <strong>Enter</strong> to send</div>
+        </div>
+      </div>
+
       <div class="quick-actions" id="quick-actions"></div>
 
       <div class="chat-log" id="chat-log" aria-live="polite" aria-atomic="false">
-        <div class="msg system">
-          <div class="bubble">Click a glowing ground marker to travel.<br>
-01 · Command Center — mentor chat<br>
-02 · Library &amp; Archive — saved memory<br>
-03 · Analytics Studio — SQL &amp; models<br>
-04 · Habitat Lounge — career &amp; portfolio</div>
+        <div class="empty-state" id="empty-state">
+          Pick a starter prompt above or ask a question below.<br />
+          Click any glowing room marker on the map to switch context.
         </div>
       </div>
 
@@ -669,7 +986,7 @@
   </main>
 
   <footer class="status-strip">
-    <div><span class="status-dot"></span>Click a ground marker to travel · click the grass or path to walk · Enter to send · Shift+Enter for a new line</div>
+    <div><span class="status-dot"></span>Click markers to travel · click pets to pet · click mentor to chat · Enter to send</div>
     <div id="asset-status">Loading sprites from <code>/static/assets/</code>…</div>
   </footer>
 
@@ -733,7 +1050,6 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    // Deterministic pseudo-random generator so ground detail never flickers.
     function mulberry32(seed) {
       let a = seed >>> 0;
       return function random() {
@@ -757,7 +1073,261 @@
     }
 
     /* =====================================================================
-       2. SEASONAL THEME DATA
+       2. PROCEDURAL COZY LO-FI AUDIO & RPG SFX (WEB AUDIO API)
+       ===================================================================== */
+    const soundEngine = (() => {
+      let actx = null;
+      let masterGain = null;
+      let enabled = false;
+      let volume = 0.75;
+      let chordTimer = null;
+      let chordStep = 0;
+
+      const CHORDS = [
+        [174.61, 220.00, 261.63, 329.63],
+        [164.81, 196.00, 246.94, 293.66],
+        [146.83, 174.61, 220.00, 261.63],
+        [130.81, 164.81, 196.00, 246.94]
+      ];
+
+      function init() {
+        if (actx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        actx = new AudioCtx();
+        masterGain = actx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(actx.destination);
+
+        const bufferSize = actx.sampleRate * 2;
+        const noiseBuffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
+        }
+
+        const noiseSource = actx.createBufferSource();
+        noiseSource.buffer = noiseBuffer;
+        noiseSource.loop = true;
+
+        const filter = actx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 620;
+
+        const rainGain = actx.createGain();
+        rainGain.gain.value = 0.18;
+
+        noiseSource.connect(filter);
+        filter.connect(rainGain);
+        rainGain.connect(masterGain);
+        noiseSource.start();
+      }
+
+      function playWarmChord() {
+        if (!enabled || !actx || actx.state !== "running") return;
+        const now = actx.currentTime;
+        const freqs = CHORDS[chordStep % CHORDS.length];
+        chordStep++;
+
+        freqs.forEach((freq, idx) => {
+          const osc = actx.createOscillator();
+          const noteGain = actx.createGain();
+          const lpf = actx.createBiquadFilter();
+
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+
+          lpf.type = "lowpass";
+          lpf.frequency.setValueAtTime(760, now);
+
+          noteGain.gain.setValueAtTime(0.0001, now + idx * 0.045);
+          noteGain.gain.linearRampToValueAtTime(0.045, now + idx * 0.045 + 0.28);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+          osc.connect(lpf);
+          lpf.connect(noteGain);
+          noteGain.connect(masterGain);
+
+          osc.start(now + idx * 0.045);
+          osc.stop(now + 3.5);
+        });
+      }
+
+      function setVolume(v) {
+        volume = clamp(v, 0, 1);
+        if (enabled && actx && masterGain) {
+          masterGain.gain.setTargetAtTime(Math.max(0.0001, volume), actx.currentTime, 0.08);
+        }
+      }
+
+      function setEnabled(on) {
+        enabled = Boolean(on);
+        if (enabled) {
+          init();
+          if (!actx) return false;
+          if (actx.state === "suspended") actx.resume();
+          masterGain.gain.setTargetAtTime(Math.max(0.0001, volume), actx.currentTime, 0.2);
+          playWarmChord();
+          if (!chordTimer) {
+            chordTimer = setInterval(playWarmChord, 3800);
+          }
+        } else {
+          if (actx && masterGain) {
+            masterGain.gain.setTargetAtTime(0.0001, actx.currentTime, 0.15);
+          }
+          if (chordTimer) {
+            clearInterval(chordTimer);
+            chordTimer = null;
+          }
+        }
+        return enabled;
+      }
+
+      function sfxStep() {
+        if (!enabled || !actx || actx.state !== "running") return;
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(140 + Math.random() * 25, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.055);
+        g.gain.setValueAtTime(0.025, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      }
+
+      function sfxChime(notes = [523.25, 659.25]) {
+        if (!enabled || !actx || actx.state !== "running") return;
+        const now = actx.currentTime;
+        notes.forEach((f, i) => {
+          const osc = actx.createOscillator();
+          const g = actx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.0001, now + i * 0.08);
+          g.gain.linearRampToValueAtTime(0.075, now + i * 0.08 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.42);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.45);
+        });
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled,
+        setVolume,
+        sfxStep,
+        sfxArrive: () => sfxChime([440, 554.37, 659.25]),
+        sfxPet: () => sfxChime([587.33, 783.99]),
+        sfxXp: () => sfxChime([523.25, 659.25, 783.99, 1046.5])
+      };
+    })();
+
+    /* =====================================================================
+       3. DS STUDY XP (+5 PER QUESTION), RANKS & DAILY STREAK
+       ===================================================================== */
+    const RANKS = [
+      "Lv. 1 Data Apprentice",
+      "Lv. 2 SQL Tactician",
+      "Lv. 3 Pipeline Architect",
+      "Lv. 4 Model Alchemist",
+      "Lv. 5 Principal DS Sage"
+    ];
+
+    const xpRankEl = document.getElementById("xp-rank");
+    const xpNumsEl = document.getElementById("xp-nums");
+    const xpFillEl = document.getElementById("xp-fill");
+    const streakPillEl = document.getElementById("streak-pill");
+
+    const xpPopups = [];
+
+    const progressState = (() => {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const saved = JSON.parse(localStorage.getItem("sanctuary_ds_xp") || "null");
+        if (saved && typeof saved.xp === "number") {
+          let streak = saved.streak || 1;
+          if (saved.lastDay && saved.lastDay !== today) {
+            const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            streak = saved.lastDay === yesterday ? streak + 1 : 1;
+          }
+          return { xp: saved.xp, streak, lastDay: today };
+        }
+      } catch (_) {}
+      return { xp: 0, streak: 1, lastDay: today };
+    })();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("sanctuary_ds_xp", JSON.stringify(progressState));
+      } catch (_) {}
+    }
+
+    function updateXpHud() {
+      const level = Math.floor(progressState.xp / 100) + 1;
+      const inLevelXp = progressState.xp % 100;
+      const rankLabel = RANKS[Math.min(level - 1, RANKS.length - 1)] || `Lv. ${level} Principal DS Sage`;
+      if (xpRankEl) xpRankEl.textContent = rankLabel;
+      if (xpNumsEl) xpNumsEl.textContent = `${inLevelXp} / 100 XP`;
+      if (xpFillEl) xpFillEl.style.width = `${inLevelXp}%`;
+      if (streakPillEl) streakPillEl.textContent = `🔥 ${progressState.streak}d`;
+    }
+
+    function awardXp(amount, label = "", x = character.x, y = character.y - 104) {
+      const prevLevel = Math.floor(progressState.xp / 100) + 1;
+      progressState.xp += amount;
+      const nextLevel = Math.floor(progressState.xp / 100) + 1;
+      saveProgress();
+      updateXpHud();
+
+      xpPopups.push({
+        text: `+${amount} XP${label ? ` · ${label}` : ""}`,
+        x,
+        y,
+        vy: -26,
+        life: 0,
+        max: 1.55,
+        color: "#fde047"
+      });
+
+      if (nextLevel > prevLevel) {
+        const newTitle = RANKS[Math.min(nextLevel - 1, RANKS.length - 1)] || `Lv. ${nextLevel} Principal DS Sage`;
+        soundEngine.sfxXp();
+        xpPopups.push({
+          text: `LEVEL UP! ${newTitle}`,
+          x,
+          y: y - 22,
+          vy: -22,
+          life: 0,
+          max: 2.3,
+          color: "#4ade80"
+        });
+        showSpeech("levelup", 5.8);
+      }
+    }
+
+    function updateXpPopups(dt) {
+      for (let i = xpPopups.length - 1; i >= 0; i--) {
+        const p = xpPopups[i];
+        p.life += dt;
+        p.y += p.vy * dt;
+        p.vy *= 0.97;
+        if (p.life >= p.max) xpPopups.splice(i, 1);
+      }
+    }
+
+    /* =====================================================================
+       4. SEASONAL THEME & DAY / DUSK / NIGHT LIGHTING DATA
        ===================================================================== */
     const UI_THEMES = {
       Normal: {
@@ -812,10 +1382,8 @@
         treeLine: "#4b7d59",
         groundTop: "#579d67", groundBottom: "#336b47",
         path: "#e9e2cf", pathEdge: "#c9bfa8",
-        stoneA: "#d9d1bd", stoneB: "#c6bda7", stoneC: "#eee7d4",
         flowers: ["#fff7d6", "#f9c6c9", "#d9c7f7", "#ffe08a"],
         tufts: ["#6cb370", "#4f965f", "#83c67f"],
-        litter: "#c98a3f",
         snow: false
       },
       Autumn: {
@@ -825,10 +1393,8 @@
         treeLine: "#5e3d24",
         groundTop: "#a1713f", groundBottom: "#6d4827",
         path: "#e6d6b9", pathEdge: "#c3ad8b",
-        stoneA: "#d8c3a2", stoneB: "#bfa886", stoneC: "#ead7b7",
         flowers: ["#ffe1ae", "#f2a65a", "#e58a52", "#f7d49a"],
         tufts: ["#a3893f", "#8a6f33", "#b59b4d"],
-        litter: "#b56a32",
         snow: false
       },
       Winter: {
@@ -838,16 +1404,23 @@
         treeLine: "#7e9ab2",
         groundTop: "#e9f1f8", groundBottom: "#c4d7e8",
         path: "#f8fbff", pathEdge: "#b9cee0",
-        stoneA: "#e3ebf3", stoneB: "#cfdbe7", stoneC: "#f7fbff",
         flowers: [],
         tufts: [],
-        litter: "#b8cadd",
         snow: true
       }
     };
 
+    const TIME_MODES = {
+      Day: { darkness: 0, lightBoost: 1.0 },
+      Dusk: { darkness: 0.22, lightBoost: 1.75 },
+      Night: { darkness: 0.44, lightBoost: 2.4 }
+    };
+
+    let currentTimeOfDay = "Day";
+    let lightingState = { darkness: 0, lightBoost: 1.0 };
+
     /* =====================================================================
-       3. ASSETS
+       5. ASSETS & NON-EMPTY SPRITE FRAME SCANNER
        ===================================================================== */
     const SPRITE_FILES = [
       "cloud1.png", "cloud2.png", "cloud3.png", "cloud4.png", "cloud5.png",
@@ -865,11 +1438,38 @@
     ];
 
     const sprites = {};
+    const petFrameMaps = {};
     let loadedCount = 0;
     let failedCount = 0;
     let settledCount = 0;
     let bgDirty = true;
     const statusEl = document.getElementById("asset-status");
+
+    function buildPetFrameMap(img, frameW, frameH) {
+      const cols = Math.max(1, Math.floor(img.naturalWidth / frameW));
+      const rows = Math.max(1, Math.floor(img.naturalHeight / frameH));
+      const off = document.createElement("canvas");
+      off.width = frameW;
+      off.height = frameH;
+      const octx = off.getContext("2d", { willReadFrequently: true });
+      const rowFrames = [];
+
+      for (let r = 0; r < rows; r++) {
+        const validCols = [];
+        for (let c = 0; c < cols; c++) {
+          octx.clearRect(0, 0, frameW, frameH);
+          octx.drawImage(img, c * frameW, r * frameH, frameW, frameH, 0, 0, frameW, frameH);
+          const data = octx.getImageData(0, 0, frameW, frameH).data;
+          let pixels = 0;
+          for (let i = 3; i < data.length; i += 8) {
+            if (data[i] > 16) pixels++;
+          }
+          if (pixels > 8) validCols.push(c);
+        }
+        rowFrames.push(validCols);
+      }
+      return rowFrames;
+    }
 
     function updateAssetStatus() {
       if (!statusEl) return;
@@ -888,27 +1488,26 @@
       img.decoding = "async";
       img.onload = () => {
         sprites[file] = img;
+        if (file === "fox.png" || file === "doggy.png" || file === "fat_cat.png") {
+          petFrameMaps[file] = buildPetFrameMap(img, 32, 32);
+        }
         loadedCount += 1;
         settledCount += 1;
         updateAssetStatus();
-        if (settledCount === SPRITE_FILES.length) {
-          bgDirty = true;
-        }
+        if (settledCount === SPRITE_FILES.length) bgDirty = true;
       };
       img.onerror = () => {
         failedCount += 1;
         settledCount += 1;
         updateAssetStatus();
-        if (settledCount === SPRITE_FILES.length) {
-          bgDirty = true;
-        }
+        if (settledCount === SPRITE_FILES.length) bgDirty = true;
       };
       img.src = `${ASSET_BASE}${file}`;
     });
     updateAssetStatus();
 
     /* =====================================================================
-       4. LOW-LEVEL SPRITE BLITTING
+       6. LOW-LEVEL SPRITE BLITTING
        ===================================================================== */
     function blit(g, key, x, baseY, scale, opts = {}) {
       const img = sprites[key];
@@ -960,7 +1559,7 @@
     }
 
     /* =====================================================================
-       5. ZONES & MENTOR ROOMS
+       7. ZONES & MENTOR ROOMS
        ===================================================================== */
     const ZONES = [
       {
@@ -971,7 +1570,7 @@
         desc: "<strong>Command Center:</strong> General DS mentor &amp; architecture Q&amp;A — SQL schemas, model metrics, and portfolio strategy.",
         placeholder: "Ask about your SQL schema, model metrics, or portfolio...",
         color: "#4ade80",
-        marker: { x: 245, y: 620 },
+        marker: { x: 245, y: 615 },
         stand: { x: 245, y: 580 },
         hit: { x: 26, y: 150, w: 410, h: 510 },
         prompts: [
@@ -988,7 +1587,7 @@
         desc: "<strong>Library &amp; Archive:</strong> Recall past project notes, saved SQL patterns, and dataset documentation.",
         placeholder: "Search or summarize your saved project memory...",
         color: "#fbbf24",
-        marker: { x: 640, y: 620 },
+        marker: { x: 640, y: 615 },
         stand: { x: 640, y: 556 },
         hit: { x: 448, y: 160, w: 384, h: 500 },
         prompts: [
@@ -1042,11 +1641,8 @@
     let showGroundMarkers = true;
     let ambientTime = 0;
     let worldTime = 0;
+    let isSending = false;
 
-    // ------------------------------------------------------------------
-    // Mentor flavor lines. Original, Shikamaru-inspired one-liners that
-    // occasionally pop above the character, tied to mentoring and DS.
-    // ------------------------------------------------------------------
     const MENTOR_LINES = {
       welcome: [
         "Tch. Welcome to the Sanctuary. Let's make your data boring—in a good way.",
@@ -1066,60 +1662,49 @@
         "Lazy is fine—automate the boring parts.",
         "That cloud looks like a residual plot. Troublesome.",
         "Write the README like someone else has to run it at 2 a.m.",
-        "No shortcuts. Well... one or two. Document them.",
         "A mentor plans for the handoff, not the demo.",
-        "Small, boring, repeatable. That's the real flex.",
-        "I'd rather watch clouds. But the deploy is failing.",
-        "Tch. That metric is doing more work than the model.",
-        "Troublesome. But fixable."
+        "Small, boring, repeatable. That's the real flex."
+      ],
+      levelup: [
+        "Not bad. You're starting to think like a senior.",
+        "Rank up. Keep your pipelines clean and your baselines honest."
       ],
       zone1: [
         "Architecture first. Pretty charts can wait.",
         "A schema is a promise. Keep it.",
         "If you can't explain the system on one page, it's too complicated.",
-        "Draw the boxes before you write the SQL.",
-        "Reliability beats cleverness. Every time.",
-        "The best architecture is the one you can still debug next year."
+        "Draw the boxes before you write the SQL."
       ],
       zone2: [
         "Old notes are cheap consultants.",
         "If it worked once, write down why.",
         "Memory is just a well-indexed archive.",
-        "Future you will thank present you for the README.",
-        "A decision log is a form of self-defense.",
         "Good documentation is a gift to everyone who inherits the repo."
       ],
       zone3: [
         "Window functions are powerful. Don't show off.",
         "Check the split before you brag about the score.",
         "A slow query is usually a missing index and a missing thought.",
-        "Feature engineering is just asking better questions.",
-        "If the model can't be validated, it's a rumor.",
         "Tune the problem before you tune the hyperparameters."
       ],
       zone4: [
         "A portfolio is a story, not a pile of notebooks.",
         "Interviewers can smell a metric you don't understand.",
         "Explain the impact, then the method.",
-        "Career moves are like shogi. Set up the next two.",
-        "Take the break. Burnout is a terrible baseline.",
-        "The best projects are the ones you can explain simply."
+        "Take the break. Burnout is a terrible baseline."
       ],
       click: [
         "Tch. I'm right here. Ask the console something.",
         "What a drag. Fine—what are we fixing?",
         "You clicked me. I hope this is about a model, not another dashboard.",
-        "I was watching that cloud. This better be good.",
         "Make it quick. I have a nap scheduled."
       ],
       nap: [
         "Five more minutes... fine. Show me the query.",
-        "I wasn't sleeping. I was reviewing residuals with my eyes closed.",
-        "Zzz... okay, okay. What broke?"
+        "I wasn't sleeping. I was reviewing residuals with my eyes closed."
       ]
     };
 
-    // Chatter frequency control. One HUD button cycles these.
     const CHATTER_MODES = [
       { id: "normal", label: "Normal", cooldown: [15, 24], idle: 11 },
       { id: "chatty", label: "Chatty", cooldown: [8, 14], idle: 7 },
@@ -1128,7 +1713,6 @@
     ];
     let chatterIndex = 0;
     const currentChatter = () => CHATTER_MODES[chatterIndex];
-
 
     const speech = {
       active: false,
@@ -1141,7 +1725,23 @@
     const speechBags = {};
     let speechCooldown = 0;
     let pendingZoneSpeech = null;
-    let welcomeTimer = 2.8;
+    let welcomeTimer = 2.6;
+
+    // Transient In-Scene Room Toast (replaces chat log navigation spam)
+    const roomToast = {
+      active: false,
+      title: "",
+      color: "#4ade80",
+      startTime: 0,
+      duration: 1.85
+    };
+
+    function showRoomToast(zone) {
+      roomToast.active = true;
+      roomToast.title = `Entering ${zone.title}`;
+      roomToast.color = zone.color;
+      roomToast.startTime = worldTime;
+    }
 
     function pickSpeechLine(pool) {
       const source = MENTOR_LINES[pool] || MENTOR_LINES.idle;
@@ -1174,12 +1774,16 @@
         pool: zone.id,
         x: zone.stand.x,
         y: zone.stand.y,
-        at: worldTime + 1.0
+        at: worldTime + 0.8
       };
     }
 
     function updateSpeech(dt) {
       const mode = currentChatter();
+
+      if (roomToast.active && worldTime - roomToast.startTime >= roomToast.duration) {
+        roomToast.active = false;
+      }
 
       if (speech.active && worldTime - speech.startTime >= speech.duration) {
         speech.active = false;
@@ -1202,7 +1806,7 @@
       if (pendingZoneSpeech && worldTime >= pendingZoneSpeech.at) {
         const dx = character.x - pendingZoneSpeech.x;
         const dy = character.y - pendingZoneSpeech.y;
-        if (!character.moving && dx * dx + dy * dy < 100) {
+        if (!character.moving && dx * dx + dy * dy < 120) {
           showSpeech(pendingZoneSpeech.pool, 5.6);
           pendingZoneSpeech = null;
         } else if (worldTime - pendingZoneSpeech.at > 9) {
@@ -1232,53 +1836,46 @@
     }
 
     /* =====================================================================
-       6. WORLD LAYOUT — LANDMARKS, PROPS, AND SOLID FOOTPRINTS
+       8. WORLD LAYOUT — LANDMARKS, STATION PETS & SOLID FOOTPRINTS
        ===================================================================== */
     const TREES = [
-      // Zone 1 — large leafy oak, rooted upper-left, clear of the center path.
       { key: "tree", x: 185, base: 502, scale: 1.65, shadow: [100, 17, 0.11] },
-      // Zone 3 — weeping willow, background-right behind the analytics deck.
       { key: "willow", x: 1148, base: 520, scale: 1.55, shadow: [90, 15, 0.11] },
-      // Zone 4 — birches around the perimeter at varied depths.
       { key: "birch", x: 54, base: 730, scale: 1.55, shadow: [27, 6, 0.13] },
       { key: "birch", x: 1246, base: 710, scale: 1.6, shadow: [28, 6, 0.13] },
       { key: "birch", x: 340, base: 778, scale: 1.45, shadow: [23, 5, 0.12] }
     ];
 
     const SPRITE_PROPS = [
-      // Zone 1 — outdoor tactical desk.
       { key: "Workbench.png", x: 145, base: 592, scale: 1.6, shadow: [50, 9, 0.14] },
-      // Zone 2 — potted greenery flanking the cottage step.
+      { id: "fox", station: "zone1", pet: true, key: "fox.png", x: 285, base: 646, scale: 1.8, shadow: [17, 5, 0.14], sheet: [32, 32], fps: 4.5, phase: 0.0, range: 34, speed: 18, sleepy: 0.2 },
+
       { key: "Garden_Decorations.png", crop: [0, 0, 32, 32], x: 514, base: 502, scale: 1.7, shadow: [17, 4, 0.13] },
       { key: "Garden_Decorations.png", crop: [32, 0, 32, 32], x: 766, base: 502, scale: 1.7, shadow: [17, 4, 0.13] },
-      // Zone 3 — analytics workstations, set slightly forward of the willow.
+      { id: "doggy", station: "zone2", pet: true, key: "doggy.png", x: 764, base: 552, scale: 1.85, shadow: [19, 5, 0.14], sheet: [32, 32], fps: 4.0, phase: 1.7, range: 28, speed: 16, sleepy: 0.25 },
+
       { key: "Alchemy_Decor.png", crop: [72, 0, 48, 64], x: 960, base: 592, scale: 1.8, shadow: [40, 8, 0.14] },
       { key: "Alchemy_Decor.png", crop: [124, 0, 40, 64], x: 1040, base: 600, scale: 1.8, shadow: [34, 7, 0.14] },
       { key: "Workbench.png", x: 1132, base: 608, scale: 1.6, shadow: [50, 9, 0.14] },
-      // Zone 4 — bonsai and critters around the lounge rug.
+
       { key: "Bonsai.png", x: 185, base: 760, scale: 1.7, shadow: [40, 8, 0.14] },
-      { id: "fox", pet: true, key: "fox.png", x: 530, base: 722, scale: 1.8, shadow: [17, 5, 0.14], sheet: [32, 32], fps: 4.2, phase: 0.0, range: 18, speed: 14, sleepy: 0.25 },
-      { id: "doggy", pet: true, key: "doggy.png", x: 735, base: 754, scale: 1.9, shadow: [20, 5, 0.14], sheet: [32, 32], fps: 3.6, phase: 1.7, range: 0, speed: 0, sleepy: 0.4 },
-      { id: "fatcat", pet: true, key: "fat_cat.png", x: 820, base: 728, scale: 1.7, shadow: [15, 4, 0.14], sheet: [32, 32], fps: 3.0, phase: 3.1, range: 0, speed: 0, sleepy: 0.72 }
+      { id: "fatcat", station: "zone4", pet: true, key: "fat_cat.png", x: 778, base: 726, scale: 1.75, shadow: [15, 4, 0.14], sheet: [32, 32], fps: 3.4, phase: 3.1, range: 24, speed: 12, sleepy: 0.45 }
     ];
 
-    // ------------------------------------------------------------------
-    // Pet mood + reactions
-    // ------------------------------------------------------------------
     const petStates = new Map();
     const hearts = [];
 
     function getPetState(prop) {
       let state = petStates.get(prop.id);
       if (!state) {
-        const startsAsleep = Math.random() < prop.sleepy * 0.7;
+        const startsAsleep = Math.random() < prop.sleepy * 0.4;
         state = {
           x: prop.x,
           targetX: prop.x,
           facing: 1,
           mode: startsAsleep ? "sleep" : "awake",
-          modeTimer: startsAsleep ? 4 + Math.random() * 5 : 4 + Math.random() * 5,
-          wanderTimer: 2 + Math.random() * 4,
+          modeTimer: 4 + Math.random() * 5,
+          wanderTimer: 1.5 + Math.random() * 3,
           reaction: 0
         };
         petStates.set(prop.id, state);
@@ -1287,15 +1884,15 @@
     }
 
     function spawnHearts(x, y) {
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 6; i++) {
         hearts.push({
-          x: x + (Math.random() - 0.5) * 30,
+          x: x + (Math.random() - 0.5) * 32,
           y: y + (Math.random() - 0.5) * 10,
           vx: (Math.random() - 0.5) * 24,
-          vy: -18 - Math.random() * 18,
+          vy: -20 - Math.random() * 18,
           life: 0,
-          max: 1.0 + Math.random() * 0.5,
-          size: 1.8 + Math.random() * 1.2,
+          max: 1.1 + Math.random() * 0.5,
+          size: 2.0 + Math.random() * 1.1,
           color: i % 2 ? "#fb7185" : "#fda4af"
         });
       }
@@ -1307,7 +1904,13 @@
       state.reaction = 1.6;
       state.mode = "awake";
       state.modeTimer = 8 + Math.random() * 6;
-      spawnHearts(state.x, prop.base - 34);
+      spawnHearts(state.x, prop.base - 36);
+      soundEngine.sfxPet();
+
+      if (!character.moving) {
+        character.fidget = { name: "wave", row: 5, duration: 1.4, frames: 6, rate: 4.5, start: worldTime };
+        character.idleTime = 0;
+      }
     }
 
     function updatePets(dt) {
@@ -1323,22 +1926,22 @@
         } else if (state.mode === "sleep") {
           if (state.modeTimer <= 0) {
             state.mode = "awake";
-            state.modeTimer = 6 + Math.random() * 8;
+            state.modeTimer = 7 + Math.random() * 8;
           }
         } else {
           if (state.modeTimer <= 0) {
             if (Math.random() < prop.sleepy) {
               state.mode = "sleep";
-              state.modeTimer = 7 + Math.random() * 11;
+              state.modeTimer = 5 + Math.random() * 7;
             } else {
-              state.modeTimer = 6 + Math.random() * 9;
+              state.modeTimer = 7 + Math.random() * 8;
             }
           }
 
           if (state.mode === "awake" && prop.range > 0) {
             state.wanderTimer -= dt;
             if (state.wanderTimer <= 0) {
-              state.wanderTimer = 3 + Math.random() * 6;
+              state.wanderTimer = 2.2 + Math.random() * 3.5;
               state.targetX = prop.x + (Math.random() * 2 - 1) * prop.range;
             }
             const dx = state.targetX - state.x;
@@ -1365,7 +1968,7 @@
       for (const prop of SPRITE_PROPS) {
         if (!prop.pet) continue;
         const state = getPetState(prop);
-        if (Math.abs(x - state.x) < 29 && y > prop.base - 40 && y < prop.base + 8) {
+        if (Math.abs(x - state.x) < 30 && y > prop.base - 44 && y < prop.base + 10) {
           return prop;
         }
       }
@@ -1376,27 +1979,15 @@
       return Math.abs(x - character.x) < 26 && y > character.y - 98 && y < character.y + 6;
     }
 
-
     const SIGNS = [
       { x: 398, base: 562 }
     ];
 
-    // These are deliberate footprints, not decorative rectangles: they keep feet out of
-    // tree canopies, cottage walls, workbenches, and pets.
     const OBSTACLES = [
-      // Only architecture and large furniture are solid. Small decorative props
-      // (planters, pets, birch trunks, the signpost) are intentionally
-      // non-blocking so the character never snags on a thin pole mid-walk.
-      //
-      // Cottage facade + foundation (character always remains in front of the step).
       { kind: "rect", x: 476, y: 300, w: 328, h: 197 },
-      // Oak canopy floor — cannot wander up into the leaves.
       { kind: "rect", x: 0, y: 300, w: 414, h: 224 },
-      // Willow canopy / trunk — blocks the back-right pocket behind the tree.
       { kind: "rect", x: 1000, y: 300, w: 280, h: 248 },
-      // Zone 1 desk.
       { kind: "rect", x: 92, y: 566, w: 106, h: 30 },
-      // Analytics workstations.
       { kind: "rect", x: 915, y: 570, w: 90, h: 26 },
       { kind: "rect", x: 1004, y: 578, w: 72, h: 26 },
       { kind: "rect", x: 1076, y: 586, w: 112, h: 26 }
@@ -1440,7 +2031,7 @@
     }
 
     /* =====================================================================
-       7. CHARACTER STATE
+       9. CHARACTER STATE
        ===================================================================== */
     const character = {
       x: ZONES[1].stand.x,
@@ -1449,9 +2040,10 @@
       targetY: ZONES[1].stand.y,
       vx: 0,
       vy: 0,
-      maxSpeed: 205,
+      maxSpeed: 215,
       facing: 1,
       moving: false,
+      wasMoving: false,
       walkCycle: 0,
       idleTime: 0,
       lastStepPhase: -1,
@@ -1483,6 +2075,7 @@
 
     function spawnFootstep(stepPhase) {
       const side = stepPhase === 0 ? -1 : 1;
+      soundEngine.sfxStep();
 
       if (currentSeason === "Winter") {
         footprints.push({
@@ -1517,13 +2110,11 @@
         d.life += dt;
         if (d.life >= d.max) dust.splice(i, 1);
       }
-
       for (let i = footprints.length - 1; i >= 0; i--) {
         const f = footprints[i];
         f.life += dt;
         if (f.life >= f.max) footprints.splice(i, 1);
       }
-
       for (let i = leafScuffs.length - 1; i >= 0; i--) {
         const s = leafScuffs[i];
         s.life += dt;
@@ -1591,17 +2182,15 @@
       let desiredVy = 0;
 
       if (dist > 2) {
-        // Arrive behaviour: glide to a stop instead of snapping at the destination.
-        const speed = character.maxSpeed * clamp(dist / 112, 0.16, 1);
+        const speed = character.maxSpeed * clamp(dist / 105, 0.18, 1);
         desiredVx = (dx / dist) * speed;
         desiredVy = (dy / dist) * speed;
       }
 
-      const ease = 1 - Math.exp(-10 * dt);
+      const ease = 1 - Math.exp(-11 * dt);
       character.vx += (desiredVx - character.vx) * ease;
       character.vy += (desiredVy - character.vy) * ease;
 
-      // Axis-separated movement lets the character slide naturally around solid props.
       let blockedX = false;
       let blockedY = false;
       const nx = character.x + character.vx * dt;
@@ -1620,8 +2209,6 @@
         blockedY = true;
       }
 
-      // If both axes are blocked by a round prop, take one small lateral step so
-      // the character eases around the obstacle instead of grinding to a halt.
       if (blockedX && blockedY && dist > 20) {
         const sideX = -dy / dist;
         const sideY = dx / dist;
@@ -1659,10 +2246,15 @@
         speed = 0;
       }
 
+      character.wasMoving = character.moving;
       character.moving = speed > 14 && dist > 1.5;
 
-      if (Math.abs(character.vx) > 8) {
-        character.facing = character.vx < 0 ? -1 : 1;
+      if (character.wasMoving && !character.moving) {
+        soundEngine.sfxArrive();
+      }
+
+      if (Math.abs(character.vx) > 6) {
+        character.facing = character.vx < 0 ? 1 : -1;
       }
 
       if (character.moving) {
@@ -1685,7 +2277,6 @@
 
       updateGroundFx(dt);
 
-      // Click ripple
       for (let i = clickFx.length - 1; i >= 0; i--) {
         const fx = clickFx[i];
         fx.life += dt;
@@ -1694,7 +2285,7 @@
     }
 
     /* =====================================================================
-       8. AMBIENT WORLD STATE
+       10. AMBIENT WORLD STATE, ALCHEMY BUBBLES & FIREFLIES
        ===================================================================== */
     const clouds = [
       { key: "cloud4.png", x: -40, y: 86, scale: 2.6, speed: 4.2, alpha: 0.52 },
@@ -1727,15 +2318,23 @@
       color: Math.random() > 0.5 ? "#f59e0b" : "#ea580c"
     }));
 
-    const motes = Array.from({ length: 26 }, () => ({
+    const motes = Array.from({ length: 24 }, () => ({
       x: Math.random() * W,
-      y: 540 + Math.random() * (H - 540),
-      r: 0.9 + Math.random() * 1.5,
+      y: 515 + Math.random() * (H - 530),
+      r: 1.1 + Math.random() * 1.4,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.5 + Math.random() * 1.1
+      speed: 0.45 + Math.random() * 0.85
     }));
 
+    const alchemyBubbles = [];
+    let bubbleTimer = 0;
+
     function updateAmbient(dt) {
+      const targetTime = TIME_MODES[currentTimeOfDay] || TIME_MODES.Day;
+      const lightEase = 1 - Math.exp(-4.5 * dt);
+      lightingState.darkness = lerp(lightingState.darkness, targetTime.darkness, lightEase);
+      lightingState.lightBoost = lerp(lightingState.lightBoost, targetTime.lightBoost, lightEase);
+
       for (const c of clouds) {
         c.x += c.speed * dt;
         if (c.x > W + 120) c.x = -260;
@@ -1745,10 +2344,7 @@
         for (const s of snowflakes) {
           s.y += s.vy * dt;
           s.x += (s.vx + Math.sin(ambientTime * 1.3 + s.phase) * 10) * dt;
-          if (s.y > H + 4) {
-            s.y = -6;
-            s.x = Math.random() * W;
-          }
+          if (s.y > H + 4) { s.y = -6; s.x = Math.random() * W; }
           if (s.x < -8) s.x = W + 8;
           if (s.x > W + 8) s.x = -8;
         }
@@ -1763,20 +2359,46 @@
             l.rot = Math.random() * Math.PI * 2;
           }
         }
-      } else {
-        for (const m of motes) {
-          m.x += Math.sin(ambientTime * 0.55 * m.speed + m.phase) * 12 * dt;
-          m.y += Math.cos(ambientTime * 0.45 * m.speed + m.phase) * 9 * dt;
-          if (m.x < -10) m.x = W + 10;
-          if (m.x > W + 10) m.x = -10;
-          if (m.y < 510) m.y = H - 12;
-          if (m.y > H - 4) m.y = 520;
-        }
+      }
+
+      for (const m of motes) {
+        m.x += Math.sin(ambientTime * 0.55 * m.speed + m.phase) * 12 * dt;
+        m.y += Math.cos(ambientTime * 0.45 * m.speed + m.phase) * 8 * dt;
+        if (m.x < -10) m.x = W + 10;
+        if (m.x > W + 10) m.x = -10;
+        if (m.y < 495) m.y = H - 12;
+        if (m.y > H - 4) m.y = 515;
+      }
+
+      const atAnalytics = activeZone.id === "zone3";
+      const thinkingAnalytics = isSending && atAnalytics;
+      bubbleTimer -= dt;
+      if (bubbleTimer <= 0 && (atAnalytics || thinkingAnalytics)) {
+        bubbleTimer = thinkingAnalytics ? 0.08 : 0.45;
+        const flaskX = Math.random() > 0.45 ? 960 + (Math.random() - 0.5) * 28 : 1040 + (Math.random() - 0.5) * 22;
+        alchemyBubbles.push({
+          x: flaskX,
+          y: 534,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(thinkingAnalytics ? 34 + Math.random() * 24 : 18 + Math.random() * 12),
+          r: thinkingAnalytics ? 2.2 + Math.random() * 2.2 : 1.5 + Math.random() * 1.4,
+          life: 0,
+          max: thinkingAnalytics ? 1.15 : 0.85,
+          color: Math.random() > 0.5 ? "#38bdf8" : "#34d399"
+        });
+      }
+
+      for (let i = alchemyBubbles.length - 1; i >= 0; i--) {
+        const b = alchemyBubbles[i];
+        b.life += dt;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (b.life >= b.max) alchemyBubbles.splice(i, 1);
       }
     }
 
     /* =====================================================================
-       9. STATIC BACKGROUND (CACHED, REBUILT PER SEASON)
+       11. STATIC BACKGROUND (CACHED, REBUILT PER SEASON)
        ===================================================================== */
     const bgCanvas = document.createElement("canvas");
     bgCanvas.width = W;
@@ -1813,7 +2435,6 @@
       const pal = PALETTES[currentSeason];
       const rng = mulberry32(1337);
 
-      // Scattered tufts and flowers, avoided on the stone path and patio.
       const tuftCount = currentSeason === "Winter" ? 0 : 180;
       for (let i = 0; i < tuftCount; i++) {
         const x = rng() * W;
@@ -1883,7 +2504,6 @@
       const pal = PALETTES[currentSeason];
       const rng = mulberry32(8642);
 
-      // Main walkway.
       g.beginPath();
       g.moveTo(640 - 64, HORIZON);
       g.lineTo(640 + 64, HORIZON);
@@ -1896,7 +2516,6 @@
       g.lineWidth = 3;
       g.stroke();
 
-      // Flagstone courses clipped to the walkway.
       g.save();
       g.beginPath();
       g.moveTo(640 - 64, HORIZON);
@@ -1938,7 +2557,6 @@
       }
       g.restore();
 
-      // Cottage patio / landing. The front step meets this at HORIZON.
       g.beginPath();
       g.moveTo(492, HORIZON);
       g.lineTo(788, HORIZON);
@@ -2023,7 +2641,6 @@
       g.lineWidth = 1;
       g.stroke();
 
-      // Raised front edge and support posts give the deck real thickness.
       const faceH = 10;
       g.beginPath();
       g.moveTo(botL, bottomY);
@@ -2059,7 +2676,6 @@
       g.translate(cx, cy);
       g.scale(1, ry / rx);
 
-      // Warm woven picnic rug at the end of the walkway.
       g.beginPath();
       g.arc(0, 0, rx, 0, Math.PI * 2);
       g.fillStyle = "#9c5c42";
@@ -2081,7 +2697,6 @@
       g.strokeStyle = "rgba(122, 72, 48, .55)";
       g.stroke();
 
-      // Woven diamond lattice.
       g.save();
       g.rotate(Math.PI / 4);
       g.strokeStyle = "rgba(255, 240, 205, .28)";
@@ -2091,7 +2706,6 @@
       }
       g.restore();
 
-      // Center medallion.
       g.beginPath();
       g.arc(0, 0, 46, 0, Math.PI * 2);
       g.fillStyle = "rgba(156, 92, 66, .45)";
@@ -2102,7 +2716,6 @@
 
       g.restore();
 
-      // Fringe around the rim.
       g.strokeStyle = "rgba(232, 209, 166, .55)";
       g.lineWidth = 1;
       for (let i = -9; i <= 9; i++) {
@@ -2124,7 +2737,6 @@
       g.imageSmoothingEnabled = false;
       g.clearRect(0, 0, W, H);
 
-      // Sky.
       const sky = g.createLinearGradient(0, 0, 0, HORIZON);
       sky.addColorStop(0, pal.skyTop);
       sky.addColorStop(0.68, pal.skyMid);
@@ -2132,7 +2744,6 @@
       g.fillStyle = sky;
       g.fillRect(0, 0, W, HORIZON);
 
-      // Sun and haze.
       const sunX = 1048;
       const sunY = 118;
       const sunGlow = g.createRadialGradient(sunX, sunY, 8, sunX, sunY, 168);
@@ -2149,12 +2760,10 @@
       g.arc(sunX, sunY, 30, 0, Math.PI * 2);
       g.fill();
 
-      // Layered hills.
       drawBackdropHill(g, 482, 58, pal.hillFar, 0.6);
       drawBackdropHill(g, 486, 38, pal.hillMid, 2.4);
       drawBackdropHill(g, 490, 22, pal.hillNear, 4.1);
 
-      // Far tree line.
       const rng = mulberry32(512);
       for (let i = 0; i < 42; i++) {
         const x = rng() * W;
@@ -2169,21 +2778,18 @@
         g.fill();
       }
 
-      // Ground plane.
       const ground = g.createLinearGradient(0, HORIZON, 0, H);
       ground.addColorStop(0, pal.groundTop);
       ground.addColorStop(1, pal.groundBottom);
       g.fillStyle = ground;
       g.fillRect(0, HORIZON, W, H - HORIZON);
 
-      // Horizon rim light.
       const rim = g.createLinearGradient(0, HORIZON, 0, HORIZON + 18);
       rim.addColorStop(0, "rgba(255,255,255,.16)");
       rim.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = rim;
       g.fillRect(0, HORIZON, W, 18);
 
-      // Tall grass along the horizon, deliberately clear of cottage + path.
       if (!pal.snow) {
         const clusters = [70, 180, 300, 420, 892, 990, 1090, 1195, 1258];
         clusters.forEach((x, i) => {
@@ -2191,7 +2797,6 @@
           blit(g, "Tall_Grass.png", x, HORIZON + 4, 1.28 + (i % 3) * 0.12);
         });
       } else {
-        // Soft snow banks at the horizon.
         g.fillStyle = "rgba(255,255,255,.75)";
         for (let x = 0; x < W; x += 48) {
           const h = 3 + (Math.sin(x * 0.03) + 1) * 2;
@@ -2203,7 +2808,6 @@
       drawGroundDetail(g);
       drawDeck(g);
 
-      // Foreground shade keeps the diorama grounded, then the lounge rug sits on top.
       const shade = g.createLinearGradient(0, H - 140, 0, H);
       shade.addColorStop(0, "rgba(0,0,0,0)");
       shade.addColorStop(1, "rgba(0,0,0,.18)");
@@ -2214,7 +2818,7 @@
     }
 
     /* =====================================================================
-       10. COTTAGE (LIBRARY & ARCHIVE CENTERPIECE)
+       12. COTTAGE & STATION-SPECIFIC INTERACTIVE PROPS
        ===================================================================== */
     function drawCottage(t) {
       const cx = COTTAGE.x;
@@ -2222,6 +2826,7 @@
       const S = COTTAGE.scale;
       const snow = currentSeason === "Winter";
       const autumn = currentSeason === "Autumn";
+      const libraryLit = activeZone.id === "zone2" && !character.moving;
 
       const r = (x, y, w, h, color) => {
         ctx.fillStyle = color;
@@ -2245,14 +2850,12 @@
       const roofTrim = snow ? "#93a9bd" : "#4a2715";
       const windowGlow = "#ffd782";
 
-      // --- Chimney (behind the roof) -------------------------------------
       r(36, -110, 12, 38, stoneA);
       r(34, -114, 16, 4, stoneB);
       r(37, -102, 4, 4, stoneB);
       r(42, -94, 4, 4, stoneB);
       r(34, -80, 16, 4, stoneB);
 
-      // --- Walls ----------------------------------------------------------
       r(-50, -64, 100, 52, plaster);
       r(44, -64, 6, 52, plasterShade);
       r(-50, -64, 4, 52, timber);
@@ -2261,7 +2864,6 @@
       r(-6, -64, 4, 46, timber);
       r(-50, -64, 100, 3, timberDark);
 
-      // Corner braces.
       ctx.save();
       ctx.strokeStyle = timber;
       ctx.lineWidth = 3;
@@ -2274,7 +2876,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // --- Roof shingles --------------------------------------------------
       for (let i = 0; i < 15; i++) {
         const y = -100 + i * 3;
         const progress = clamp((y + 100) / 42, 0, 1);
@@ -2283,7 +2884,6 @@
         r(-half, y + 2, half * 2, 1, "rgba(0,0,0,.10)");
       }
 
-      // --- Gable wall -----------------------------------------------------
       for (let i = 0; i < 12; i++) {
         const y = -94 + i * 2.8;
         const half = 4 + (i / 11) * 44;
@@ -2302,13 +2902,11 @@
       ctx.restore();
       r(-2, -91, 4, 32, timber);
 
-      // Attic window.
       r(-7, -87, 14, 13, timberDark);
       r(-5, -85, 10, 9, windowGlow);
       r(-1, -85, 2, 9, timberDark);
       r(-5, -81, 10, 2, timberDark);
 
-      // Roof silhouette trim.
       ctx.save();
       ctx.strokeStyle = roofTrim;
       ctx.lineWidth = 5;
@@ -2331,12 +2929,10 @@
       }
       ctx.restore();
 
-      // Ridge cap + eaves beam.
       r(-4, -104, 8, 4, roofTrim);
       r(-66, -60, 132, 4, timberDark);
       r(-66, -60, 132, 1, "#8a5f3a");
 
-      // --- Stone foundation ----------------------------------------------
       r(-54, -12, 108, 12, stoneA);
       for (let i = 0; i < 9; i++) {
         const x = -54 + i * 12;
@@ -2345,7 +2941,6 @@
       }
       r(-54, -12, 108, 2, "#9aa3ae");
 
-      // --- Door -----------------------------------------------------------
       r(-18, -46, 28, 34, "#3c2414");
       r(-16, -44, 24, 32, "#6b4426");
       for (let i = 0; i < 3; i++) {
@@ -2356,14 +2951,12 @@
       r(-14, -12, 20, 2, "#ffd77a");
       r(-20, -48, 32, 3, timberDark);
 
-      // --- Windows --------------------------------------------------------
       const drawWindow = (wx, wy, ww, wh) => {
         r(wx - 2, wy - 2, ww + 4, wh + 4, timberDark);
         r(wx, wy, ww, wh, windowGlow);
         r(wx + ww / 2 - 1, wy, 2, wh, timberDark);
         r(wx, wy + wh / 2 - 1, ww, 2, timberDark);
         r(wx - 3, wy + wh + 2, ww + 6, 3, "#6b4426");
-        // Flower box.
         r(wx - 2, wy + wh + 1, 2, 2, "#c2410c");
         r(wx + 3, wy + wh, 2, 3, "#f59e0b");
         r(wx + ww - 3, wy + wh + 1, 2, 2, "#e879f9");
@@ -2372,17 +2965,14 @@
       drawWindow(35, -46, 11, 12);
       drawWindow(-44, -46, 12, 12);
 
-      // Wall lantern beside the door.
       r(-27, -52, 8, 3, timberDark);
       r(-25, -50, 4, 7, "#3f2a18");
-      r(-24, -49, 2, 4, windowGlow);
+      r(-24, -49, 2, 4, libraryLit ? "#fffbeb" : windowGlow);
 
-      // --- Front step (flush with the walkway) ----------------------------
       r(-34, 0, 68, 4, stoneC);
       r(-26, 4, 52, 3, stoneB);
       r(-34, 0, 68, 1, "#aab3be");
 
-      // --- Chimney smoke ---------------------------------------------------
       for (let i = 0; i < 4; i++) {
         const p = (t * 0.16 + i * 0.25) % 1;
         const sx = cx + (42 + Math.sin(p * 6 + t) * 7 + p * 16) * S;
@@ -2398,64 +2988,82 @@
       }
     }
 
-    /* =====================================================================
-       11. SMALL PROPS
-       ===================================================================== */
+    function drawCommandBlueprint(t) {
+      const bx = 145;
+      const by = 543;
+      const isActive = activeZone.id === "zone1";
+      const pulse = 0.65 + 0.35 * Math.sin(t * 3.2);
+
+      ctx.save();
+      ctx.fillStyle = isActive ? "#0f2942" : "#1e3a5f";
+      ctx.fillRect(bx - 22, by - 8, 44, 14);
+      ctx.strokeStyle = isActive ? "#4ade80" : "#7dd3fc";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx - 22, by - 8, 44, 14);
+
+      ctx.strokeStyle = isActive ? `rgba(74, 222, 128, ${pulse})` : "rgba(186, 230, 253, 0.7)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(bx - 14, by - 2);
+      ctx.lineTo(bx, by - 4);
+      ctx.lineTo(bx + 14, by);
+      ctx.stroke();
+
+      ctx.fillStyle = isActive ? "#fde047" : "#bae6fd";
+      ctx.fillRect(bx - 16, by - 4, 3, 3);
+      ctx.fillRect(bx - 1, by - 6, 3, 3);
+      ctx.fillRect(bx + 13, by - 2, 3, 3);
+      ctx.restore();
+    }
+
     function drawSignpost() {
       const { x, base } = SIGNS[0];
       const wood = "#7a4f2c";
       const woodDark = "#4a2c18";
       const woodLight = "#96653a";
 
-      // Shadow.
       ctx.save();
       ctx.fillStyle = "rgba(0,0,0,.20)";
       ctx.beginPath();
-      ctx.ellipse(x, base + 1, 20, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, base + 1, 22, 5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Post.
       ctx.fillStyle = woodDark;
-      ctx.fillRect(x - 3, base - 58, 6, 58);
+      ctx.fillRect(x - 3, base - 64, 6, 64);
       ctx.fillStyle = wood;
-      ctx.fillRect(x - 2, base - 58, 3, 58);
+      ctx.fillRect(x - 2, base - 64, 3, 64);
       ctx.fillStyle = woodLight;
-      ctx.fillRect(x - 2, base - 58, 1, 58);
+      ctx.fillRect(x - 2, base - 64, 1, 64);
 
-      // Sign board.
       ctx.fillStyle = woodDark;
-      ctx.fillRect(x - 34, base - 64, 68, 30);
+      ctx.fillRect(x - 40, base - 72, 80, 34);
       ctx.fillStyle = wood;
-      ctx.fillRect(x - 32, base - 62, 64, 26);
-      ctx.fillStyle = "rgba(255,235,200,.20)";
-      ctx.fillRect(x - 30, base - 60, 60, 1);
+      ctx.fillRect(x - 38, base - 70, 76, 30);
+      ctx.fillStyle = "rgba(255,235,200,.24)";
+      ctx.fillRect(x - 36, base - 68, 72, 1);
 
-      ctx.fillStyle = "#ffe8bd";
-      ctx.font = "700 8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillStyle = "#fff3d6";
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("COMMAND", x, base - 54);
-      ctx.fillStyle = "#d8a657";
-      ctx.fillText("CENTER", x, base - 44);
+      ctx.fillText("COMMAND", x - 3, base - 60);
+      ctx.fillStyle = "#fcd34d";
+      ctx.fillText("CENTER", x - 3, base - 48);
 
-      // Pointer diamond.
       ctx.save();
-      ctx.translate(x + 25, base - 49);
+      ctx.translate(x + 30, base - 55);
       ctx.rotate(Math.PI / 4);
       ctx.fillStyle = "#4ade80";
-      ctx.fillRect(-2, -2, 4, 4);
+      ctx.fillRect(-2.5, -2.5, 5, 5);
       ctx.restore();
 
-      // Little lantern hanging from the post.
       ctx.fillStyle = woodDark;
-      ctx.fillRect(x + 27, base - 39, 2, 7);
+      ctx.fillRect(x + 32, base - 42, 2, 7);
       ctx.fillStyle = "#3f2a18";
-      ctx.fillRect(x + 24, base - 32, 8, 10);
+      ctx.fillRect(x + 29, base - 35, 8, 10);
       ctx.fillStyle = "#ffd77a";
-      ctx.fillRect(x + 26, base - 30, 4, 6);
-      ctx.fillStyle = "rgba(255,231,160,.35)";
-      ctx.fillRect(x + 25, base - 31, 6, 1);
+      ctx.fillRect(x + 31, base - 33, 4, 6);
 
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
@@ -2465,10 +3073,36 @@
       const bob = Math.sin(t * 1.8) * 3;
       const frame = Math.floor(t * 8) % 5;
       blitFrame(ctx, "Wisp.png", 1004, 530 + bob, 1.35, 32, 32, frame, 0);
+
+      if (isSending && activeZone.id === "zone3") {
+        for (let i = 0; i < 3; i++) {
+          const angle = t * 2.6 + (i * Math.PI * 2) / 3;
+          const wx = character.x + Math.cos(angle) * 44;
+          const wy = character.y - 42 + Math.sin(angle * 1.5) * 14;
+          const wf = Math.floor(t * 10 + i * 2) % 5;
+          blitFrame(ctx, "Wisp.png", wx, wy, 1.15, 32, 32, wf, 0, { alpha: 0.92 });
+        }
+      }
+    }
+
+    function drawAlchemyBubbles() {
+      for (const b of alchemyBubbles) {
+        const p = b.life / b.max;
+        ctx.save();
+        ctx.globalAlpha = (1 - p) * 0.85;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(Math.round(b.x), Math.round(b.y), b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     /* =====================================================================
-       12. Y-SORTED ENTITY PASS
+       13. Y-SORTED ENTITY PASS
        ===================================================================== */
     function treeSprite(key) {
       return spritePaths[currentSeason][key];
@@ -2477,15 +3111,28 @@
     function drawPet(prop, t) {
       const state = getPetState(prop);
       const sleeping = state.mode === "sleep" && state.reaction <= 0;
-      const row = sleeping ? 1 : 0;
+      const desiredRow = sleeping ? 1 : 0;
       const rate = sleeping ? 2.2 : prop.fps;
-      const frame = Math.floor((t + prop.phase) * rate) % 6;
+
+      const fMap = petFrameMaps[prop.key];
+      let row = desiredRow;
+      let col = 0;
+      if (fMap && fMap.length > 0) {
+        let validCols = fMap[row] && fMap[row].length > 0 ? fMap[row] : null;
+        if (!validCols) {
+          row = 0;
+          validCols = fMap[0] && fMap[0].length > 0 ? fMap[0] : [0];
+        }
+        const idx = Math.floor((t + prop.phase) * rate) % validCols.length;
+        col = validCols[idx];
+      }
+
       const hop = state.reaction > 0
-        ? Math.abs(Math.sin(state.reaction * Math.PI * 6)) * 3
+        ? Math.abs(Math.sin(state.reaction * Math.PI * 6)) * 4
         : 0;
       blitFrame(
         ctx, prop.key, state.x, prop.base - hop, prop.scale,
-        prop.sheet[0], prop.sheet[1], frame, row,
+        prop.sheet[0], prop.sheet[1], col, row,
         { flip: state.facing < 0 }
       );
     }
@@ -2493,7 +3140,6 @@
     function collectEntities(t) {
       const entities = [];
 
-      // Cottage.
       entities.push({
         base: COTTAGE.base,
         priority: 0,
@@ -2501,7 +3147,6 @@
         draw: () => drawCottage(t)
       });
 
-      // Trees.
       for (const tree of TREES) {
         entities.push({
           base: tree.base,
@@ -2511,7 +3156,6 @@
         });
       }
 
-      // Sprite props, crops, and critters.
       for (const prop of SPRITE_PROPS) {
         const petState = prop.pet ? getPetState(prop) : null;
         entities.push({
@@ -2536,12 +3180,14 @@
               blitCrop(ctx, prop.key, prop.x, prop.base, prop.scale, prop.crop[0], prop.crop[1], prop.crop[2], prop.crop[3]);
             } else {
               blit(ctx, prop.key, prop.x, prop.base, prop.scale);
+              if (prop.key === "Workbench.png" && prop.x === 145) {
+                drawCommandBlueprint(t);
+              }
             }
           }
         });
       }
 
-      // Signpost is a hand-drawn prop.
       entities.push({
         base: SIGNS[0].base,
         priority: 5,
@@ -2549,7 +3195,6 @@
         draw: () => drawSignpost()
       });
 
-      // Character.
       entities.push({
         base: character.y,
         priority: 50,
@@ -2576,8 +3221,6 @@
 
     function drawEntities(t) {
       const entities = collectEntities(t);
-
-      // Ground shadows first so no shadow ever paints over a sprite.
       for (const e of entities) {
         if (e.shadow) drawShadowAt(e.shadow);
       }
@@ -2596,11 +3239,13 @@
 
       let frameCol = character.moving ? Math.floor(character.walkCycle * 8) % 8 : 0;
       let row = character.moving ? 2 : 0;
+      let scaleX = character.moving ? character.facing : 1;
 
       if (fidget) {
         const elapsed = Math.max(0, worldTime - fidget.start);
         row = fidget.row;
         frameCol = Math.min(fidget.frames - 1, Math.floor(elapsed * fidget.rate));
+        scaleX = 1;
       }
 
       const baseX = Math.round(character.x + sway);
@@ -2611,7 +3256,7 @@
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.translate(baseX, baseY);
-      ctx.scale(character.facing, breath);
+      ctx.scale(scaleX, breath);
 
       for (const layer of CHAR_LAYERS) {
         const img = sprites[layer];
@@ -2628,19 +3273,18 @@
     }
 
     /* =====================================================================
-       13. GROUND MARKS, DUST, LIGHTING, WEATHER
+       14. GROUND MARKS, DUSK/NIGHT LOCAL LIGHTING, WEATHER & OVERLAYS
        ===================================================================== */
     function drawGroundMarkers(t) {
       if (!showGroundMarkers) return;
 
       for (const zone of ZONES) {
         const isActive = zone === activeZone;
-        const isHovered = zone === hoverZone;
+        const isHovered = zone === hoverZone && !speech.active;
         const marker = zone.marker;
-        const baseAlpha = isActive ? 0.13 : isHovered ? 0.18 : 0.035;
+        const baseAlpha = isActive ? 0.14 : isHovered ? 0.19 : 0.04;
         const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 + zone.marker.x * 0.01);
 
-        // Soft elliptical ground light.
         ctx.save();
         ctx.translate(marker.x, marker.y);
         ctx.scale(1, 0.32);
@@ -2654,8 +3298,7 @@
         ctx.fill();
         ctx.restore();
 
-        // Individual paving stones form a quiet ring — no dashed debug box.
-        const stoneAlpha = isActive ? 0.55 : isHovered ? 0.6 : 0.18;
+        const stoneAlpha = isActive ? 0.58 : isHovered ? 0.62 : 0.20;
         for (let i = 0; i < 14; i++) {
           const angle = (i / 14) * Math.PI * 2;
           const sx = marker.x + Math.cos(angle) * 62;
@@ -2664,8 +3307,7 @@
           ctx.fillRect(Math.round(sx) - 2, Math.round(sy), 4, 2);
         }
 
-        // Center rune.
-        const runeAlpha = isActive ? 0.6 + pulse * 0.2 : isHovered ? 0.55 : 0.14;
+        const runeAlpha = isActive ? 0.65 + pulse * 0.2 : isHovered ? 0.55 : 0.16;
         ctx.save();
         ctx.translate(marker.x, marker.y);
         ctx.rotate(Math.PI / 4);
@@ -2676,7 +3318,7 @@
 
         if (isActive || isHovered) {
           ctx.save();
-          ctx.strokeStyle = hexToRgba(zone.color, 0.22 + pulse * 0.16);
+          ctx.strokeStyle = hexToRgba(zone.color, 0.24 + pulse * 0.16);
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.ellipse(marker.x, marker.y, 66 + pulse * 4, 19 + pulse * 2, 0, 0, Math.PI * 2);
@@ -2762,10 +3404,30 @@
       }
     }
 
+    function drawXpPopups() {
+      for (const p of xpPopups) {
+        const progress = p.life / p.max;
+        const alpha = progress < 0.7 ? 1 : clamp((1 - progress) / 0.3, 0, 1);
+        const px = Math.round(p.x);
+        const py = Math.round(p.y);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = "800 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "rgba(8, 18, 14, 0.92)";
+        ctx.strokeText(p.text, px, py);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, px, py);
+        ctx.restore();
+      }
+    }
+
     function glowAt(x, y, radius, rgb, alpha) {
       const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
-      g.addColorStop(0.42, `rgba(${rgb}, ${alpha * 0.36})`);
+      g.addColorStop(0, `rgba(${rgb}, ${Math.min(0.95, alpha)})`);
+      g.addColorStop(0.45, `rgba(${rgb}, ${Math.min(0.85, alpha * 0.38)})`);
       g.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -2773,33 +3435,101 @@
       ctx.fill();
     }
 
+    function groundSpillAt(x, y, rx, ry, rgb, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1, ry / rx);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, `rgba(${rgb}, ${Math.min(0.9, alpha)})`);
+      g.addColorStop(0.55, `rgba(${rgb}, ${Math.min(0.8, alpha * 0.42)})`);
+      g.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTimeOfDayOverlay() {
+      if (lightingState.darkness <= 0.005) return;
+      ctx.save();
+      if (currentTimeOfDay === "Dusk") {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, HORIZON + 110);
+        skyGrad.addColorStop(0, "rgba(67, 20, 82, 0.32)");
+        skyGrad.addColorStop(0.68, "rgba(234, 88, 12, 0.22)");
+        skyGrad.addColorStop(1, "rgba(24, 24, 62, 0.26)");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        ctx.fillStyle = `rgba(9, 17, 42, ${lightingState.darkness})`;
+        ctx.fillRect(0, 0, W, H);
+
+        // Cool silver-blue moon rim along horizon so silhouettes stay crisp
+        const moonRim = ctx.createLinearGradient(0, HORIZON - 24, 0, HORIZON + 22);
+        moonRim.addColorStop(0, "rgba(186, 230, 253, 0)");
+        moonRim.addColorStop(0.48, "rgba(186, 230, 253, 0.14)");
+        moonRim.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.fillStyle = moonRim;
+        ctx.fillRect(0, HORIZON - 24, W, 46);
+      }
+      ctx.restore();
+    }
+
     function drawLights(t) {
+      const boost = lightingState.lightBoost;
+      const libraryArrived = activeZone.id === "zone2" && !character.moving;
+      const isTwilight = currentTimeOfDay === "Dusk" || currentTimeOfDay === "Night";
+
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
-      // Warm cottage windows + door light.
-      glowAt(693, 370, 50, "255, 207, 118", 0.18);
-      glowAt(745, 371, 40, "255, 207, 118", 0.13);
-      glowAt(630, 405, 34, "255, 205, 120", 0.12);
-      glowAt(580, 354, 26, "255, 214, 130", 0.13); // wall lantern
-      glowAt(640, 264, 24, "255, 214, 140", 0.09); // attic window
+      // Warm cottage window & doorway lantern light
+      glowAt(693, 370, 52 * (boost > 1.2 ? 1.25 : 1), "255, 207, 118", 0.18 * boost);
+      glowAt(745, 371, 42 * (boost > 1.2 ? 1.25 : 1), "255, 207, 118", 0.13 * boost);
+      glowAt(630, 405, 34, "255, 205, 120", 0.12 * boost);
+      glowAt(580, 354, libraryArrived ? 54 : 26, "255, 214, 130", (libraryArrived ? 0.34 : 0.13) * boost);
+      glowAt(640, 264, 24, "255, 214, 140", 0.09 * boost);
 
-      // Sign lantern.
-      glowAt(426, 535, 34, "255, 210, 120", 0.14);
+      // Sign lantern
+      glowAt(429, 535, 38, "255, 210, 120", 0.16 * boost);
 
-      // Wisp.
+      // Soft warm ground light pools in Dusk & Night (keeps rug, path & pets cozy without flickering torches)
+      if (isTwilight) {
+        const poolStrength = currentTimeOfDay === "Night" ? 1.25 : 0.95;
+        // Cottage window spill onto stone path & dog area
+        groundSpillAt(726, 514, 96, 30, "255, 204, 112", 0.16 * poolStrength);
+        // Cottage doorway lantern spill onto front step & path
+        groundSpillAt(612, 518, 84, 26, "255, 212, 128", 0.15 * poolStrength);
+        // Signpost lantern warm pool on grass
+        groundSpillAt(426, 574, 58, 19, "255, 206, 115", 0.15 * poolStrength);
+        // Soft warm ambient bounce over Habitat Lounge rug & cat
+        groundSpillAt(640, 706, 175, 52, "255, 216, 145", 0.13 * poolStrength);
+      }
+
+      // Command Center blueprint glow
+      if (activeZone.id === "zone1") {
+        glowAt(145, 540, 44, "74, 222, 128", 0.18 * boost);
+      }
+
+      // Analytics Wisp glow
       const wispBob = Math.sin(t * 1.8) * 3;
-      glowAt(1004, 510 + wispBob, 62, "92, 200, 255", 0.18);
+      const thinkingAnalytics = isSending && activeZone.id === "zone3";
+      glowAt(1004, 510 + wispBob, thinkingAnalytics ? 95 : 62, "92, 200, 255", (thinkingAnalytics ? 0.36 : 0.18) * boost);
 
-      // Pollen motes in the normal season.
-      if (currentSeason === "Normal") {
+      // Gentle fireflies in Dusk & Night, pollen motes in Day
+      if (currentSeason === "Normal" || isTwilight) {
         for (const m of motes) {
-          const alpha = Math.max(0.08, 0.18 + 0.2 * Math.sin(t * 2.2 * m.speed + m.phase));
-          ctx.fillStyle = `rgba(255, 235, 160, ${alpha * 0.16})`;
+          const alpha = Math.max(0.12, (isTwilight ? 0.38 : 0.2) + 0.22 * Math.sin(t * 2.0 * m.speed + m.phase));
+          const haloR = isTwilight ? 12 : 9;
+          ctx.fillStyle = isTwilight
+            ? `rgba(190, 242, 100, ${alpha * 0.26})`
+            : `rgba(255, 235, 160, ${alpha * 0.16})`;
           ctx.beginPath();
-          ctx.arc(m.x, m.y, 9, 0, Math.PI * 2);
+          ctx.arc(m.x, m.y, haloR, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = `rgba(255, 244, 188, ${alpha})`;
+          ctx.fillStyle = isTwilight
+            ? `rgba(236, 252, 203, ${alpha})`
+            : `rgba(255, 244, 188, ${alpha})`;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
           ctx.fill();
@@ -2808,7 +3538,7 @@
 
       ctx.restore();
 
-      // Wisp sprite sits above the analytics table.
+      drawAlchemyBubbles();
       drawWisp(t);
     }
 
@@ -2873,6 +3603,7 @@
       return lines;
     }
 
+    // Priority 1 Overlay: Mentor Speech Bubble
     function drawSpeechBubble() {
       if (!speech.active) return;
 
@@ -2884,92 +3615,116 @@
 
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.font = "700 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
 
-      const maxTextWidth = 272;
+      const maxTextWidth = 310;
       const lines = wrapSpeechText(speech.text, maxTextWidth);
-      const padX = 12;
-      const padY = 10;
-      const lineH = 16;
+      const padX = 14;
+      const padY = 11;
+      const lineH = 19;
 
       let textWidth = 0;
       for (const line of lines) {
         textWidth = Math.max(textWidth, ctx.measureText(line).width);
       }
 
-      const w = Math.min(310, Math.max(150, Math.ceil(textWidth) + padX * 2 + 9));
-      const h = lines.length * lineH + padY * 2;
-      let x = clamp(character.x - w / 2, 10, W - w - 10);
-      let y = clamp(character.y - 110 - h, 10, H - h - 10);
-      const tailBaseX = clamp(character.x, x + 18, x + w - 18);
-      const tailTipX = clamp(character.x, x + 10, x + w - 10);
-      const tailTipY = character.y - 98;
+      const w = Math.round(Math.min(350, Math.max(185, Math.ceil(textWidth) + padX * 2 + 10)));
+      const h = Math.round(lines.length * lineH + padY * 2);
+      const x = Math.round(clamp(character.x - w / 2, 10, W - w - 10));
+      const y = Math.round(clamp(character.y - 114 - h, 10, H - h - 10));
+      const tailBaseX = Math.round(clamp(character.x, x + 20, x + w - 20));
+      const tailTipX = Math.round(clamp(character.x, x + 12, x + w - 12));
+      const tailTipY = Math.round(character.y - 100);
 
-      // Hard pixel shadow.
-      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
-      roundRectPath(ctx, x + 4, y + 4, w, h, 5);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      roundRectPath(ctx, x + 4, y + 4, w, h, 6);
       ctx.fill();
 
-      // Tail first so the card body covers its top seam.
       ctx.beginPath();
       ctx.moveTo(tailBaseX - 8, y + h - 2);
       ctx.lineTo(tailBaseX + 8, y + h - 2);
       ctx.lineTo(tailTipX, tailTipY);
       ctx.closePath();
-      ctx.fillStyle = "#fff6df";
+      ctx.fillStyle = "#fff8e6";
       ctx.fill();
-      ctx.strokeStyle = "#2e1e12";
+      ctx.strokeStyle = "#26180d";
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Parchment card with a strong outline so it reads over the cottage.
-      roundRectPath(ctx, x, y, w, h, 5);
-      ctx.fillStyle = "#fff6df";
+      roundRectPath(ctx, x, y, w, h, 6);
+      ctx.fillStyle = "#fff8e6";
       ctx.fill();
-      ctx.strokeStyle = "#2e1e12";
+      ctx.strokeStyle = "#26180d";
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Colored ribbon ties the bubble to the active room.
       ctx.fillStyle = speech.color;
-      ctx.globalAlpha = alpha * 0.95;
-      ctx.fillRect(x + 3, y + 8, 4, h - 16);
-      ctx.globalAlpha = alpha;
+      ctx.fillRect(x + 4, y + 8, 4, h - 16);
 
-      // 1px highlight along the top edge.
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x + 6, y + 1);
-      ctx.lineTo(x + w - 6, y + 1);
-      ctx.stroke();
-
-      ctx.fillStyle = "#241a12";
+      ctx.fillStyle = "#1c130c";
       lines.forEach((line, index) => {
-        ctx.fillText(line, x + padX + 6, y + padY + index * lineH);
+        ctx.fillText(line, Math.round(x + padX + 6), Math.round(y + padY + index * lineH));
       });
 
+      ctx.restore();
+    }
+
+    // Priority 2 Overlay: Transient In-Scene Room Toast
+    function drawRoomToast() {
+      if (!roomToast.active) return;
+
+      const elapsed = worldTime - roomToast.startTime;
+      const fadeIn = clamp(elapsed / 0.16, 0, 1);
+      const fadeOut = clamp((roomToast.duration - elapsed) / 0.4, 0, 1);
+      const alpha = Math.min(fadeIn, fadeOut);
+      if (alpha <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = "700 12.5px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      const textW = ctx.measureText(roomToast.title).width;
+      const w = Math.round(textW + 38);
+      const h = 32;
+      const x = Math.round((W - w) / 2);
+      const y = 20;
+
+      roundRectPath(ctx, x, y, w, h, 999);
+      ctx.fillStyle = "rgba(8, 17, 13, 0.90)";
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(roomToast.color, 0.65);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = roomToast.color;
+      ctx.beginPath();
+      ctx.arc(x + 15, y + h / 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f2fbf5";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(roomToast.title, x + 26, y + h / 2 + 0.5);
       ctx.restore();
     }
 
     function drawCharacterHint() {
       if (!hoverCharacter || speech.active) return;
 
-      const x = clamp(character.x, 30, W - 30);
-      const y = clamp(character.y - 122, 16, H - 40);
+      const x = Math.round(clamp(character.x, 30, W - 30));
+      const y = Math.round(clamp(character.y - 122, 16, H - 40));
       ctx.save();
-      ctx.globalAlpha = 0.92;
-      roundRectPath(ctx, x - 17, y, 34, 16, 4);
-      ctx.fillStyle = "rgba(255, 246, 223, 0.96)";
+      ctx.globalAlpha = 0.94;
+      roundRectPath(ctx, x - 18, y, 36, 17, 4);
+      ctx.fillStyle = "rgba(255, 248, 230, 0.98)";
       ctx.fill();
-      ctx.strokeStyle = "#2e1e12";
+      ctx.strokeStyle = "#26180d";
       ctx.lineWidth = 2;
       ctx.stroke();
-      ctx.fillStyle = "#2b2118";
+      ctx.fillStyle = "#1c130c";
       for (let i = 0; i < 3; i++) {
-        ctx.fillRect(x - 7 + i * 6, y + 7, 2, 2);
+        ctx.fillRect(x - 7 + i * 6, y + 7, 2.5, 2.5);
       }
       ctx.restore();
     }
@@ -2977,67 +3732,66 @@
     function drawPetHint() {
       if (!hoverPet) return;
       const state = getPetState(hoverPet);
-      const pulse = 1.9 + Math.sin(worldTime * 5) * 0.25;
-      drawPixelHeart(state.x, hoverPet.base - 46, pulse, "#fda4af", 0.92);
+      const pulse = 2.0 + Math.sin(worldTime * 5) * 0.25;
+      drawPixelHeart(state.x, hoverPet.base - 48, pulse, "#fda4af", 0.95);
     }
 
     function drawNapZzz() {
       if (!character.fidget || character.fidget.name !== "nap") return;
       const elapsed = worldTime - character.fidget.start;
       ctx.save();
-      ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.font = "700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.fillStyle = "#2f4f6b";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < 3; i++) {
         const p = (elapsed * 0.28 + i * 0.33) % 1;
         ctx.globalAlpha = Math.max(0, (1 - p) * 0.85);
-        ctx.fillText("z", character.x + 11 + p * 16, character.y - 34 - p * 24);
+        ctx.fillText("z", Math.round(character.x + 11 + p * 16), Math.round(character.y - 34 - p * 24));
       }
       ctx.restore();
     }
 
+    // Priority 3 Overlay: Zone Hover Tooltip (hidden whenever speech bubble is active)
     function drawHoverTooltip() {
-      if (!showGroundMarkers || !hoverZone || !pointer.inside) return;
+      if (speech.active || !showGroundMarkers || !hoverZone || !pointer.inside) return;
 
       const zone = hoverZone;
       const title = zone.title;
       const sub = zone.subtitle;
       ctx.save();
-      ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
       const titleW = ctx.measureText(title).width;
-      ctx.font = "10px ui-sans-serif, system-ui, sans-serif";
+      ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
       const subW = ctx.measureText(sub).width;
-      const w = Math.min(290, Math.max(titleW, subW) + 34);
-      const h = 42;
-      let x = pointer.x + 18;
-      let y = pointer.y - 54;
-      x = clamp(x, 10, W - w - 10);
-      y = clamp(y, 10, H - h - 10);
+      const w = Math.round(Math.min(310, Math.max(titleW, subW) + 36));
+      const h = 46;
+      const x = Math.round(clamp(pointer.x + 18, 10, W - w - 10));
+      const y = Math.round(clamp(pointer.y - 56, 10, H - h - 10));
 
       roundRectPath(ctx, x, y, w, h, 8);
-      ctx.fillStyle = "rgba(8, 17, 13, 0.92)";
+      ctx.fillStyle = "rgba(8, 17, 13, 0.94)";
       ctx.fill();
-      ctx.strokeStyle = hexToRgba(zone.color, 0.55);
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = hexToRgba(zone.color, 0.65);
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
       ctx.fillStyle = zone.color;
-      ctx.fillRect(x + 1, y + 9, 3, h - 18);
+      ctx.fillRect(x + 2, y + 9, 3, h - 18);
 
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = "#f2fbf5";
-      ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(title, x + 12, y + 17);
-      ctx.fillStyle = "rgba(219, 238, 227, .72)";
-      ctx.font = "10px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(sub, x + 12, y + 31);
+      ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(title, x + 13, y + 19);
+      ctx.fillStyle = "rgba(219, 238, 227, .78)";
+      ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(sub, x + 13, y + 35);
       ctx.restore();
     }
 
     /* =====================================================================
-       14. MAIN LOOP
+       15. MAIN LOOP
        ===================================================================== */
     let lastFrame = performance.now();
 
@@ -3055,12 +3809,13 @@
       updateCharacter(dt);
       updateFidget(dt);
       updateSpeech(dt);
+      updateXpPopups(dt);
+
       if (bgDirty) {
         buildBackground();
         bgDirty = false;
       }
 
-      // Draw.
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(bgCanvas, 0, 0);
       drawClouds();
@@ -3070,12 +3825,15 @@
       drawLeafScuffs();
       drawDust();
       drawEntities(ambientTime);
+      drawTimeOfDayOverlay();
       drawLights(ambientTime);
       drawWeather();
       drawHearts();
+      drawXpPopups();
       drawPetHint();
       drawCharacterHint();
       drawNapZzz();
+      drawRoomToast();
       drawSpeechBubble();
       drawHoverTooltip();
 
@@ -3083,7 +3841,7 @@
     }
 
     /* =====================================================================
-       15. POINTER INPUT
+       16. POINTER INPUT
        ===================================================================== */
     const pointer = { x: 0, y: 0, inside: false };
 
@@ -3117,7 +3875,7 @@
       hoverCharacter = onCharacter;
       hoverPet = pet;
       hoverZone = zone;
-      canvas.style.cursor = onCharacter || pet || zone ? "pointer" : "default";
+      canvas.style.cursor = onCharacter || pet || (zone && !speech.active) ? "pointer" : "default";
     });
 
     canvas.addEventListener("pointerleave", () => {
@@ -3132,7 +3890,6 @@
       const p = getWorldPoint(event);
       if (!p.inside) return;
 
-      // Click the mentor to hear a reaction. This also wakes him from a fidget/nap.
       if (characterAt(p.x, p.y)) {
         if (character.fidget) {
           character.fidget = null;
@@ -3142,7 +3899,6 @@
         return;
       }
 
-      // Click a pet to wake it up and get a little heart burst.
       const pet = petAt(p.x, p.y);
       if (pet) {
         reactPet(pet);
@@ -3167,15 +3923,25 @@
     });
 
     /* =====================================================================
-       16. MENTOR CONSOLE UI
+       17. MENTOR CONSOLE UI & MODEL-AGNOSTIC STREAMING / JSON CONTRACT
        ===================================================================== */
     const badgeEl = document.getElementById("active-zone-badge");
+    const subTagEl = document.getElementById("zone-sub-tag");
     const descEl = document.getElementById("zone-description");
     const quickActionsEl = document.getElementById("quick-actions");
     const chatInputEl = document.getElementById("chat-input");
     const chatLogEl = document.getElementById("chat-log");
     const chatForm = document.getElementById("chat-form");
     const sendBtn = document.getElementById("send-btn");
+
+    function makeSessionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `sess-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    let sessionId = makeSessionId();
 
     function applySeasonTheme(season) {
       const theme = UI_THEMES[season] || UI_THEMES.Normal;
@@ -3187,6 +3953,11 @@
       requestAnimationFrame(() => {
         chatLogEl.scrollTop = chatLogEl.scrollHeight;
       });
+    }
+
+    function clearEmptyState() {
+      const empty = document.getElementById("empty-state");
+      if (empty) empty.remove();
     }
 
     function escapeHtml(value) {
@@ -3211,10 +3982,11 @@
       const codeBlocks = [];
       let text = String(raw == null ? "" : raw);
 
-      // Pull fenced code out first so its contents are never touched by inline formatting.
       text = text.replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const cleanLang = escapeHtml(lang || "code");
+        const cleanCode = escapeHtml(code.replace(/\n$/, ""));
         codeBlocks.push(
-          `<pre><code data-lang="${escapeHtml(lang || "")}">${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`
+          `<div class="code-wrap"><div class="code-bar"><span>${cleanLang}</span><button type="button" class="copy-code-btn">Copy</button></div><pre><code>${cleanCode}</code></pre></div>`
         );
         return `\u0000BLOCK${codeBlocks.length - 1}\u0000`;
       });
@@ -3294,7 +4066,36 @@
       return out.join("").replace(/\u0000BLOCK(\d+)\u0000/g, (_, index) => codeBlocks[Number(index)]);
     }
 
+    // Delegated Copy handler for all code blocks
+    chatLogEl.addEventListener("click", async (event) => {
+      const btn = event.target.closest(".copy-code-btn");
+      if (!btn) return;
+      const wrap = btn.closest(".code-wrap");
+      const codeEl = wrap && wrap.querySelector("pre code");
+      if (!codeEl) return;
+      const text = codeEl.textContent || "";
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+
+      btn.textContent = "Copied ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy";
+      }, 1500);
+    });
+
     function appendMessage(role, text, options = {}) {
+      clearEmptyState();
       const row = document.createElement("div");
       row.className = `msg ${role}`;
 
@@ -3336,6 +4137,7 @@
     }
 
     function showTyping() {
+      clearEmptyState();
       const row = document.createElement("div");
       row.className = "msg assistant typing";
       row.setAttribute("aria-label", "Mentor is typing");
@@ -3382,24 +4184,88 @@
       setWalkTarget(zone.stand.x, zone.stand.y);
       spawnClickFx(zone.marker.x, zone.marker.y, zone.color);
 
-      if (isNewZone) queueZoneSpeech(zone);
+      if (isNewZone) {
+        queueZoneSpeech(zone);
+        if (announce) {
+          showRoomToast(zone);
+        }
+      }
 
       badgeEl.textContent = zone.badge;
+      if (subTagEl) subTagEl.textContent = zone.subtitle;
       descEl.innerHTML = zone.desc;
       chatInputEl.placeholder = zone.placeholder;
       renderQuickActions(zone);
       autoGrowInput();
-
-      if (announce && isNewZone) {
-        appendMessage("system", `Heading to ${zone.title} — ${zone.subtitle}`);
-      }
     }
 
-    // Chat endpoint: the page has always posted to /chat; FastAPI exposes /api/chat.
-    // Fall back once, then remember which route the server actually serves.
     let chatEndpoint = "/chat";
+    let streamSupported = true;
 
-    async function postChat(payload) {
+    async function tryStreamChat(payload, typingEl) {
+      if (!streamSupported) return null;
+
+      const res = await fetch("/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.status === 404 || res.status === 405) {
+        streamSupported = false;
+        return null;
+      }
+      if (!res.ok) {
+        throw new Error(`server returned ${res.status}`);
+      }
+      if (!res.body) return null;
+
+      // Convert typing dots into a live streaming assistant bubble with caret
+      const bubble = typingEl.querySelector(".bubble");
+      typingEl.classList.remove("typing");
+      typingEl.removeAttribute("aria-label");
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let accumulated = "";
+      let sseBuffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+
+        // Support both SSE ("data: ...") and plain token streams
+        if (chunk.includes("data:") || sseBuffer.length > 0) {
+          sseBuffer += chunk;
+          const lines = sseBuffer.split("\n");
+          sseBuffer = lines.pop() || "";
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed || !trimmed.startsWith("data:")) continue;
+            const dataStr = trimmed.slice(5).trim();
+            if (dataStr === "[DONE]") continue;
+            try {
+              const parsed = JSON.parse(dataStr);
+              accumulated += parsed.token || parsed.delta || parsed.reply || parsed.content || "";
+            } catch (_) {
+              accumulated += dataStr;
+            }
+          }
+        } else {
+          accumulated += chunk;
+        }
+
+        bubble.innerHTML = `${renderMarkdown(accumulated)}<span class="stream-caret"></span>`;
+        scrollChatToEnd();
+      }
+
+      bubble.innerHTML = renderMarkdown(accumulated);
+      scrollChatToEnd();
+      return accumulated;
+    }
+
+    async function postChatJson(payload) {
       const options = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -3414,8 +4280,6 @@
       return response;
     }
 
-    let isSending = false;
-
     async function sendMessage(rawMessage) {
       const message = rawMessage.trim();
       if (!message || isSending) return;
@@ -3428,38 +4292,49 @@
       appendMessage("user", message);
       chatInputEl.value = "";
       autoGrowInput();
+      awardXp(5, "Question Asked");
 
       const typingEl = showTyping();
+      const payload = {
+        message,
+        zone: activeZone.id,
+        room: activeZone.title,
+        season: currentSeason,
+        session_id: sessionId
+      };
 
       try {
-        const response = await postChat({
-          message,
-          zone: activeZone.id,
-          room: activeZone.title,
-          season: currentSeason
-        });
+        const streamedReply = await tryStreamChat(payload, typingEl);
 
-        if (!response.ok) {
-          throw new Error(`server returned ${response.status}`);
-        }
-
-        const data = await response.json();
-        const reply = typeof data === "string"
-          ? data
-          : (data.reply || data.response || data.message || data.answer || "");
-
-        typingEl.remove();
-
-        if (!reply) {
-          appendMessage("system", "The mentor returned an empty response. Check the FastAPI /chat handler.");
+        if (streamedReply !== null) {
+          if (!streamedReply.trim()) {
+            typingEl.remove();
+            appendMessage("system", "The mentor returned an empty stream.");
+          }
         } else {
-          appendMessage("assistant", reply, { markdown: true });
+          const response = await postChatJson(payload);
+          if (!response.ok) {
+            throw new Error(`server returned ${response.status}`);
+          }
+
+          const data = await response.json();
+          const reply = typeof data === "string"
+            ? data
+            : (data.reply || data.response || data.message || data.answer || "");
+
+          typingEl.remove();
+
+          if (!reply) {
+            appendMessage("system", "The mentor returned an empty response. Check your /chat handler.");
+          } else {
+            appendMessage("assistant", reply, { markdown: true });
+          }
         }
       } catch (error) {
         typingEl.remove();
         appendMessage(
           "system",
-          `Couldn't reach the mentor backend (${error.message}). Make sure FastAPI is running and /chat (or /api/chat) is reachable.`
+          `Couldn't reach the mentor backend (${error.message}). Make sure FastAPI is running and /chat is reachable.`
         );
       } finally {
         isSending = false;
@@ -3471,7 +4346,7 @@
     }
 
     /* =====================================================================
-       17. CONTROLS & INITIALISATION
+       18. CONTROLS, SETTINGS POPOVER & INITIALISATION
        ===================================================================== */
     document.querySelectorAll("#season-controls button").forEach((button) => {
       button.addEventListener("click", () => {
@@ -3494,10 +4369,69 @@
       });
     });
 
+    document.querySelectorAll("#time-controls button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const tMode = button.getAttribute("data-time");
+        if (!tMode || tMode === currentTimeOfDay) return;
+        currentTimeOfDay = tMode;
+        document.querySelectorAll("#time-controls button").forEach((b) => {
+          const on = b === button;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    });
+
+    // Settings Popover Toggle & Click-Outside Handler
+    const settingsBtn = document.getElementById("settings-btn");
+    const settingsPopover = document.getElementById("settings-popover");
+
+    function setSettingsOpen(open) {
+      settingsPopover.hidden = !open;
+      settingsBtn.classList.toggle("active", open);
+      settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    settingsBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setSettingsOpen(settingsPopover.hidden);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!settingsPopover.hidden && !settingsPopover.contains(event.target) && event.target !== settingsBtn) {
+        setSettingsOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !settingsPopover.hidden) {
+        setSettingsOpen(false);
+      }
+    });
+
+    // Audio & Volume Controls
+    const toggleAudioBtn = document.getElementById("toggle-audio");
+    const volSlider = document.getElementById("vol-slider");
+    const volPct = document.getElementById("vol-pct");
+
+    toggleAudioBtn.addEventListener("click", () => {
+      const isNowOn = soundEngine.setEnabled(!soundEngine.isEnabled());
+      toggleAudioBtn.textContent = isNowOn ? "Music: On" : "Music: Off";
+      toggleAudioBtn.classList.toggle("active", isNowOn);
+      toggleAudioBtn.setAttribute("aria-pressed", isNowOn ? "true" : "false");
+    });
+
+    volSlider.addEventListener("input", () => {
+      const val = Number(volSlider.value);
+      volPct.textContent = `${val}%`;
+      soundEngine.setVolume(val / 100);
+    });
+
+    // World Toggles inside Settings
     const toggleAnimBtn = document.getElementById("toggle-anim");
     toggleAnimBtn.addEventListener("click", () => {
       isAnimPlaying = !isAnimPlaying;
-      toggleAnimBtn.textContent = isAnimPlaying ? "Pause Ambience" : "Resume Ambience";
+      toggleAnimBtn.textContent = isAnimPlaying ? "Pause" : "Resume";
       toggleAnimBtn.classList.toggle("active", !isAnimPlaying);
       toggleAnimBtn.setAttribute("aria-pressed", isAnimPlaying ? "false" : "true");
     });
@@ -3505,7 +4439,7 @@
     const toggleZonesBtn = document.getElementById("toggle-zones");
     toggleZonesBtn.addEventListener("click", () => {
       showGroundMarkers = !showGroundMarkers;
-      toggleZonesBtn.textContent = showGroundMarkers ? "Ground Markers: On" : "Ground Markers: Off";
+      toggleZonesBtn.textContent = showGroundMarkers ? "On" : "Off";
       toggleZonesBtn.classList.toggle("active", showGroundMarkers);
       toggleZonesBtn.setAttribute("aria-pressed", showGroundMarkers ? "true" : "false");
       if (!showGroundMarkers) {
@@ -3517,7 +4451,7 @@
     const toggleChatterBtn = document.getElementById("toggle-chatter");
     function syncChatterButton() {
       const mode = currentChatter();
-      toggleChatterBtn.textContent = `Chatter: ${mode.label}`;
+      toggleChatterBtn.textContent = mode.label;
       toggleChatterBtn.classList.toggle("active", mode.id !== "off");
       toggleChatterBtn.setAttribute("aria-pressed", mode.id !== "off" ? "true" : "false");
     }
@@ -3532,6 +4466,30 @@
       syncChatterButton();
     });
     syncChatterButton();
+
+    // Pinned Help Drawer & New Session Reset
+    const toggleHelpBtn = document.getElementById("toggle-help");
+    const helpDrawer = document.getElementById("help-drawer");
+
+    toggleHelpBtn.addEventListener("click", () => {
+      const isOpen = helpDrawer.hidden;
+      helpDrawer.hidden = !isOpen;
+      toggleHelpBtn.classList.toggle("active", isOpen);
+      toggleHelpBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    const newSessionBtn = document.getElementById("new-session-btn");
+    newSessionBtn.addEventListener("click", () => {
+      if (isSending) return;
+      sessionId = makeSessionId();
+      chatLogEl.innerHTML = `
+        <div class="empty-state" id="empty-state">
+          Fresh session started in <strong>${escapeHtml(activeZone.title)}</strong>.<br />
+          Ask a question below or pick a starter prompt above.
+        </div>
+      `;
+      chatInputEl.focus();
+    });
 
     chatForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -3550,7 +4508,8 @@
       if (!document.hidden) lastFrame = performance.now();
     });
 
-    // Kick off.
+    // Kick off
+    updateXpHud();
     applySeasonTheme(currentSeason);
     autoGrowInput();
     renderQuickActions(activeZone);
@@ -3562,4 +4521,3 @@
   </script>
 </body>
 </html>
-
