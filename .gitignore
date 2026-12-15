@@ -9,3 +9,4 @@ __pycache__/
 # Large exported model weights (when you export GGUF later)
 *.gguf
 *.bin
+*.db
